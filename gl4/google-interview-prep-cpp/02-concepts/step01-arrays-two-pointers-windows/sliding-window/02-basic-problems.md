@@ -1,0 +1,237 @@
+# Sliding Window - Basic Problems
+
+## Problem 1: Maximum Average Subarray I (LC 643)
+
+**Problem**: Find contiguous subarray of length k with maximum average.
+
+**Pattern**: Fixed-size window
+
+```cpp
+class Solution {
+public:
+    double findMaxAverage(vector<int>& nums, int k) {
+        double windowSum = 0;
+        for (int i = 0; i < k; i++) windowSum += nums[i];
+        double maxSum = windowSum;
+        
+        for (int i = k; i < nums.size(); i++) {
+            windowSum += nums[i] - nums[i - k];
+            maxSum = max(maxSum, windowSum);
+        }
+        return maxSum / k;
+    }
+};
+```
+
+---
+
+## Problem 2: Minimum Size Subarray Sum (LC 209)
+
+**Problem**: Find shortest subarray with sum >= target (all positive numbers).
+
+**Pattern**: Variable window — find shortest valid
+
+```cpp
+class Solution {
+public:
+    int minSubArrayLen(int target, vector<int>& nums) {
+        int left = 0, sum = 0, result = INT_MAX;
+        for (int right = 0; right < nums.size(); right++) {
+            sum += nums[right];
+            while (sum >= target) {
+                result = min(result, right - left + 1);
+                sum -= nums[left++];
+            }
+        }
+        return result == INT_MAX ? 0 : result;
+    }
+};
+```
+
+---
+
+## Problem 3: Longest Substring Without Repeating Characters (LC 3)
+
+**Problem**: Find length of longest substring without repeating characters.
+
+**Pattern**: Variable window — find longest valid (no duplicates)
+
+```cpp
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        int freq[128] = {};
+        int left = 0, result = 0;
+        for (int right = 0; right < s.size(); right++) {
+            freq[s[right]]++;
+            while (freq[s[right]] > 1) {
+                freq[s[left]]--;
+                left++;
+            }
+            result = max(result, right - left + 1);
+        }
+        return result;
+    }
+};
+```
+
+**Alternative** (jump left directly):
+```cpp
+int lengthOfLongestSubstring(string s) {
+    int lastSeen[128];
+    memset(lastSeen, -1, sizeof(lastSeen));
+    int left = 0, result = 0;
+    for (int right = 0; right < s.size(); right++) {
+        if (lastSeen[s[right]] >= left)
+            left = lastSeen[s[right]] + 1;
+        lastSeen[s[right]] = right;
+        result = max(result, right - left + 1);
+    }
+    return result;
+}
+```
+
+---
+
+## Problem 4: Max Consecutive Ones III (LC 1004)
+
+**Problem**: Longest subarray of 1s after flipping at most k zeros.
+
+**Pattern**: Variable window — longest with at most k zeros
+
+```cpp
+class Solution {
+public:
+    int longestOnes(vector<int>& nums, int k) {
+        int left = 0, zeros = 0, result = 0;
+        for (int right = 0; right < nums.size(); right++) {
+            if (nums[right] == 0) zeros++;
+            while (zeros > k) {
+                if (nums[left] == 0) zeros--;
+                left++;
+            }
+            result = max(result, right - left + 1);
+        }
+        return result;
+    }
+};
+```
+
+---
+
+## Problem 5: Permutation in String (LC 567)
+
+**Problem**: Check if s2 contains a permutation of s1.
+
+**Pattern**: Fixed-size window (size = s1.length) with frequency matching
+
+```cpp
+class Solution {
+public:
+    bool checkInclusion(string s1, string s2) {
+        if (s1.size() > s2.size()) return false;
+        int freq[26] = {};
+        for (char c : s1) freq[c - 'a']++;
+        
+        int matched = 0, k = s1.size();
+        for (int i = 0; i < s2.size(); i++) {
+            // add right character
+            if (--freq[s2[i] - 'a'] >= 0) matched++;
+            
+            // remove left character when window exceeds size k
+            if (i >= k) {
+                if (++freq[s2[i - k] - 'a'] > 0) matched--;
+            }
+            
+            if (matched == k) return true;
+        }
+        return false;
+    }
+};
+```
+
+**Key Insight**: Maintain a frequency deficit. When `matched == k`, all characters are accounted for.
+
+---
+
+## Problem 6: Fruit Into Baskets (LC 904)
+
+**Problem**: Longest subarray with at most 2 distinct values.
+
+**Pattern**: Variable window — longest with at most K distinct (K=2)
+
+```cpp
+class Solution {
+public:
+    int totalFruit(vector<int>& fruits) {
+        unordered_map<int, int> freq;
+        int left = 0, result = 0;
+        for (int right = 0; right < fruits.size(); right++) {
+            freq[fruits[right]]++;
+            while (freq.size() > 2) {
+                if (--freq[fruits[left]] == 0) freq.erase(fruits[left]);
+                left++;
+            }
+            result = max(result, right - left + 1);
+        }
+        return result;
+    }
+};
+```
+
+---
+
+## Problem 7: Subarray Product Less Than K (LC 713)
+
+**Problem**: Count subarrays where product of all elements < k.
+
+**Pattern**: Variable window — count valid subarrays (each expansion adds `right - left + 1` new subarrays)
+
+```cpp
+class Solution {
+public:
+    int numSubarrayProductLessThanK(vector<int>& nums, int k) {
+        if (k <= 1) return 0;
+        int left = 0, count = 0;
+        long product = 1;
+        for (int right = 0; right < nums.size(); right++) {
+            product *= nums[right];
+            while (product >= k) {
+                product /= nums[left++];
+            }
+            count += right - left + 1; // new subarrays ending at right
+        }
+        return count;
+    }
+};
+```
+
+**Why `right - left + 1`?** When window [left, right] is valid, the new valid subarrays are those ending at `right`: [left..right], [left+1..right], ..., [right..right].
+
+---
+
+## Problem 8: Grumpy Bookstore Owner (LC 1052)
+
+**Problem**: Owner is grumpy on some minutes. Can use technique for k consecutive minutes to suppress grumpiness. Maximize satisfied customers.
+
+**Pattern**: Fixed window to find maximum "extra" gain from the technique
+
+```cpp
+class Solution {
+public:
+    int maxSatisfied(vector<int>& customers, vector<int>& grumpy, int minutes) {
+        int baseSatisfied = 0;
+        for (int i = 0; i < customers.size(); i++)
+            if (!grumpy[i]) baseSatisfied += customers[i];
+        
+        // Find window of size `minutes` that captures maximum grumpy customers
+        int extra = 0, maxExtra = 0;
+        for (int i = 0; i < customers.size(); i++) {
+            if (grumpy[i]) extra += customers[i];
+            if (i >= minutes && grumpy[i - minutes]) extra -= customers[i - minutes];
+            maxExtra = max(maxExtra, extra);
+        }
+        return baseSatisfied + maxExtra;
+    }
+};
+```

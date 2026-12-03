@@ -1,0 +1,3598 @@
+Applied for Google Germany, Got an interviewer from Switzerland. He asked Q1 (telephonic round) of this expierence:
+
+https://leetcode.com/discuss/interview-experience/5720580/Google-or-SDE(L3)-or-BangaloreHyd-or-Aug-24/
+
+First came up with recursive brute force formula, then provided Top down DP approach to enhance time and space complexity.
+
+Result: Moved to onsite.
+
+
+Question was similar to https://leetcode.com/problems/evaluate-the-bracket-pairs-of-a-string/description/
+If you are able to solve this, you could have solve that..
+
+Q1: A town is building a watchtower. The watchtower is located at (0, 0). Each unit height of the watchtower has a cost H. There are N houses located at (x, y) coordinates. Each house will pay cost C if it comes under the surveillance of the watchtower. The horizontal distance covered by the watchtower is the same as it's height. Find out the max profit you can make.
+
+Inputs:
+
+N number of houses
+list of (x, y) coordinates
+H cost to build unit height
+C cost each house pays the watchtower
+In the beginning the watchtower was located at the origin. For the followup he said watchtower location will be provided. The (x, y) coordinates can be floats as well as H and C.
+
+Q2:
+Given two strings s1 and s2, find out if they only differ by the insertion of a phrase.
+
+Example:
+
+The boy goes to the hospital
+The cute little boy goes to the hospital
+'cute litte' is the added phrase everything else is the same so return True
+
+Example:
+
+The boy is nice.
+The girl is nice.
+-> Return False
+
+I think I got lucky with the set of questions. First question I was able to solve in ~15 minutes. I instantly got the approach. The interviewer actually said he only had one question prepared and asked me after this if I wanted to solve another one. TIFU and I said yes but I could only come up with the approach for the second one and before I could start writing code, we ran out of time.
+
+
+
+
+Recently had the phone screen round for Google L3 position India
+was asked only 1 Graph BFS question.
+
+first the interviewer asked me to give the approach for this medium level BFS question , after i finished explaining the approach he gave another followup question to this same problem and this follow up was of hard difficulty.Was able to explain the approach for the hard level followup and code it within time.
+
+passed the screening round, pls wish me best of luck for the next rounds
+
+
+Question details
+You're given a list of elements. Each element has a unique id and 3 properties. Two elements ar
+Please write a function that takes the input and returns all the duplicates.
+
+E1: id1, p1, p2, p3|
+E2: id2, p1, p4, p5
+E3: id3, p6, p7, p8
+in this example we should return {{idl, id2}, {id3}}
+
+
+A recruiter reached out to me on linkedin asking if i would be interested to apply for this role.
+Firstly I thought it was a scam because their email was ending with some @xwf ( which I googled, its extended work force and is legit) but I still couldn't believe it
+After some days I replied saying that I'll go with it
+They scheduled a call for me to discuss about my skills, work experience and everything.
+After the call I received an e-mail asking me to apply for this job posting, I applied and it passed the resume selection phase automatically.
+My recruiter informed that there will be a session explaining everything about Google, I forgot to attend that, I informed them this and they rescheduled it so I joined this one.
+It was generic what is Google, what's this role, there were more than 100 participants in the gmeet.
+
+1st Round : Telephone screening (TPS )
+1 dsa question, level : easy-medium, was able to solve it completely with some hints, explained the time and space complexity, in the end asked some question about how is life working at google to the interviewer, this round was supposed to be 45 min ( like every other round) but it went till 55-60 min.
+I thought i wont move to the next round, in a week recrutier calls me saying im moving to next rounds. They asked me dates for next 4 interviews ( 3 onsite rounds and 1 Googliness&Leadership)
+
+They set up 2 rounds on 1 day and the remaining 2 the next day
+
+Onsite 1 was rescheduled because the interviewer didn't showup, Onsite 2 also they rescheudled because it was on the same day
+
+Onsite 3 and GnL(got rescheudled) were still at same time, but its now Onsite( which was the only interview that happened as scheduled)
+I got a medium to hard problem for all Onsite 1,2,3
+I was able to solve none of them, not even close to getting the anwer
+Topics where backtracking, trees and topological sort
+
+these onsites got rescheduled more than 3 times and it was all delayed by a month.
+GnL round was today, it went super amazing, first question was to introduce myself, I did, the interviewer said they were really impressed and the next questions were based on what i was answering, overall it was pretty good.
+
+Preparation strategy ( which ofc didn't work) : For TPS I just practised with ChatGpt
+For the next 3 rounds I did leetcode 75, didnt finish it. For GnL I practised a mock interview yesterday, watched some youtube videos.
+
+
+
+Given an array of size N, find the maximum length of non-decreasing subarray:
+[0 7 3 10 2 4 6 8 0 9 -20 4]
+ans = 4, [2 4 6 8]
+
+Follow up:
+You can choose any one index and change its value to any number that you like. What will be the longest non decreasing subarray now:
+
+In the same example as before, the answer would now be :
+ans = 6, [2 4 6 8 0 9], by changing 0 -> 8 so the subarray becomes non-decreasing.
+
+Solved using sliding window.
+
+Verdict : Not recieved feedback yet, but interviewer was very friendly the round went pretty well and I gave approach and code of both the questions in the required time.
+
+
+
+Given roots of 2 n-ary trees write code to merge them. Complete the following function:
+
+class Node:
+	name: str
+	value: str
+	children: List[Node]
+	
+def merge(t1: Node, t2: Node):
+Merge Rules for n-ary Trees:
+
+Same Name, Same Level:
+If two nodes (t1 and t2) have the same name at the same level:
+The resulting node will have:
+
+The children of both t1 and t2 combined and recursively merged.
+The value from t2 (i.e., t2.value will replace t1.value).
+Example:
+T1: A: lambda
+	B: hello
+	D: guest
+		E: umbrella
+T2: A: theta
+	C: imp
+	B: hydrogen
+Result:
+	A: theta
+	B: hydrogen (T2's value)
+	D: guest
+		E: umbrella (from T1)
+	C: imp (from T2)
+No Corresponding Node to Merge (Different Name or No Match at Same Level):
+If a node in one tree (t1) has no corresponding node with the same name at the same level in the other tree (t2), that node will be added directly without any merge.
+The order of nodes should be maintained as it is in both trees.
+Example:
+
+T1: B: how
+T2: X: happy
+Result:
+X: 
+	B: how
+	X: happy
+Order Preservation:
+The order of the nodes at each level in the merged tree should be based on their original position in t1 and t2.
+Nodes from t1 should appear in their original order, followed by any nodes from t2 that were not merged.
+Example:
+
+T1: C: are
+T2: A: alpha
+
+Result:
+C: are
+A: alpha
+Example:
+
+T: hey
+	A: lambda
+		B: hello
+		D: guest
+			E: umbrella
+	B: how
+	C: are
+	D: hey
+	A: you	
+
+T: approx
+	B: humble
+	A: theta
+		C: imp
+		B: hydrogen
+	D: oxygen
+	A: alpha
+	X: happy
+
+Result:
+T: approx
+	A: theta
+		B: hydrogen
+		D: guest
+			E: umbrella
+		C: imp
+	B: humble
+	C: are
+	D: oxygen
+	A: alpha
+	X: happy
+Note: I don't remember the exact question but it went something like this
+
+
+Find maximum length of a substring of a string with first charachter lexicographically smaller than its last charachter.
+
+assume string length 10^5 char long, assume 26 small case english letters in string
+
+solve it in linear time.
+
+input : "dbabcb"
+output : 4
+
+Given an origin airport, destination airport, and series of flights determine whether it is possible for a package at the origin to reach the destination. A flight is represented as departure airport, arrival airport, departure time, and arrival time.
+During the transportation, the time that the package leaves the airport needs to be greater than or equal to the time it arrives at the airport. Please determine whether it is possible for a package transfer from s to t. The package arrived at s at time 0.
+
+E.g. 1
+Origin: "NYC"
+Destination: "SFO"
+Flights: NYC → LAX, Departure: 0, Arrival: 4
+LAX - SFO, Departure: 5, Arrival: 7
+Output: True
+
+E.g 2
+Origin: "NYC" Destination: "SFO"
+Flights: NYC →> LAX, Departure: 0, Arrival: 4
+LAX -> SFO, Departure: 3, Arrival: 5
+Output: False
+
+Verdict: I was not able to solve the question on time (30 minutes). My lot of time was wasted in making the adjcaceny list.
+
+
+Update: Moving on to the Final round
+
+I applied for Google Software Engineering III role back in November and a recuiter got back to me to schedule first round. I have 2.5 YOE. I had two telephonic rounds. In the first one, I got recommended for L3 but my recruiter wanted me to give another and get recommended for L4.
+
+Question:
+You’re given a string which may contain "bad pairs".
+A bad pair is defined as a pair of adjacent characters, where they are the same letter in different cases. For example, "xX" is a bad pair, but "xx" or "XX" are not.
+Implement a solution to remove the bad pairs from the string.
+Sample:
+	• Input: abxXw
+	• Output: abw
+Additional Case:
+If the input string is empty:
+	• Input: ""
+	• Output: ""
+
+I used stack to solve the question.
+
+Followups
+1. Can you write some unit test cases for your solution. Think it as if you are designing a feature. What unit test cases will I consider?
+I gave some couple of unit test cases and he was fine with it
+
+2. How will I solve it without using stack and give me a dry test run?
+My response: I used 2 pointers approach gave him some dry test run.
+
+I'm still waiting for feedback. 
+
+
+
+Was given a medium level graph question. Title Broadcast and Shutdown
+given the name of source and destination router, max rannge of all routers and a map of router name and coordinates, return boolean indicatin wheter a signal sent from source can reach destination.
+
+I confirmed my understanding of the question and asked a clarifying question that do I need to just check x and y or do I calculate euclidean distance for example routers placed at 0,0 and 10,10 with max range should not be able to communicate, he said to ignore this calculating and gave a empty helper method getDistance and asked to use this instead.
+
+I discussed the optimal solution solution to do it in 8-10 minutes and when he accepted the solition I coded it out in next 5-10 minutes making an optimization along the way, I kept explaining the code and adjustments along the way but since he told me after explaining the question "Don't mind me I'm replying to emails" he did not seem to listen to what I was saying. After finishing the code we discussed Time complexity which was O(N2), that because there is a while loop doing the iterations on a queue to do a BFS and for each router I get I find node in it's range so this is also O(N), but I kept a hashset of name of visited router to keep track of where I've been and avoid redundant calculations. He asked me to optimize it and hinted towards the findChildren() method, asked how we represent a graph, that assume the routers are static and won't change , all this is hinting towards an adjacency list , which is not provided and if I have to build this then building the adjacency list itself be an O(N2) and an additional O(N2) space, but finding children along the way helps me keep down the space complexity without increasing time complexity.
+This went on for the next 20 minutes, my original solution was done in 25 minutes.
+
+I was not happy with the interview, and received a call from recruitor afrer 2 hours and she told me the feedback was not positive and I need to work on my coding and debugging skills.
+
+I think the interviewer was focused on the O(N2) in traversal and was not able to understand that we can make the traversal O(N) which will force us to build adjacency list which itself will take O(N2) time and O(N2) space.
+
+Cooloff period 12 months!!
+
+Will provide my code in the comment section soon.
+
+Please provide suggesttions if I am wrong so that I don't bomb any other opportunity.
+
+
+You are given undirected and unweighted graph of uppercase nodes. Alice is at A and Bob is at B. Both need to reach at D.
+Both can go in same car from common edge.
+Compute the min distinct edges required for Bob and Alice to reach D.
+
+(F is connected to D)
+
+A -- F
+| \
+C -- E --D
+|
+B -- G -- H
+
+Ans: 4
+A-C-E-D
+B-C-E-D
+
+
+given a string s and a list of strings st.
+
+A string is special if its length >= 3 and it is a subsequence of the string s, and the string should be present in st.
+
+given a string s and st, return true if all the subsequences(length >= 3) are special words. else return false.
+
+I have solved this question using bruteforce recursion generating all the subsequences and checking. Can someone share any better approaches for this? And any idea when I would get the rejection letter?
+
+Have been grinding lot of LeetCode recently for a technical phone interview that I will have with Google soon
+
+What are the technical phone interviews like these days? Any feedback on how to prepare or advice?
+
+
+
+You are given pi in form of a string e.g. pi = "314159265359"
+You have to return a list of indexes where i = pi[i]
+
+consider 1 based indexes.
+for multi digit indexes this is the matching criteria.
+i = 456 and pi[454] = '4' pi[455] = '5' pi[456] = '6'
+string length can go upto 10^6
+
+
+
+Experience - 4.5+ YOE
+Education - Tier 1 college.
+
+Recruiter reached out to me in the month of April'24. Scheduled telephonic Interview after 3-4 weeks.
+
+There will be a total 5 rounds -
+One Telephonic Round
+3 Technical Rounds
+1 Non-Technical Round(Googlyness round)
+
+Round-1: Telephonic Screening Round
+
+Telephonic round was virtual. No much introduction, directly jumped into the problem.
+Interview Duration - Strictly 45min
+
+Ques - Given a range of IP Addresses and Country associated with it. Input will be an IP address and return the Country to which it belongs to based on the ranges ?
+
+Eg.
+Range of IP address - Country
+{ 1.1.0.1 - 1.1.0.10 } - IND
+{ 1.1.0.20 - 1.1.0.30 } - FR etc.
+
+Input(IP address) - 1.1.0.5
+
+Output(Country) - IND
+
+Explaination - As the input IP falls in the Range of 1.1.0.1 to 1.1.0.10 which is mapped to IND
+
+I was able to provide a solution with O(n) and clean code. Follow up question was to provide if any faster solution, I tried to explain the solution with Binary search approach(with some assumptions of the given range to be in sorted) which brings down the time complexity to O(logn) but unable to code as we are out of time.
+
+Provide your approach and solutions below in the comments section, it will help those who are preparing for the interviews. Thank you.
+
+
+
+Problem: Write a function to determine if it's possible to make a single vertical cut through a rectangular cake with non-overlapping toppings such that:
+
+The cut does not intersect or destroy any of the toppings.
+After the cut, both resulting pieces of the cake each contain at least one topping.
+
+List of toppings with their positions [topping (start_x, end_x, start_y, end_y) ]
+Output:
+True/False
+Example:
+Input :
+a (0,6,0, 1); b (7,8,0,4); c(0, 1,2,4) ;
+
+Explanation:
+012345678
+0 aaaaaaabb
+1 aaaaaaabb
+2 cc.........bb
+3 cc.........bb
+4 cc.........bb
+
+It can cut between column 6 and 7 vertically, After the cut, the left piece has topping a, c; right piece has topping b.
+
+
+
+I had Google phone screening round recently. Below is the question asked
+
+Design a data structure for restaurant customers waitlsit which should support
+a. New customer groups can be added to waitlist
+b. A waiting customer group can leave at any time
+c. Given a tableSize, you need to find the right customer group which can be assigned to the input table. A group is eligible for a table if it's size is <= tableSize and among those groups you need to select the one who has arrived first.
+
+For example -
+
+Current waitlist - [4,2,3,6] - In order of their arrival, each element indicates the size of the group
+Customer group of size 5 enters the waitlist then updated waitlist would be - [4,2,3,6,5]
+4th group(index 3) leaves the waitlist. Updated wailist - [4,2,3,5]
+findGroup for table size 3. output - group 2(index 1)
+eligible groups - 2(index 1),3(index 2) for tablesize 3 but since group of size 2 has arrived before group of size 3, return group of size
+Help me with the most optimal solution.
+
+
+
+Initial Question: You are given an n×m grid and start from the bottom-left corner with the goal of reaching the bottom-right corner. The allowed moves are only to the right, diagonally up-right, and diagonally down-right. The task is to determine the total number of unique paths that can lead you from the starting point to the destination while adhering to these movement rules.
+
+Follow-Up 1: A list of specific checkpoints within the grid is now introduced. In this variation, you are required to count only those paths that pass through each of these checkpoints once before reaching the bottom-right corner.
+
+Follow-Up 2: The order of visiting these checkpoints is now specified. For example, if the checkpoints are labeled 1, 2, and 3, any valid path must encounter checkpoint 1 first, then checkpoint 2, and finally checkpoint 3, in that exact sequence, on its way to the destination.
+
+completed all parts of the problem within 30 minutes, including a 10 minute dry run, leaving additional time for discussing Google’s culture.
+
+
+Question asked was you are given a map as a template.
+Given Map -> {"X":"123","Y":"456_%X%"}
+And you will be given with input as String
+"%X%_%Y%"
+In the given input you have replace templates with the values.
+
+Output should be "123_456_123"
+
+About me
+Tier 3 College
+3 YOE in a service based company
+From India , currently in Germany (onsite)
+How Google HR Contacted Me
+I used to apply for the Software Engineer role on the career portal once every month with no luck. I also applied with referrals, but my resume got rejected. However, this time an HR representative from Google reached out to me via email. She asked for information about my current location and my programming language of choice and inquired if I could attend a phone screen round in 2 weeks. I requested 3 weeks instead. She gave me an interview date with 3 weeks to prepare and shared basic documents on the subjects I needed to review.
+
+Google Phone Screen Round
+The interview started with the interviewer introducing himself on Google Meet. The interview began when I opened the interview document.
+
+Sample Input
+array = ["bomb", "book", "g","gift", "go", "goal", "goat", "gum","xray","yellow","zebra"]
+prefix = "go"
+Sample Output
+3
+Problem Statement
+Given the sorted array and prefix, return the number of elements in the array that start with the prefix value. I started by giving a linear approach which takes O(n * k) time complexity (n - length of array, k - length of prefix).
+
+Interview Experience
+He was looking for an optimized approach. Then, I came up with using binary search to find one element that satisfies the prefix condition and then using two pointers to find the count of elements. This was not good enough as in the worst case it would still be O(n * k).
+
+After some time, the interviewer hinted to use binary search to find the left end and right end of the array that satisfies this condition. I started coding two binary search functions, one to find the leftmost element and the other to find the rightmost element.
+
+The interviewer was satisfied with the first binary search (the one to find the left end). For the second binary search (the one to find the right end), I was missing an extra condition. While trying to figure it out, the time ended (interview time - 45 mins).
+
+The interviewer asked for feedback on how the process was and shared some of his own feedback. He told me my communication was good, but I need to be more open-minded about the logic.
+
+Result
+The HR called me the next day and told that the interviewer rejected me and told I can reach back after 1 year.
+
+
+
+
+Suppose that you have an assortment of lego blocks, they're all height 1 and width 1 but can have varying lengths. The lengths of the blocks will be an input of the program and you have an infinite number of each block length. (So available_block_lengths = []int)
+
+You want to build a wall of length X and height H, in such a way that the intersection of two blocks in one layer never lines up with the intersection of two blocks in a different layer. Given this information, output the number of different valid permutations in which such a wall can be built with the available blocks.
+
+So for example, if we had blocks of length 1 and 2 and the wall width was 3 and height 3, the output should be 2:
+
+|oo|o|
+|o|oo|
+|oo|o|
+
+And
+
+|o|oo|
+|oo|o|
+|o|oo|
+
+
+Problem: in a ocean there are islands marked by 1. water s represented as 0. Determine how many unique shapes(no rotation or mirror) among these islands. 4-directional connection.
+
+Example input:
+[[ 1, 1, 1, 1, 0, 0],
+[ 1, 1, 0, 0, 0, 1],
+[ 0, 0, 1, 1, 0, 1]
+[ 1, 1, 0, 0, 0, 0]
+[ 0, 0, 1, 1, 1, 1],
+[ 1, 0, 1, 1, 0, 0],
+]
+
+Example answer: 4. (the 2 6-sized island, the 2 2-sized island, the 1 2-sized island, the 1 1-sized island)
+
+Standard BFS/DFS problem with a translation of the starting point to origin of each island. I got it done correctly and optimally with O(n) complexity.
+
+The following up is: now allows rotation and mirroring, shapes are considered the same if they can be rotated and mirrored to the same. The only way i can think of is to enumerate all the rotations and mirroring combinations of an island and checking for uniqueness in a set. But i dont feel optimal, and the interviewer hinted by saying how do you normalize a shape. I did not get to it. How to do normalization of shapes to avoid enumerate all the rotations and mirroring combinations?
+
+
+Hi everyone! I recently interviewed for an L5 Software Engineer role at Google and wanted to share my experience to help fellow folks preparing for Google interviews.
+
+YOE: 5.5 years
+Prior Experience: Entrepreneur, Tier 1 College
+
+Disclaimer
+
+Due to NDA, I cannot share the exact questions from my onsite interviews. However, I’ve included similar LeetCode questions that closely resemble the ones I was asked. If you can solve these, you should be well-prepared for the actual interview questions.
+
+Coding 1 - (early June)
+
+Question - https://leetcode.com/discuss/interview-question/416316/google-onsite-software-engineer-huffman-coding-algorithm
+Experience: I took almost 30 mins to understand the problem and to clarify my approach with the interviewer. I took another 10 mins to code and got the perfectly working code covering all the edge cases in the first try. Taking some time to clarify the approach in the beginning helped me to write the code in the first try.
+Self Verdict: Hire
+
+Coding 2 - (early June)
+
+Question - https://leetcode.com/discuss/interview-question/1244429/google-phone-interview-org-structure-modification
+Experience: I had a strange experience during the interview. The question was an easy one but the interviewer wanted me to solve it pretty quickly. Whenever I take a moment to pause and think, the interviewer started giving me hints and asked me to proceed further. I was able to solve the question and answered the follow ups too. But during the feedback, they wrote that the candidate solved the problem only after giving the hint.
+Self Verdict: Lean Hire
+
+Coding 3 - (mid June)
+
+Question - Couldn't find it online. It was something related to routers and 3D BFS and UF algo
+Experience: This was my best interview round. I explained my approach and got a go to write the code from the interviewer. Finished my code within 20mins and answered 3 follow up questions for which I wrote the code (definetly with some errors) as well
+Self Verdict: Strong Hire
+
+System Design - (early Aug)
+
+Question - design a distributed cache optimized for the given task (a task was pasted on the screen)
+Experience: I started the discussion well and was able to solve the functional requirements within 20mins. Though I asked the interviewer on which aspects I should be dive deeper, I didnt exaclty get any signal on what they want hear. So I ended up making lots of self decisions and also hopped here and there a bit. This wasted some time until I finally concluded my solution.
+Self Verdict: Lean Hire
+
+GnL - (early Aug)
+
+Experience: This round went really well. I followed the STAR format and answered every question with examples. Tried to keep my answers diplomatic but at the same time actionable. The interviewer seemed very engaged listening to my stories/ideas/thoughts
+Self Verdict: Strong Hire
+
+3 team match rounds - I had more or less similar experience in all the 3 rounds. Mostly discussions about my background, what the team does and what they want from the candidate.
+Imp Tip - Try to link any of your past experiences with the team's future projects. People dont prefer candidates who can solve the problem, rather they prefer the candidates who have already solved such problems (in my opinion)
+
+Additonal system design round - (mid Dec)
+Question - Tiktok style Google news
+Experience: I started the interview very well and got to the ideal solution within 30 minutes. Seeing this, the interviewer modified the problem statement and asked me to redesign it. We had a great discussion and argued on various approaches. Finally they seemed to be conviced with my approach.
+Self Verdict: Strong Hire
+
+Overall, I was able to convice the HC with my packet (definelty has 2 LH) and I recieved the offer letter 2 days ago! 🎉
+
+Hope this helps anyone preparing for Google interviews. Feel free to ask questions and Good luck for your interviews! 😊
+
+
+
+
+
+
+Round 1
+
+You are trapped in a grid where some cells contain walls, some are occupied by zombies, and others are open paths. Your goal is to find the shortest path from the start point to the gate (exit), while staying as far away from the zombies as possible.
+
+Grid Details:
+
+The grid is represented as a 2D matrix.
+Each cell in the matrix can be one of the following:
+'S': Start position (You begin at this location).
+'G': Gate (Your goal is to reach this location).
+'Z': Zombie (You should avoid these cells as much as possible).
+'W': Wall (These cells are impassable).
+'0': Open cell (You can move through these cells).
+Movement:
+
+You can move up, down, left, or right, but cannot move diagonally.
+You cannot move through walls.
+Your priority is to stay as far away from zombies as possible while still finding the shortest path to the gate.
+Task:
+Write a function that takes this matrix as input and returns the path so you stay as far as possible from zombie.
+
+Round 2
+
+Interview Question: Efficient Search Engine with Recent Query Management
+Problem Statement:
+
+You are tasked with designing a search engine component that keeps track of the most recent search queries performed by users. The system should store a maximum of n unique search queries, ensuring that the most recent searches are easily accessible.
+
+When a search query is performed:
+
+If the query is already stored, it should be moved to the front of the list, marking it as the most recent query.
+If the query is new and the list is full (containing n queries), the oldest query should be removed to make room for the new one.
+The system should allow retrieval of the top n most recent queries, with the most recent queries appearing first.
+
+Requirements:
+
+Implement a class called SearchEngine that supports the following methods:
+
+search(query: string): void - Adds a search query to the system.
+topSearch(n: number): string[] - Returns the top n most recent unique search queries.
+Optimize the implementation for:
+Searching better than O(n)
+
+
+
+
+Round 1:
+
+Given a set of photos ids (inclusive of favourite Ids), and favourite ids () (No duplicates in photos and favourites)
+Write a **iterator** that returns favourite photos ids then photos ids (in the given order),
+without any duplicate.
+Input:
+Photos: [p10,p2,p3,p4,p5,p6,p7,p8,....]
+Favourite: [p8,p4,p10]
+Output: 
+[p8,p4,p10,p2,p3,p5,p6,p7,....]
+Second Part: If Favourite and photos is given in sorted order, how would you optimize, as I have used the hashset?
+
+**Edited**: for second part favourite and photos were given in sorted order.
+Round 2:
+
+Given a stream of message with timestamp,return the valid message in the same order of input 
+having conditions that any duplicate messages that are with in 10 sec should be 
+discarded (message at t and t+10 both need to be discarded).
+Input:
+10 a
+12 b 
+13 a
+15 c
+15 b
+22 a
+30 b
+35 a
+35 c
+....
+
+Output:
+15c
+30b
+35a
+35c
+...
+Round 3 :
+
+There is a three-digit combination lock (like a suitcase lock) .Find the number of distinct combinations that will open the lock.
+Each digit rotates in a circular fashion, for example, 0, 1, 2, 3, ...,  (numOptions - 1), 0, 1, 2, ...
+
+There are two lock combinations that can unlock this, one set by the user and the other is a bypass combination.
+
+The tolerance of error is "tolerance", meaning as long as each digit is within "tolerance" of the set number, the lock will open. 
+A tolerance of 0 requires an exact match for the combination.
+
+For example, if numOptions is 10 and tolerance is 2, with the user and the bypass combinations of:
+[0 1 2] -> 1 1 1 would open
+[3 4 5]
+
+then either [0 9 4] or [1 3 7] can open the lock, but [0 4 5] will not.
+
+Write a function to output the number of distinct lock combinations (mathematical permutations, since order matters) that can open the lock.
+
+int countNumberCombinations(
+    int[] user, 
+    int[] bypass, 
+    int tolerance, 
+    int numOptions) {
+    // Implement the function here
+}
+Round 4:
+
+          Internal<len=26>
+           /            \
+  Leaf<len=5>:ABCDE     Internal<len=21>
+                         /               \
+            Leaf<len=10>:FGHIJKLMNO     Leaf<len=11>:PQRSTUVWXYZ
+			
+Had given this kind of structure where lead node will have some text along with it. 
+First I need to write the datastructure or class to represent this structure.
+Then write a function to find the substring in the given internal with strdindex and of given length 
+String findSubstring(Internal iternal,int strIndex, int length) -> substring of internal
+
+Input: Internal<len=21>, 5, 10
+Output:  KLMNOPQRST 
+
+Input: Internal<len=21>, 11, 5
+Output:  QRSTUV
+
+Approach: I have used the inorder travesal along with generating the string at every leaf node.
+Update: Added round 4.
+
+
+
+
+ontext:
+There is a N player tournament. Players have rank 1 to N and each player has a unique rank. Assume that the best player always wins.
+
+The tournament is knockout format. Which means if we have 8 players [a b c d e f g h] with their ranks [1 2 3 4 5 6 7 8], the tournament will look like this:
+1st round: [a b] [c d] [e f] [g h]
+2nd round: [a c] [e g]
+3rd round: [a e]
+champion : [a]
+
+We are calling [a b c d e f g h] or [1 2 3 4 5 6 7 8] a "draw" where in the 1st round: first two players meet in the first match, the next two players meet in the second match and so on.
+
+In the 2nd round: in the first match, the winner of the first match of 1st round and the winner of the second match of 1st round will play together. And similarly in the second match,
+the winner of the third match of 1st round and the winner of the fourth match of 1st round will play together.
+
+In short: given a draw, if we don't change the order of the players, players will meet in their order on the draw, and of course the winner moves to the next round. The tournament ends when there is only a single player is remaining.
+
+Problem:
+A draw is a valid draw when in each round, the best (based on rank) player plays with the worst player, the second best player plays with the second worst player and so on.
+
+Problem 1:
+Given a draw, find out whether it is a valid draw.
+
+Round 1: [1,8,6,2,7,3,4,5] -> valid
+Round 2: [1,2,3,4] -> invalid
+
+Round 1: [1,8,4,5,3,6,2,7] -> valid
+Round 2: [1,4,3,2] -> valid
+Round 3: [1,2] -> valid
+
+Round 1: [1,8,4,5,2,7,3,6] -> valid
+Round 2: [1,4,2,3] -> valid
+Round 3: [1,2] -> valid
+
+
+Given a String array words contains words and an integer array score contains score of each word such that score[i] represents score of word at ith position. Find the max score you can achieve using the combination of words with following rules :
+
+you're given limit integer value, the combination of words used to get maxscore cannot exceed the size limit provided in limit value.
+any word can be used multiple times . Eg: words=[sun,moon] score=[5,4] limit=7 then maxscore=10 as the score of combination "sunsun"=5+5=10 and has size 6 which is less than limit 7, hence condition is satisfied.
+words are allowed to overlap and form new word. After overlap, the new word can have combined power.
+Eg. words=[energy, green] score=[4,3] limit=9 then we can use new formed word greenergy with score value =(4+3)=7 here maxscore=7 as greenergy having score=7 and size=9 can be used here
+Constraints:
+
+1 <= n <= 100
+words array contains unique words
+Sample Input
+
+Input: n=3 words=["pack", "acknowledge", "edged"] score=[2,12,3] limit=13
+Output: 15
+Explaination: Here new combination can be 
+["pack", "acknowledge", "edged", "acknowledged", "packnowledge", "packnowledged"] with 
+score=[2, 12, 3, 15, 14, 17]
+So, packnowledged can picked from the combination to form maxscore=17
+it also maintain the word limit rule that -
+size(packnowledged)  <= limit
+13 <= 13, hence maxscore = 17 as answer.
+This hard question was asked to me in google interview.
+Does anyone know how to solve this?
+
+Experience: Pretty disappointed with the interviewer since they were not well versed with the question and pointed out redundancy in my code which will not work and it cost me 10 mins of my interview and a lot of confusion:(.
+I can't believe Google has so many incompetent interviewers who do not do their research on questions before asking them. I expect my interviewer to be well-versed of the question they ask so that they can at least understand different approaches a candidate may take.
+
+Question & My Solution
+Does anyone knows kind of same leetcode question?
+Closest question I can find on leetcode: https://leetcode.com/problems/largest-rectangle-in-histogram/description/
+
+Three players, A, B, and C play an online game. 
+The game consists of a map in the shape of an RxC grid.
+Each player has to capture one or more cells in the RxC grid. 
+So, after the game, each cell would have the name of the player who captured it.
+
+The winner of the game will be the player who covers the largest rectangle area in the RxC grid. 
+Find the area of that largest rectangle.
+  
+Example:
+
++---+---+---+---+
+| B | A | A | C |
++---+---+---+---+
+| B | A | A | B |
++---+---+---+---+
+| C | C | A | A |
++---+---+---+---+
+| B | B | C | C |
++---+---+---+---+
+  
+In the above 4x4 grid, the size of the largest rectangle is 4 and the corresponding winner would be A.
+  
+  
+  size? = 1000x1000 
+  cellsFilled? = true
+  there can be more players.
+  no.of players as List<String>
+  no more than 50 players
+  
+  String board[][];
+  List<String> player;
+  
+p = no. of players
+rxc = rows and column
+
+O(p x (rxc + (r * r)))
+ O(p * r*c)
+
++---+---+---+---+
+| 0 | 1 | 1 | C |
++---+---+---+---+
+| 0 | 1 | 1 | B |
++---+---+---+---+
+| 0 | 0 | 1 | A |
++---+---+---+---+
+| 0 | B | C | C |
+
+  
+  iterating for player A
++---+---+---+---+
+| 0 | 1 | 1 | 0 |
++---+---+---+---+
+| 0 | 2 | 2 | 0 |
++---+---+---+---+
+| 0 | 0 | 3 | 0 |
++---+---+---+---+
+| 0 | 0 | 0 | 0 |
+  
+    
+String getWinner(List<String> players, String[][] board) {
+        String winner = "";
+        int max = 0;
+        for(String p: players) {
+            int maxRectangleForPlayer = getMaxRectangleSize(board, p);
+            if(maxRectangleForPlayer > max){
+                max = maxRectangleForPlayer;
+                winner = p;
+            }
+        }
+
+        return winner;
+    }
+
+// getMaxRectangleSize & getRectangleSize are slight modification of https://leetcode.com/problems/largest-rectangle-in-histogram/description/
+    int getMaxRectangleSize(String[][] board, String player) {
+        int[][] heights = new int[board.length][board[0].length];
+        //come back to merge these loops
+        for(int r = 0; r < board.length; r++){
+            if(board[r][0].equals(player)) {
+                heights[r][0] = 1;
+            }
+        }
+
+        for(int r = 1; r < board.length; r++){
+            for(int c = 0; c < board[0].length; c++){
+                if(board[r][c].equals(player)) {
+                    heights[r][c] = heights[r - 1][c] + 1;
+                }
+            }
+        }
+
+        //
+        int max = 0;
+        for(int r = 0; r < board.length; r++){
+            //rectangle size if I take height as heights[r][c]
+            int rectangleSize = getRectangleSize(heights, r);
+            max = Math.max(max, rectangleSize);
+        }
+        return max;
+    }
+
+     int getRectangleSize(int[][] heights, int r) {
+
+        int[] row = heights[r];
+        int[] leftBoundary = new int[row.length];
+        leftBoundary[0] = -1;
+        for(int c = 1; c < row.length; c++) {
+            int prev = c - 1;
+            while(prev >= 0 && row[c] >= row[prev]) {
+                prev = leftBoundary[prev];
+            }
+
+            leftBoundary[c] = prev;
+        }
+        int[] rightBoundary = new int[row.length];
+        rightBoundary[rightBoundary.length - 1] = heights.length;
+        for(int c = row.length - 2; c >= 0; c--) {
+            int next = c + 1;
+            while(next < row.length && row[c] >= row[next]) {
+                next = rightBoundary[next];
+            }
+
+            rightBoundary[c] = next;
+        }
+
+        int max = 0;
+        for(int c = 0; c < row.length; c++) {
+            int currRectangleArea = row[c] * (rightBoundary[c] - leftBoundary[c] - 1);
+            max = Math.max(max, currRectangleArea);
+        }
+        return max;
+    }
+Verdict: Rejected
+
+
+Given an array of integers, select K elements such that product is maximized. Return product.
+
+Did a sorting based approach - but missed some cases where all the numbers were negative, followup was
+
+No extra space after sorting
+No sorting - suggested Priority queues.
+How would u do it?
+
+Had my google phone screen on Jan 13th for Google Banglore L4.
+
+Interviewer was from Zurich and asked a simple question. Given a string with +, - and parenthesis(only 1 level deep) , we need to simplify the expression.
+
+a+b+a+c-b-b-b+(d+c) => 2a-2b+2c+d
+
+Did a single pass solution while keeping a flag to track "-(" , Used the flag to check each operand sign and added to hashmap, later traversed the hashmap to print each single variable with count.
+Missed to print '+' in the last string , as i only thought of to_string on negative operations. As time was over did not get to dry run my code aswell.
+Interviewer mentioned me to add a comment //Need to address '+' addition in result
+Above the line where the check needs to happen.
+
+Havent heard back from the recruiter as of now..
+Do I stand a chance ?
+
+Update: Profile was not shortlisted.
+
+
+
+Given a Binary tree having nodes with value 0 and 1. write a function to return the number of islands ?
+
+Follow Up Questions-
+
+Return the sizes of unique islands
+
+
+A variation of https://leetcode.com/problems/text-justification/description/
+If you can do this, you can do the question also.
+
+I dont think I did very good, but in case I pass and go to next round I will update with those questions
+
+Update: Moved to onsite rounds, last round remaining
+will post Ques. once done
+All questions were from prev question list made by @leethard
+
+
+Validate if the equation is syntactically correct.
+
+Valid operators: +, -, a-z, (, )
+Test cases:
+Valid - a + x = b + (c + a)
+Invalid - a + x = (ending with =; doesn't have RHS)
+Invalid - a + -x = a + b (- in -x is a unary operator)
+
+
+You are given a string containing only parentheses ('(' and ')') and digits (0-9). At the index of a digit, you must delete a number of parentheses to the left of the index equal to the digit's value. Return true if it is possible to balance the parenthesis of the input.
+
+Example 1 Input: ((2)) Output: False Reason: Only possible string is unbalanced: "))"
+
+Example 2 Input: ((((2)) Output: True Reason: Only possible string is balanced: "(())"
+
+Example 3 Input: (()1(1)) Output: True Reason: Multiple possible strings and one is balanced: ")())", "(())", "()))".
+
+Background: 
+
+1.Digits should not be included in the result string, although that doesn't matter for calculating the boolean result.
+
+2.If a digit doesn't have enough characters to the left to delete, then return false.
+
+
+This was asked in Google Phone Screen.
+Input :
+2 3 4
+List of all operators including "(" and ")".
+Target = 20
+
+Output = ( 2 + 3 ) * 4
+Return list of all such expressions which evaluate to target.
+
+I prososed to do it via Backtracking but he said try if you can do it via trees.
+Finally, wrote code using backtracking but it wasn't completely done.
+
+Let me know your solution using trees/backtracking.
+
+Same as : https://leetcode.com/problems/expression-add-operators/
+
+
+
+
+Question 1:
+You are given an array of length n and q queries. Each query consists of two indices [l, r], representing a subarray from index l to r (both inclusive). For each query, we are allowed to subtract 1 from any subsequence within the range [l, r]. After processing all the queries, determine whether it's possible to make all elements of the array equal to zero.
+
+Example:
+arr = [1, 2, 3]
+queries = [[0, 1], [1, 2], [0, 2], [1, 2]]
+
+Output: true
+
+Explanation:
+query --> arr -- subsequence
+[0, 1] --> [0, 1, 3] -- {1, 2}
+[1, 2] --> [0, 0, 2] -- {1 , 3}
+[0, 2] --> [0, 0, 1] -- {2}
+[1, 2] --> [0, 0, 0] -- {1}
+
+Question 2:
+You are given a struct Block in C++ that represents the time during which a person is busy, with attributes: personId, startTime, and endTime. You are also given an integer totalTime which represents the total duration. The task is to find the time intervals during which all the persons are free.
+
+
+
+I had my google phone screen today and completely choked.
+
+You're given a list of elements. Each element has a unique id and 3 properties. Two elements are considered as duplicates if they share any
+of the 3 properties. Please write a function that takes the input and returns all the duplicates.
+
+Input:
+E1: id1, p1, p2, p3
+E2: id2, p1, p4, p5
+E3: id3, p6, p7, p8
+
+Output: {{id1, id2}, {id3}}
+
+Input:
+E1: id1, p1, p2, p3
+E2: id2, p1, p4, p5
+E3: id3, p5, p7, p8
+
+Output: {{id1, id3, id3}}
+
+Does anyone know how to solve this?
+
+Find the total number of subsets of an array such that the LCM of elements in each subset is divisible by k.
+
+Constraints:
+size(arr) ≤ 10^5
+1 ≤ arr[i] ≤ 10^9
+1 ≤ k ≤ 10^9
+
+Input: arr = {1, 7, 3, 2, 5}, k = 7
+Output: 16
+
+Input: arr = {2, 3, 1, 6, 1}, k = 6
+Output: 20
+
+
+
+
+Phone Screening
+Interview
+given a string with combination of operators & operands. The numbers are floating point integers. Process the string to find the final result.
+Operators will be fixed length corresponding to their usual meaning ie add, mul, sub, pow, div
+see examples below
+
+add(1,2)
+mul(2e3, sub(4,2))
+add(2.4, pow(2,4e4.5))
+overflows & division by 0 will not be there.
+
+Hint for c++ users use strtod()
+
+
+
+Any body knows a solution for https://leetcode.com/discuss/interview-question/2061238/google-onsite/1510008 ?
+
+
+
+Phone Screen :
+Minimalistic IDE : This was given for the interview
+I opted my language as Java
+Problem statement was mentioned verbally
+EntityID = int
+Entity = {
+type : ‘file’ | ‘directory’
+name : String
+Children : Collections of files/directory
+Size : int
+
+}
+
+Calculate the size of entity ID which has been given
+FileSystem : HashMap<EntityID, Entity>
+Example :
+root (ID : 2) :
+		dir (ID : 1) :
+				file (ID : 3 ) : size = 200b
+				file (ID : 4 ) : size = 100b
+		file (ID : 5) : size = 300b
+So here the size of entityId=2 which is root is (200 + 100 + 300) which is 600b
+
+FileSystem : HashMap<EntityID, Entity>
+
+FileSystem : { 1 : {type='dir', name='dir', children=[1,5]},
+					  2 : {type='dir', name='root', children=[3,4]},
+					  3 : {type='file', name='file', size=200b},
+					  4 : {type='file', name='file', size=100b},
+					  5 : {type='file', name='file', size=300b}}
+Follow up :
+If the data is static where would you store it ?
+What if the file size if in GB ?
+How would you handle for directory case ? (children might have file or dir)
+Final Verdict : Rejected
+I was able to solve this and was able to give answer for the follow ups as well. But I don't know what went wrong.
+Feedback was given as borderline in some areas and good in some areas.
+
+Do upvote if you find this information useful :-)
+
+
+
+Given a list of offsets, ordered by when they are processed, return a list of offsets that represent the greediest order of commits.
+That is, when an offset CAN be committed, we MUST commit it.
+
+We can commit an offset X when EITHER:
+
+X = 0, since it is the first message of the stream
+All offsets < X are either ready to be committed or are already committed
+If we cannot commit offset X, we represent this as -1.
+
+Example 1:
+Input: [2, 0, 1]
+Output: [-1, 0, 2]
+
+Example 2:
+Input: [0, 1, 2]
+Output: [0, 1, 2]
+
+Example 3:
+Input: [2, 1, 0, 5, 4]
+Output: [-1, -1, 2, -1, -1]
+
+We never have duplicate offsets.
+
+Follow-up do it in O(n) time and O(1) space complexity
+
+Was asked a question to find the largest k digit number , where number is to be choosen from the given array maintaing the order For example:
+
+Arr=[4,9,0,2] k=2
+Largest Number: 92
+
+[4,0,2,9], K=2
+Largest Number: 49
+
+I started with brute force recursion followed by DP on this , i optimised it further using heap and final time complexity was O(nlogn)
+
+Wrote the code for heap solution
+
+https://leetcode.com/problems/reorganize-string/description/
+
+Position : L4
+Experience : 3 Years
+
+Round : Phone Screening
+
+Problem 1 :Given one struct of time interval with using that i have to return in bool that are they overlapping 2 intervals or not.
+struct TimeInterval{
+int id ;
+int startTime;
+int endTime;
+};
+bool overlapping( TimeInterva t1, TimeInterva t2){}
+
+this problem i completed in 8-10 minutes with dryrun of the test cases;
+
+Problem 2 : Given stream of time interval tell that min how many cars will be used to book for all timeintervals;
+
+Given : {{1,3}, {2,5},{6,8},{7,10},{9,10}}
+output :
+car1 : {1,3},{6,8},{9,10}
+car2 : {2,5},{7,10}
+
+taken 2-3 minutes for building the logic in my mind
+I explained the algorithm : 5-7 minutes
+written the psuedocode : 5 minutes
+completed 80% of the code : 10 minutes
+Explained Time complexity and Space Complexity : 2-3 minutes
+and Times up
+
+Note : Never opt for Indian Interviewer
+
+
+Do let me know , if you have seen this question before and how would you solve this and what could be most optimised solution tc and sc for same.
+
+I was able to code with tc: O(mn + nlogn) and sc: O(mn)
+I'm not sure if any other more optimised solution exists.
+
+You are given a list of items grouped into sections, each of equal size. The first input is a 2D array where each sub-array represents a section with the item numbers. For example, {{2, 2, 6}, {1, 3, 4}, {2, 3, 4}}.
+
+You need to reorganize the items such that each section has the item numbers in ascending order, with no repeated item numbers within a section. The structure must be preserved, meaning the number of sections and the number of items per section should remain unchanged.
+
+
+
+
+I just failed my google phone screen. Even after solving 150 neetcode and total of 550 problems on leetcode was not able to solve this one.
+inputs:
+
+int n - [0..n-1] digits in the array, 
+int[]arr1 - [0, 1, 2] len 3 values will be valid and will use the digits in the range of 0 to n-1
+int[]arr2 - [2, 3, 1] len 3 values will be valid and will use the digits in the range of 0 to n-1
+arr1 and arr2 can contain duplicate values and also all values can be equal. arr1:[0, 1, 2] arr2:[0, 1, 2]
+int t - will be used to calculate upper and lower bound for each digit in the array. `0<=t<=n`.
+Function signature
+
+int solve(int n, int t, int[]arr1, int[]arr2) {
+}
+Return how many distinct combinations (length of 3) we can create. Distinct - order matters [0, 1, 2] [2, 0, 1] is distinct. [0, 1, 2] [0, 1, 2] not distinct
+E.x
+
+n = 3
+arr1[0, 1, 2]
+arr2[2, 0, 1]
+t = 1
+So first we have 2 distinct combinations initial values [0, 1, 2] and [2, 0, 1].
+When t = 1 that means arr1[0] + 1 is the upper bound arr1[0] - 1 is the lower bound and it wraps around.
+from our example we can create [1, 2, 0], [2, 1, 0] [1, 1, 2] ... for the arr1 and so on.
+
+I really struggled with the idea of t and what does it represent? And interviewer was really helpful and showed creating different combinations using t.
+
+t represents upper = (arr[i] + t)%n lower = (arr[i]-t) + n and bounds are included. So if we use our example: arr1[0]'s upper=1 lower=2(cause of wrapping) and you can use any of 0 1 2 for the first digit and same goes for the other ones as well. Upper and lower naming might be bad cause of wrapping you can just think of it as the range limits for a digit you can use.
+
+I could not solve the problem in the given time and interview ended.
+
+I tried solving it after the interview finished.
+Idea was to substract overlapping combinations from maximum combination you can get based on t.
+
+For each digit you can have (1+2L*t) digits to choose from. L-is long in java.
+So for single array of length 3 the maximum number of distinct combination is (1 + 2L * t) * (1 + 2L * t) * (1 + 2L * t). Finding this math formula took enough time
+Since we have 2 arrays it is 2*(1 + 2L * t) * (1 + 2L * t) * (1 + 2L * t) but when they don't overlap
+I guess the whole point of the problem was to counting how many overlaps are there in a given input.
+
+int getOverlaps(int d1, int d2, int t, int n) {
+        if (d1 == d2) {
+            return 2 * t + 1;
+        }
+        Set<Integer> set = new HashSet<>();
+        int count = 0;
+        System.out.println("d1");
+        for (int i = 0; i <= t; i++) {
+            int upper = (d1 + i) % n;
+            int lower = d1 - i;
+            if (lower < 0) lower += n;
+//            System.out.println(i + " " + d1 + "->" + lower + " " + upper);
+            set.add(lower);
+            set.add(upper);
+        }
+        System.out.println("d2");
+        for (int i = 0; i <= t; i++) {
+            int upper = (d2 + i) % n;
+            int lower = d2 - i;
+            if (lower < 0) lower += n;
+//            System.out.println(i + " " + d2 + "->" + lower + " " + upper);
+            if (set.contains(upper)) count++;
+            if (upper != lower && set.contains(lower)) count++;
+        }
+
+        return count;
+    }
+
+
+    /**
+     * how many distinct combinations are there?
+     *
+     * @param n      digits [0...n-1] can be used in the combinations(arr2, arr1)
+     * @param arr1   arr1 combination int array of length 3
+     * @param arr2 arr2 combination int array of length 3
+     * @param t      tolerance
+     * @return long distinct combination count
+     */
+
+    long solve(int n, int[] arr1, int[] arr2, int t) {
+        long max = 2 * (1 + 2L * t) * (1 + 2L * t) * (1 + 2L * t);
+        long totalOverlaps = 1;
+        for (int i = 0; i < 3; i++) {
+            int overlaps = getOverlaps(arr1[i], arr2[i], t, n);
+            totalOverlaps *= overlaps;
+        }
+
+        return max - totalOverlaps;
+    }
+Time: O(2t) Space: O(2t)
+How would you approach this problem?
+
+
+Given a string, your task is to generate a list of substrings such that while appending all of the substrings in the list should give back the original string. If the resulting substring is not already present in the list, it should be added to the list.
+
+Examples:
+
+Input: "GOOOOOOGLE"
+Output: ["G", "O", "OO", "OOO", "GL", "E"]
+
+Input: "GOOOOOOGLEG"
+Output: ["G", "O", "OO", "OOO", "GL", "E", "G"]
+handling edge case
+
+
+Q: There is stream of float values (-inf, inf) which is coming as input and an integer D.
+
+We need to find a set of 3 values which satisfy condition - |a - b| <= D, |b - c| <= D, |a - c| <= D, assuming a,b,c are 3 float values. Print these 3 values and remove them and continue ....
+
+Constraints -
+All values in stream will be unique.
+D -> [0, inf)
+
+Eg:
+Input stream - [1,10,7,-2,8,....], d = 5
+Output - (when 8 comes, then print "7 8 10" and remove them and continue)
+
+class Solution {
+	private int D;
+	void init(int d) {
+		this.D = d;
+	void func(float item) {
+		// implement
+	}
+}
+What data structure should be used here, and what approach can be applied?
+
+
+
+Very different problem than I expected and very broad, no help from the interviewer on what exactly to implement - Position: Senior SDE Google Cloud:
+
+You have a backend system that stores all versions of a JSON object. You need to reduce the amount of data stored, how would you design the API.
+I assumed they wanted to write a function to do a JSON diff of current state vs new state so we only store the diff. Had no feedback whatsoever from the interviewer while working on it, so I have no idea what they expected.
+
+Ended up creating a function that returns a diff give two json objects and that's all I managed to do with the time I had. Still waiting to hear back if its a pass or not.
+
+
+
+
+Given an array of distinct elements, you can choose any subset from the array and reorder them. You can place following operators between them: +, -, *, /, (, ) and evaluate the value of the expression. Your task is to find the minimum positive number which cannot be formed using the array elements. You can use the elements of an array only once for an expression.
+
+Example 1:
+Input: [1, 2]
+Output: 4
+Explanation:
+1 and 2 are already present in the array.
+You can make 3 by adding 1 and 2 i.e. 3 = 1+2
+There no possible way to make 4.
+
+Example 2:
+Input: [1,2,3]
+Output: 10
+
+Can someone help with the optimized approach for this question?
+
+
+Given a grid of length m * n & different shapes (rectangle, square or L shape), return true if by picking all the shapes can it be made fit into the m * n grid without gaps.
+
+The given shapes are allowed to be rotate multiple times or can also be fliped multiple times, we can perform any combination of rotation & flipping to make sure that the shapes are fitted on m * n grid without any gaps.
+
+Decide the input to the function on your own, return type will be a boolean.
+
+1. Rectange : 
+    AA
+    AA
+    AA 
+
+Example : 
+    1. Rotating it by 90 degree 
+
+    AAA
+    AAA
+
+	2. Rotating it by 180 degree 
+
+	AA
+	AA
+	AA 
+
++Any combination of rotation or flipping. 
+
+2. L shape 
+
+    A
+    A
+    AA
+
+    1. Flipping  
+      A
+      A
+    A A
+
+    2. Rotating it by 90 degree  
+
+    AAA
+    A
+
++Any combination of rotation or flipping. 
+
+3. Same thing with square can be rotate or fliped, (Techinically doesn't matter with square it'll look same). 
+Question 1 :
+
+Let's say given input 4*4 matrix/grid and shapes as below  
+
+L shape 
+
+A
+A
+A 
+A A 	
+
+B 
+B
+BB
+
+Sqaure 
+C C 
+C C 
+
+Rectangle 
+D D D 
+
+The final result, hence return true. 
+A D D D		
+A C	C B
+A C C B
+A A B B
+Ps - I came up with the approach where I said I'll perform a dfs on a matrix. I'll store the shapes in the map, where the key of the map will be the shape and the value of the map will be list of all possible premutation of that particular shape. Now apply the dfs try one shape from each key, if it any point there are gaps just backtrack & try different shape of that particular key.
+
+Here I even said to the interveiwer that it's not necessary to make the shape fit the matrix since at the end we just have to return true or false.
+
+I took some time for coding the solution, wasn't able to complete it in 45 mins, while coding it up there were some mishaps.
+I have previously solved around 1000 questions on leetocede but still wasn't able to clear this round, I know the fact that the quality over quantity matters but sill, any feedback will be welcomed.
+
+
+
+9
+
+
+14
+
+Comments (14)
+
+Sort by:Best
+Type comment here...
+Comment
+
+raghav_aditya
+Apr 16, 2024
+This problem is not to screen but to reject candidates
+
+only observation I can make from the question is sum of cells of all shapes should equal M*N, if not ans is false already,
+
+now for the positive case we can do backtracking on grid in that case grid have to be small.
+
+This problem is super hard for screening round.
+
+ 
+46
+Reply
+
+
+you are given an array of houses in a neighboorhood in a city.
+you have to rearrange houses in such a way that in a single neighbourhood the houses are sorted by number in ascending order and no 2 houses with same number are in same neighbourhood.
+you can only rearrange house based on the capacity of each neighbourhood . If neighbourhood "1" in input has 2 houses then at output also it can only have 2 houses.
+
+For example-
+{
+{1,2},
+{4,4,7,8},
+{4,9,9,9}
+}
+
+becomes
+{
+{4,9},
+{1,2,4,9},
+{4,7,8,9}
+}
+
+can someone suggest what should be the optimal solution for this.
+Thanks in advance.
+
+My Solution was :
+1)Use a hashmap in java to get the frequency count of each house number.
+2)use a priorityqueue to store the houses
+-based on there frequency
+-if frequency is same then smaller number house should be placed before
+In above example 4 number house has 3 frequency and 9 number house also has 3 frequency
+so we will first pick 4 and allocate it to all the neighbourhood then do the same for others.
+At the end sort the neighbourhood array once again.
+I faced rejection in the interview .
+I was able to code the entire solution .
+I was given 35 minutes for this question .
+Can someone think of another approach ?
+
+
+Given a array of bytes (c++ string or char array or unit_8 array).
+
+Please find a shortest byte sequence that does not present in the input array.
+
+assume that "byte" contains only "a" to "f"
+input: "abcdefacbeddefd"
+
+"a" is present
+"b" is present
+..
+"f" is present
+"aa" is not present
+"ab" is present
+"ac" is present
+
+you can return "aa" or "ad" or "ae"... "ff"
+but not "ab" "ac" "bc"
+
+testcases
+input - aabcdf
+output - e
+Check for single byte shortest byte sequence a,b,c, .... f
+
+input - abcdefacbeddefd
+output - aa
+check for aa, ab, ac, .... ff
+
+input - abcdefacbeddefdaabbccddeeff
+output - ab
+
+input contains arbitrary bytes ('\x00' to '\xff'), not only letters
+small testcase: input length <= 16MB
+large testcase: input length <= 4GB
+
+you have 8GB ram
+
+How to solve this problem?
+
+I recently appeared for my phone screening round and got this question:
+For a stream of floating points, return any 3 points which have the distance between them less than a given value. Also, remove the 3 points from memory. There can be negative points as well and the distance has to be calculated between any two points.
+Does anyone have a solution for this?
+
+Example given was: 1.0,2.0,8.0,12.0,3.0
+d = 3
+
+When we encounter 3.0, the function should return 1.0,2.0,3.0 and it should be removed from memory as well
+
+
+
+Guess the password
+
+You are given a set of tuples and you need to guess a password from the given input. The tuples need not be of same length. There is only one password possible in the given input. The order of the characters need to be maintained for generating the password. The password will be of maximum 7 characters. The characters in the password are not repeated.
+
+e.g. below
+
+bca
+bcd
+cad
+
+The password here is 'bcad'.
+bcda cannot be the password because the d should occur only after 'a' or 'c'.
+
+
+
+Hi ,
+
+I gave my first Technical Phone Screening round on 6th March 2024,
+Can't reveal the exact questions,
+
+Question is about a frog which can go left or right with with maximum possible step be l for left and r for right, i.e. frog can move right 0 or 1, or 2 or ... r times, given start and destination, find minimum steps to reach.
+Something related to making maximum number using digits(1 to 9) where using a digit has some associated cost(can be different for dif digits), and we have fixed money we can use.
+But I don't know why my recruiter is taking too long to respond. Not even replying ? Is it normal, it's my first time giving Interview out of college,
+Exp: 8 Months in SWE
+
+UPD: Just got the mail for next round of interviews. (alwasys use google-candidate-feedback in case of delay from any side, thank me later)
+
+
+
+Hi ,
+
+I gave my first Technical Phone Screening round on 6th March 2024,
+Can't reveal the exact questions,
+
+Question is about a frog which can go left or right with with maximum possible step be l for left and r for right, i.e. frog can move right 0 or 1, or 2 or ... r times, given start and destination, find minimum steps to reach.
+Something related to making maximum number using digits(1 to 9) where using a digit has some associated cost(can be different for dif digits), and we have fixed money we can use.
+But I don't know why my recruiter is taking too long to respond. Not even replying ? Is it normal, it's my first time giving Interview out of college,
+Exp: 8 Months in SWE
+
+UPD: Just got the mail for next round of interviews. (alwasys use google-candidate-feedback in case of delay from any side, thank me later)}
+
+
+I appeared for an interview in January 2024 (wasn't well prepared in this one) , got rejected in qualifying round. Recruiter asked to keep preparing and she will approach again after 6 months.
+Prepared consistently for 6 months and got a call in July again (I literally put in all my efforts- I could see an opportunity which was no less than a dream for me).
+
+Timeline
+Mid July: Recruiter call
+19th August: Screen interview
+some delay on their side
+16th Sept to 30th Sept:Onsite interviews + Googlyness
+Mid October: Onsite feedback - positive , will begin TM
+Oct 16-17: First team match call
+Oct 18-19: TM success
+oct 24: Offer 🥳
+
+Questions (Not exactly same)
+Qualifying Round: Medium Level Question based on arrays
+Practice Problem : https://leetcode.com/problems/flatten-2d-vector/description/
+
+Onsite
+Round 1: Medium question based on pure maths.
+
+Round 2: Medium question followed by a hard follow up based on graph.
+Based on BFS, follow up BFS along with some constructive algorithm
+Practice Problem :
+https://leetcode.com/problems/shortest-path-visiting-all-nodes/description/?envType=problem-list-v2&envId=graph
+
+Round 3: Hard Bit Manipulation based question
+Knowledge of bitmask, how to mark and unmark bits, get the value of i_th bit in any number is a must to be able to code this.
+
+Couldn't find a similar problem but below problem is a good one to practise bit which involves extracting marked bits and using them for further processing in the problem.
+https://leetcode.com/problems/maximum-score-words-formed-by-letters/?envType=problem-list-v2&envId=bit-manipulation
+
+Googlyness: Generic questions to test your working style, team collaboration,decision making.
+
+Team Matching: Was asked to explain a complex use case I have worked on and some general questions.
+
+Tips:
+Guys, be patient and trust the process. Keep preparing and along with it enjoy life too!
+This was my 4th attempt. Hard work never goes waste!! All the best!! :D
+
+
+Medium Question from LC. I was asked to get all the possible combinations of a series of "musical notes" given the following rules:
+
+Every sequence must have a sum of 12
+Possible notes that make up the sequence can only be 1, 2 and 3
+There are only certain valid transitions, they're given in this dictionary {1: [2, 3], 2: [1, 2], 3: [1]}. Meaning, only 2 and 3 are allowed after 1 and so on
+First note and last note must have a valid transition. Example of valid sequence: [1, 2, 2, 2, 1, 1, 3]. Example of not valid: [1, 2, 2, 2, 2, 2, 1] reason is because 1 cannot be followed by another 1 (last and first notes transition is invalid)
+Return every possible valid sequence in an array of possible sequences. You may return it in any order.
+
+My approach was to make a DFS algorithm to go through every possible combination. Before calling recursively my function i'd check if it's valid transition and sum is not above 12
+
+Interviewer later would ask me about time and space complexity which was a bit hard for me but came up with exponential order for both. In the worst case scenario
+
+Still missing 1 coding interview and 1 behavioral. Wish me luck!!!
+
+
+
+Question was an easy/medium one from LC.
+
+Given a string with any format containing only english letters, replace every percent-sign-sorrounded word (%EXAMPLE%) with the corresponding variable given inside a dictionary passed as an argument. Example:
+
+input = "home/usr/lib/%EXAMPLE%", {EXAMPLE: "testfile.tx"}
+output =  "home/usr/lib/testfile.txt"
+
+input = "Hi %USER% how are you doing today %DATE%?", {USER: "John", DATE: "01/01/2024"}
+output =  "Hi John how are you doing today 01/01/2024?"
+My response was a simple algorithm that goes through every letter and whenever I see % I would call another function to get the closing sign. If no closing sign was found or no variable was mapped to that variable name, I would return error
+
+Follow Up Question:
+
+Imagine your dictionary with variables had nested variables. For example:
+
+input = "Hi %USER%", {USER: "%PRONOUN% John", PRONOUN: "Mr."}
+My answer was call recursively the original function to get the final string. Interviewer said it was fine but another way was to flatten the variable dictionary before getting to change the original string.
+
+Still missing 2 more coding interviews and 1 behavioral, wish me luck!
+
+I had my 1st onsite round yesterday and this was the problem :
+
+part1)
+you are given an infine size chess board, (coordnates vary from -inf to +inf), and a knight intially at a given start point.
+You need to tell minimum number of moves required for a knight to reach at a given end point.
+(NO further constraints were provided even after asking)
+
+soln : simple bfs, take map<point, moves> to keep the track of points taken and number of moves required to reach here , as you can't define any grid here.
+
+part 2) you have also given a list of blocked points where knight can't go.
+
+soln I told :
+while considering the neighbour points in the above soln, jut add one more condition, if that neighbour belongs to block points or not.
+
+TWIST : This is will not work, think about a case where your endpoint is surrounded by block points from all sides, making knight imposiible to reach at end point.
+
+here, since the grid is infinite, you will be aways keep adding new neighbours into your queue, and you will never be able to come out of that loop. there will be no uppercase of grid size to stop it.
+
+I was unable to think about this condition: to know when to stop searching further and consider that its imposible to reach at end point.
+
+Let me know if anyone knows about this.
+
+Thanks in Advance!
+
+
+Screening round: Don't remember the details exactly(happened around 5 months ago). The question was given an array we have to find the maximum sum subarray with some condition.
+Solved it with hashmap. The interviewer gave me hint for improving time complexity and I was able to catch the hint. Solved it
+Feedback: Positive(HR gave me around 4-5 weeks to prepare for onsite)
+
+Onsite Interview 1: Resolving an expression kind of question. Similar to https://leetcode.com/problems/evaluate-reverse-polish-notation/. Came up with the approach fast enough but took a bit longer for writing the code and handling all cases.
+Feedback: Lean Hire(I think so)
+
+Onsite Interview 2: Building a custom hashmap kind question. It was similar to this problem https://leetcode.com/problems/linked-list-random-node/
+I was able to solve the question and the interviewer looked satisified with my answer.
+Feedback: Hire/Lean Hire
+
+Onsite Interview 3: Variation of https://leetcode.com/problems/my-calendar-i/description/.
+I was able to solve this within time.
+Feedback: Hire(I think so)
+
+Googlyness went well. Feedback: Hire/Strong Hire
+
+After a few weeks HR emailed me that I cleared the onsite interviews. Then after a few more weeks I recieved a call for Team Matching
+
+Team Matching 1: I got rejected (Manager chose other candidate)
+
+Then HR asked me give one more interview since my interview feedbacks were not strong enough and the Hiring Manager has suggested me to give one more coding round. I have asked for 2 weeks for preparation and gave the additional coding round
+
+Additional Coding: Went well. It was a graph traversal question. Was able to solve and code it up. Was able to come up with the solution for followup as well.
+Feedback: Hire/Strong Hire
+
+Hr called me after a week and told that interview feedback was positive and scheduled a team matching round.
+
+Team Matching 2: Went well. Manager was okay with me.
+
+Then HR asked me a few details and told me to wait for a week to get approvals. I recieved a call today from HR and they told me that I got rejected in some review process(which I believe is Hiring Committee review).
+
+After all these months, I feel the feedback could have been provided more promptly and effectively. If my feedbacks were not good enough for the HC review, it would have been better if they had rejected me right after my onsite interviews.
+
+Regardless, this has been a valuable learning experience for me, and I’d like to remind everyone that anything can happen at any time. Keep coding, and may you achieve your dreams.
+
+
+Phone Screen - https://leetcode.com/discuss/interview-question/5637356/Google-L3-Phone-Screen-Early-Careers-Role
+
+G&L:
+
+Tell me about a time when your manager set reasonable demands. Follow up asked for a situation with unreasonable demands.
+Tell me about one of the biggest accomplishments in your career so far.
+Tell me about a time when you faced a challenging situation at work.
+How do you manage multiple priorities, do you like to be in a place where priorities keep changing or prefer doing the same thing repeatedly.
+Tell me about a time you set a goal for yourself and how you approached achieving it
+Describe one positive leadership/managerial style you liked from one of your previous managers and how did that affect your workstyle
+And a few more questions..
+
+Technical 1:
+
+Given a sequence of words as a single string, place them into lines of specified width. Return the number of lines needed.
+
+Technical 2:
+
+Your company has hired interns who need to relocate for the summer. You are in charge of assigning apartments (flats) to them. Apartments have at least one bedroom and each intern will get their own bedroom. Interns can indicate whether they prefer to share a 2 (or more) bedroom apartment (flat) with other interns,or a one-bedroom to themselves. Note that the number of single-occupancy and shared apartments (flats) is finite, so interns may not get their preference.
+
+Your goal is to assign people to apartments (flats) for their internship, matching their preferences to the best of your ability. The remaining people should be matched to the rest of the available units.
+
+You have the following data structures:
+
+struct Apartment { int apt_id; int num_bedrooms; }
+
+struct Person { std::string name; bool wants housemates; }
+
+return unordered_map<int, vector> apartments_to_tenants containing a list of apt_ids with the names of tenants residing in that apt.
+
+Technical 3:
+
+Given a sequence of digits of size S, return the subsequence that represents the largest possible number of size K that could be formed from the sequence maintaining the input order.
+Follow-up : asked for a different approach with same time complexity and discussed both.
+
+
+
+
+Interview
+So I am in interview process for google(L3). My 2 technical rounds and googleyness round are done. But last technical round is getting rescheduled again and again. Like 2 times it was rescheduled and today interviewer didn't join the call.
+Is this thing common?
+
+Questions asked in 2 technical rounds.
+
+Round 1:
+
+Given an array of size n and an integer k where k << n. Also for each element, the absolute difference b/w its current position and sorted position is <= k. We have to sort the array.
+
+You are given a tree node (Root) at start. Write two methods
+a. addNode(TreeNode *parent, int val) ===> Create a new node and add it to its parent. Parent pointer was given as argument for this function.
+b. getRandomNode() ==> Gives a random node from the tree
+
+Follow up: getRandomLeafNode() => Give a random leaf node.
+
+All the methods must be in O(1).
+
+This round went well. Got to know from my POC that got positive feedback for this round.
+
+Round 2
+
+Given an array, any subarray is special if it forms an AP with common difference of 1 or -1. Give sum of all such subarrays.
+
+Ex: arr = [2,3,4,5,6,5]
+
+So ans should be sum of all the good subarrays which are:
+
+[2], [3], [4], [5], [6], [5]
+
+[2,3], [3,4], [4,5], [5,6], [6,5]
+
+[2,3,4], [3,4,5], [4,5,6]
+
+[2,3,4,5], [3,4,5,6]
+
+[2,3,4,5,6]
+
+This round also went very well, was able to solve this question using DP within time.
+
+Also got positive feedback for this round.
+
+Googleyness Round:
+It was a standard HR round, most of the questions were related to my current work and challenges I faced while working.
+
+Not sure why they are delaying the last round. Has anyone has faced the same issue?
+
+Round 3:
+
+It was relatively simpler round.
+We are given an array of integer, and a number k. We have to find the maximum consequtive occurance of number k in the array.
+There were many follow up questions around the same concepts.
+
+Instead of k we are given an array, for each array element find the max consequtive occurance.
+If we can modify c elements then what will be the max consequtive occurance.
+After 1 week got a feedback from the recruiter that I have cleared the tech rounds with positive feedback and they are proceeding further with team match.
+
+After around one month I was matched with one of the team. Around after one week recruiter called me that my profile is selected.
+
+Google Onsite Rounds
+
+Round 1:
+Given a sparse bit array A of size M stored in a database. The database provides an API query(L,R) which returns 1 if there is at least one bit equal to one in A[L..R] and 0 otherwise.
+
+You want to find all the 1 bits in a reasonable number of queries. E.g. for array 01100000001, positions of 1 bits are {1, 2, 10}.
+
+Return the array of all the positions of 1's.
+
+solved it in 10 mins using binary search, then was asked to do it recursively, then was asked it to do using divide and conquer.
+Wal able to write the code for all approached still recruited said the feedback is negative.
+
+Round 2:
+https://leetcode.com/discuss/interview-question/5063427/google-onsite-round-2
+
+Round 3:
+given a and b in int return their diff in string, a and b could be largeee values.
+
+Round 4:
+(googleyness: 4 fun and easy going questions)
+
+
+Given a binary tree (values are unique), and a vector of nums
+e.g.
+
+      0
+    /   \
+  1      2 
+/   \
+3   4
+determine the nums is good or bad
+
+good: the nums position is sorted according to the inorder sequence
+bad: the nums position is not sorted according to the inorder sequence
+e.g.
+inorder of the tree = 3 1 4 0 2
+[1 4 2] -> good
+[3 1 0] -> good
+[3 4 1] -> bad because 4 is after 1 in inorder traversal sequence
+
+I kinda feel that I've seen the same problem in leetcode, anyone knows?
+
+
+
+
+given a lattice kinda graph where each node is either a torch node that has power 16 or wire node where value is 0,
+if power node is connected to wire node, it will transmit power to wire and value would become 15 from 0 (1 value would be lost during transmission), again if this wire node is connected to another wire node then value would become 14 of that node
+for eg 16 -> 0 -> 0 would become 15 -> 14 -> 13, unless there is one more torch node ahead, then
+16 -> 0 -> 0 -> 16
+16 -> 15 -> 14 -> 16
+16 -> 15 -> 15 <- 16
+
+nothing was given, I had to tell how the representation would look like, in the end we need to return graph when the power had transmitted from all torch nodes to expected wire nodes. And graph in kinda lattice, like a cube (3 d).
+
+I represented graph using unordered_map<node, vector>
+where node is (block, data){
+this.block = block
+this.data = data
+}
+Question - Given a formula of letters with parentheses, remove all parentheses from the formula.
+Examples:
+a-(b+c) -> a-b-c
+a-(a-b) -> b
+
+
+Problems
+Contest
+Discuss
+Interview
+Store
+Search
+Register
+or
+Log in
+Premium
+
+
+Google | L4 | SWE 3 | India | Interview Experience & Journey | A Guide for DSA Dummies Like Me
+
+leethard
+49028
+Mar 01, 2025
+Dec 28, 2025
+Interview
+My Google L4 Interview Experience
+I'm a backend engineer with over five years of experience in the IT industry. Currently, I work at a tech giant.
+
+Ever since I was a teen, Google had been my dream. But due to some unfortunate circumstances, I couldn't clear IIT-JEE, which meant I had to join a tier-3 college. In our college, only mass recruiters and a handful of startups visited for placements.
+
+During my 6th semester, I got underconfident, and at one point, I even doubted if a mass recruiter would hire me. Luckily, I managed to crack my first company, a startup, which paid me twice the amount of what mass recruiters were offering.
+
+After working at the startup for a few years, I wanted to join the big leagues—Google, Amazon, Facebook, Microsoft. But since my college was tier-3 and my company was not well-known, no recruiter ever showed interest in my profile.
+
+I then joined a mid-sized Indian company. After working there for about 1.5 years, I started getting noticed by recruiters since my company had some brand recognition.
+
+In 2022, a Google recruiter reached out to me for a hiring role, but I was given only three weeks to prepare for DSA. I was underprepared and got eliminated in the phone screen itself. Since then, big tech interviews—especially Google—felt like a nightmare to me.
+
+Eventually, I cracked one tech giant, but even then, I always felt that Google was out of my league. After working at my current company for a few years, I made a resolution—2024 would be the year I'd get into Google. I decided to give myself one full year to become the best I could be at DSA.
+
+After nine months of intense DSA prep, I started feeling saturated. A friend then suggested that I was already over-prepared—what I needed now was luck, not more LeetCode problems.
+
+For Google's L4 level, there are two possible interview structures:
+
+Three DSA rounds + One Googliness round
+Two DSA rounds + One System Design round + One Googliness round
+I opted for the three DSA rounds and one Googliness round format.
+Additionally, I’ve seen that for some candidates, the phone screen round can be optional based on their previous interview experience with Google or if they have tight deadlines due to competing offers.
+
+With that mindset, I went for the interview.
+
+DSA round format & suggestions.
+Each DSA round lasts 45 minutes, with about 5-10 minutes spent on introductions and final discussions, leaving roughly 36-38 minutes for solving the problem.
+
+Start by understanding the problem and reiterate your understanding to the interviewer. Validate it with multiple input-output examples to ensure clarity.
+
+Try to relate the problem to concepts you have solved before, as this can help in quickly identifying an approach.
+
+Before jumping into coding, discuss your approach in detail. Cover both the happy path and edge cases.
+
+If the interviewer is satisfied with your approach, clearly state the time and space complexity before writing code.
+
+While coding, avoid long silences. Keep explaining your thought process, even if the interviewer isn't responding.
+
+Use a programming language you're most comfortable with. Python, for example, helps in writing code faster.
+
+If you forget a specific implementation detail, leave a comment and mention that you'll come back to it later.
+
+Writing 3-4 lines in plain English before starting the code can help make your approach clearer to the interviewer.
+
+Keep your code modular and structured well to improve readability and maintainability.
+
+After coding, dry-run your solution using different test cases, preferably your own, not just the ones provided by the interviewer.
+
+If there’s another approach to solving the problem, mention it. It's always good to discuss multiple approaches.
+
+The problem format is not fixed. You might get one easy problem with multiple follow-ups, two medium problems, or one hard problem.
+
+Coding Enviornment
+During a Google interview, you'll either be given a Google Doc to write code or an online text editor similar to Sublime Text. The online editor (not Google Docs) supports syntax highlighting, displaying keywords in different colors.
+
+In both cases, you won’t be able to execute the code—you only write it. Once you're done, don’t immediately say you’ve finished. Instead, walk through test cases manually. Start with one input scenario, analyze it, then take another and verify your logic. Once you're confident your solution handles edge cases correctly, let the interviewer know you’re done. Remember, execution isn’t an option, so your focus should be on correctness and clarity.
+
+My Interview Preparation Journey
+image
+
+In this section, I want to share my interview preparation strategy—what I did, how I did it, and some key takeaways that can help you in your journey.
+
+Understanding My Starting Point
+Since I was already working at a tech giant, I had a solid grasp of data structures and algorithms, including advanced concepts like heaps, dynamic programming, and backtracking. However, my knowledge was not in-depth. My earlier problem-solving experience was mostly limited to well-known problems from popular interview sheets, but I knew that preparing for Google required me to aim for the highest level.
+
+The Nature of Google Interviews
+Google interviews are not inherently impossible; difficulty can vary based on luck. On a good day, you might get manageable problems, but on a bad day, you could face exceptionally hard ones. Since I was determined to secure an offer, I prepared for the worst-case scenario—solving the hardest problems efficiently.
+
+My Preparation Strategy
+1. Focusing on Medium & Hard Problems
+I rarely solved easy problems, as my fundamentals were already covered. The only times I attempted them were during contests or daily problems. Instead, I concentrated on medium-level problems, ensuring I could solve them within 20–25 minutes. Once comfortable, I moved on to hard problems.
+
+2. Simulating Interviews
+To improve my performance, I conducted mock interviews with myself. I recorded my screen and webcam, mimicking an actual interview:
+
+Reading the problem statement aloud
+Asking clarifying questions
+Identifying constraints
+Discussing input-output formats
+Exploring possible data structures and algorithms
+This approach helped me build confidence and refine my problem-solving skills under pressure.
+
+3. Deep-Diving Into Advanced Concepts
+There were some areas I had limited exposure to, like Disjoint Set Union (DSU). Though I was aware of it, I didn't fully grasp its application in complex graph problems. Once I mastered it, many tough graph problems became much easier.
+
+I also studied:
+
+Segment Trees & Fenwick Trees for range updates
+Dynamic Programming with space optimization techniques
+Memoization & Recursion
+Disjoint Set Rollbacks for graph-related problems
+For each topic, I followed a structured approach:
+
+Watched conceptual videos for clarity
+Solved fundamental problems on that topic
+Attempted more advanced and challenging variations
+Once I solved difficult problems on these topics, they became intuitive. Many advanced concepts have only a few standard problems, meaning that if a tough problem appeared in an interview, there was a high chance I had already encountered it.
+
+4. Solving Hard Problems Strategically
+After mastering medium problems, I transitioned to solving hard problems. Google’s hardest interview questions often require deep insights, making it difficult to derive a solution on the spot. To mitigate this risk, I ensured I had practiced enough hard problems beforehand.
+
+I also participated in LeetCode contests initially, but over time, I noticed a surge in cheaters and AI-assisted solutions, which impacted rankings. To maintain focus, I shifted entirely to solving previously asked interview questions, reviewing my weak areas, and revising my concepts.
+
+Keeping Track of Progress
+image
+
+To ensure continuous improvement, I maintained a text document where I logged:
+
+Problems I solved
+Average time taken per problem
+Concepts I struggled with
+Areas needing further study
+Whenever I encountered a weak spot, I watched targeted videos and practiced additional problems to strengthen that concept.
+
+Visualization & Algorithmic Thinking
+The ultimate goal of problem-solving is to visualize the solution before coding. As I advanced, I reached a point where I could mentally map out how a data structure would evolve as my algorithm executed. This visualization ability significantly boosted my efficiency in solving problems.
+
+Avoiding Regrets
+I wanted to be fully prepared so that, even if I got rejected due to luck, I wouldn’t regret not working hard enough. I was determined not to face a situation where I wished I had put in more effort.
+
+Useful Tools & Extensions
+LeetCode Premium: Though it didn’t provide perfectly accurate previous Google questions, it saved me time by consolidating problems in one place.
+Zerotrac Extension: Helped me practice problems above my contest rating (e.g., if my rating was 1800, I practiced problems rated 1900–2000).
+Leetcode Extension for Likes/Dislikes: Helped me avoid poorly-worded problems unless they were frequently asked in Google interviews.
+Final Takeaway From Preperation Strategy
+The best way to prepare is by solving problems that other candidates encountered in Google’s on-site or phone screen rounds. Google often repeats questions over time—I even noticed a 2024 question that was also asked in 2022. By focusing on previously asked questions and continuously refining my problem-solving skills, I maximized my chances of success.
+
+Getting Noticed by Recruiters: What Worked for Me
+To get noticed by recruiters, especially if you're from a lesser-known college or company, there are a few things that can significantly improve your chances.
+
+First, timing matters. If you're from a no-name college or company, waiting until you have at least 3+ years of experience can make a big difference. Recruiters are more likely to reach out once you’ve built a solid track record.
+
+Keeping an active LinkedIn profile is crucial. Regularly update your profile, engage with posts, and share insights related to your work. Visibility plays a key role in getting noticed. Along with that, networking strategically can open doors—connecting with multiple people from your target company increases the chances of finding a referral or getting noticed by recruiters.
+
+When it comes to referrals, reaching out to non-SWE employees can be more effective. SWE folks often receive too many referral requests, making it easy for your message to get lost. On the other hand, employees in non-engineering roles are usually more responsive.
+
+Turning on "Open to Work" on LinkedIn and actively using job portals like Naukri can also help. Many recruiters search for candidates on these platforms, so keeping your profile updated increases the chances of getting inbound opportunities.
+
+Lastly, having strong projects on your resume makes a difference. I built WhatsApp and Reddit clones, which showcased my skills in a tangible way. Recruiters often look for solid project experience, especially when considering candidates from lesser-known backgrounds.
+
+Doing these things won’t guarantee an opportunity overnight, but they significantly improve the chances of getting noticed by top tech companies.
+
+1 Nov, 2024
+Phone Screen Interview
+In the first phone screen, the interviewer started with a basic introduction. After that, he shared a problem on Google Docs. If you were familiar with multi-source BFS, you could solve it easily. The problem revolved around multi-source BFS concept.
+
+The problem required applying graph traversal techniques to analyze relationships within a dataset. I quickly identified that multi-source BFS would be an efficient approach and implemented the solution.
+
+The interviewer then introduced several follow-ups to test my adaptability:
+
+I handled an edge case where certain elements had unique constraints.
+I adjusted my approach to extract additional insights from the computed results.
+When the problem constraints changed, I proposed a different algorithmic strategy, which the interviewer was satisfied with.
+It took about two weeks for the recruiter to get back with feedback. The response was exceptionally positive, and the recruiter encouraged me to proceed with the onsite rounds. She then asked when I’d be ready. Again, I felt I wasn’t fully prepared, so I took one month to brush up.
+
+Dec, 2024
+Onsite Interviews
+I fell sick in between and had to be hospitalized. When I got back, it felt like I had forgotten everything, and it took me a week to regain my DSA skills. My onsite interviews were scheduled for the last week of December. I was busy grinding DSA problems that Google had previously asked.
+
+Onsite Round 1: DSA
+The first problem was related to graphs. If you are well-versed with when to use BFS over DFS (and vice versa), this would have been easy.
+
+The follow-up was:
+
+If you know how to find the longest cycle in an undirected graph, you should be able to solve this follow-up.
+Onsite Round 2: DSA
+This wasn’t a standard DSA problem; it was a mix of DSA and system design, focusing on queues. If you’ve ever written code dealing with asynchronous calls, this would have been a cakewalk.
+
+Onsite Round 3: DSA
+The problem required identifying connected components within a structured dataset. I ensured not to assume the input format and clarified whether I needed to determine the structure myself. The interviewer asked me to come up with my own test cases to verify my approach.
+
+The follow-ups focused on extending the solution:
+
+Counting the number of distinct components.
+Determining the size of each component.
+Identifying unique patterns among the components.
+While the initial problem was manageable, the follow-ups required deeper insights and optimizations. Fortunately, my prior practice helped me recognize similar patterns and adapt efficiently.
+
+10 Jan, 2025
+Googliness Round
+Once my onsite rounds were over, I had the Googliness interview in the first week of the New Year. I expected behavioral and hypothetical discussions, but my interviewer initially thought it was another technical round and gave me a DSA problem. I clarified that it was a Googliness round, and he apologized, taking some time to go through my resume.
+
+We then had a 30-minute deep dive into one of my personal projects listed on my resume. Interestingly, even though I had applied for a backend role, the discussion focused on UI/UX design. This made me realize that you should be fully prepared to discuss every detail of your resume, regardless of your target role.
+
+After that, I was asked some standard behavioral questions, such as:
+
+How do you handle conflicts in a team?
+How would you mentor a new intern?
+Since the Googliness round is equally important as technical rounds, it’s essential to have structured answers ready for behavioral questions. Your responses should highlight teamwork, leadership, adaptability, and problem-solving mindset.
+
+What I Did Well
+✅ Code Quality: My code was clean, modular, and well-structured.
+✅ Communication: I actively discussed my thought process with the interviewer, incorporated feedback, and dry-ran edge cases.
+✅ Time & Space Complexity: My time and space complexity was always correct in all rounds. In fact, I even corrected the interviewer once when he mentioned the wrong complexity for an approach.
+✅ Minimal Hints: I took 0 hints, ensuring I was driving the solution independently.
+
+Areas for Improvement
+Clarity in Explanation: In Round 1, I could have explained my approach more clearly instead of making it sound complicated.
+Custom Inputs: I should have come up with more test cases rather than relying only on what the interviewer provided.
+Assertions in Code: Adding assert statements would have made my code look cleaner and more structured.
+Final Thoughts on Preparation
+There’s endless debate about quality vs. quantity when it comes to DSA prep. How many problems do you need to solve to crack Google? Some say 100, some say 200, others say 1000.
+
+For me, I’ve always believed:
+
+The more quality problems you solve, the higher your chances of cracking the process.
+If you’re lucky, you might solve just 80-100 problems and get a familiar one in your interview.
+But if you’re unlucky, even after solving 1000 problems, the interviewer might throw a competitive programming-style problem at you.
+By the time of my first onsite interview, I had solved 1100+ LeetCode problems.
+For Google, I'd suggest covering problems posted in the discussion section. Here’s a link to my such post: Google Interview Question Compilation
+The more high-quality problems you solve, the less dependent you are on luck.
+
+How to Improve Your Interview Performance
+Give LeetCode contests: They help you work under time pressure. While contests today are full of cheaters, they’re still a good way to practice.
+Mock interviews with friends: Ask a friend to take your interview.
+Record yourself: Use a webcam to record your mock interviews and analyze:
+Where you did well
+Where you struggled
+Where you could improve
+Improve articulation: Are you able to clearly explain your approach? If not, practice thinking out loud while coding.
+20th Feb, 2025
+Team Match Process
+Three days after my onsite interviews, my recruiter mentioned that my feedback was positive and that my profile would be sent for team matching.
+
+The team match process took around 40 days. Initially, I was supposed to have a call with one team, but they declined a day before the actual call. Then, I had a call with another team, which became my first official team match call.
+
+During the discussion, the hiring manager and I aligned well with the work I had done in the past. We both agreed that this would be a good fit, and the manager gave the green light. After this, my packet was sent to the Hiring Committee (HC) for approval.
+
+I was particular about joining at the L4 level only. There was a high chance that the HC might approve me for L3 instead, but luckily, my profile was approved for L4 one week after the team match process.
+
+25th Feb, 2025
+Compensation Discussion
+The next day, we had a compensation discussion. I shared my expected CTC, and the recruiter matched my expectations. I wanted a higher base salary, so I adjusted the signing bonus and equity accordingly.
+
+After two days, I finally received my official offer from Google! 🚀
+
+I hope this experience helps others preparing for their Google interviews. Here’s the link to my compensation post: Google L4 SWE-3 India 🎯
+
+Final Words
+For those preparing for Google interviews, I’d strongly suggest not relying solely on the "Google" tagged questions on LeetCode premium feature. These questions are often asked once in OA or unnecessarily hard and have a very low chance of appearing in onsite interviews. Instead, prioritize the problems shared by other candidates in the Discuss section—they are far more representative of actual interview difficulty.
+
+From my experience, most of my interview questions were medium difficulty, though two rounds had hard follow-ups. However, with enough practice, I had encountered a variety of problems, which helped me connect concepts from previously solved problems to tackle new ones efficiently.
+
+After years of setbacks, I finally cracked Google. If you’re struggling, don’t give up. Your time will come. Keep improving, keep solving good problems, and eventually, luck will favor you.
+
+I'll share the curated list for preparation in the comment section.
+
+Leetcode… Google… Inner peace. The grind is inevitable
+image
+
+Hope this post helps those who are still grinding. Feel free to ask me anything. 🚀
+
+
+532
+
+
+83
+
+Comments (82)
+
+Sort by:Best
+Type comment here...
+Comment
+
+leethard
+Jan LeetCoding Challenge
+Mar 01, 2025
+📌 DSA Resources for Interview Prep
+🔹 Array & Hashing – Striver's Playlist
+
+🔹 Two Pointers – Striver's Playlist
+
+🔹 Sliding Window – Aditya Verma's Playlist
+
+🔹 Stacks – Aditya Verma's Playlist
+
+🔹 Binary Search
+
+Aditya Verma's Playlist
+Striver's Playlist
+🔹 Heap / Priority Queue – Aditya Verma's Playlist
+
+🔹 Recursion – Aditya Verma's Playlist
+
+🔹 Dynamic Programming (DP)
+
+Striver's Playlist
+DP on Trees - Aditya Verma
+🔹 Linked List – Striver's Playlist
+
+🔹 Trees – Striver's Playlist
+
+🔹 Graphs – Striver's Playlist
+
+🔹 Tries – Striver's Playlist
+
+🔹 Backtracking – Aditya Verma's Playlist
+
+ 
+Read more
+61
+Show 10 Replies
+Reply
+
+Pavan
+Knight
+Mar 01, 2025
+Sabki dua mil gayi aapko!!
+Jo aapne interview questions ka compilation diya hai. God level!!
+Congrats man!!
+
+ 
+50
+Show 5 Replies
+Reply
+
+Hephaestus
+50 Days Badge 2023
+Mar 02, 2025
+this is parathaa from reddit right? Congratulations sire!
+
+ 
+14
+Reply
+
+dbc
+50 Days Badge 2024
+Mar 02, 2025
+Thank you for writing a detailed post
+I felt encouraged as well as discouraged
+Really its not easy to crack google interviews
+I think in most cases it requires a year of rigorous preparation
+Any ways your story is inspiring ,you deserved it
+
+ 
+8
+Show 1 Replies
+Reply
+
+Aakash
+50 Days Badge 2022
+Mar 03, 2025
+Damm, it can't get any more detailed! Thanks man.
+
+ 
+6
+Show 1 Replies
+Reply
+
+John_Wick
+Knight
+Mar 01, 2025
+how do u find longest cycle in an undirected graph ??
+i feel like its np hard
+
+ 
+5
+Show 5 Replies
+Reply
+
+subhashrouthu
+50 Days Badge 2022
+Mar 04, 2025
+Salute
+
+ 
+4
+Show 1 Replies
+Reply
+
+Vaibhav Kumbhar
+100 Days Badge 2024
+Mar 01, 2025
+@leethard Can you tell about your schedule on workday and weekends while grinding? Just want to get perspective on the consistency and stategy.
+
+ 
+4
+Show 1 Replies
+Reply
+
+Dracarys
+50 Days Badge 2024
+Mar 02, 2025
+congrats! I think you have reached end of leetcode by the process you have mentioned
+
+ 
+6
+Show 1 Replies
+Reply
+
+ArunRaja
+500 Days Badge
+Oct 07, 2025
+congrats dude !!!
+
+ 
+2
+Reply
+Explore
+#Interview
+leetcode
+varun_kumar_s
+ZvlVTJVz5l
+📱 LeetCode at Your Fingertips
+Most Unexpected Interview Question
+#Compensation
+eesaripakkagoogle
+
+
+[Offer] JPMC SWE 3 offer
+Amazon SDE 2 Compensation | Hyderabad, India
+#Career
+leetcode
+varun_kumar_s
+mohitkumhar
+📱 LeetCode at Your Fingertips
+Most Unexpected Interview Question
+#Google
+
+
+
+Google Cloud Web Application Engineer (Gurugram/Pune) – Updates After GHA?
+Google L4 Team match India
+Show More
+Download App
+Support
+Terms
+Privacy Policy
+More
+Copyright © 2026 LeetCode
+
+United States
+
+Google | L4 | SWE 3 | India | Interview Experience & Journey | A Guide for DSA Dummies Like Me - Discuss - LeetCode
+
+
+Was asked the following question during my onsite. Ran out of time before forming a full solution, still not sure what a good approach to this would be.
+
+Given on-call rotation schedule for multiple people by: their name, start time and end time of the rotation:
+
+Abby 1 10
+Ben 5 7
+Carla 6 12
+David 15 17
+
+Your goal is to return rotation table without overlapping periods representing who is on call during that time. Return "Start time", "End time" and list of on-call people:
+
+1 5 Abby
+5 6 Abby, Ben
+6 7 Abby, Ben, Carla
+7 10 Abby, Carla
+10 12 Carla
+15 17 David
+
+
+First Onsite round
+Given variable values such as x = "new"
+y= "%xworld"
+z="hello"
+example resolveString("%z_%x_%y_world")
+output: hello_new_newworld_world
+then there will other function which will resolve the input string and return something like string resolveString(string input)
+there will be another function to update vars value updateVariable(char var, string value)
+Implement both these functions.
+
+Second Onsite Round
+Given an array { 1, 7, 7, 2,3, 7, 6,-20}. Find the longest nondecreasing contiguous sequence with substitution. we can substitute any array element with any integer such as all occurences of 7 replaced with 1. In this way new array would be { 1,1,1,2,3,1,6,-20}.
+Only one substitution is allowed.
+
+Third Onsite Round
+Implementation of circular buffer.
+Follow up : multiple threads trying to read and write to buffer. how would I handle such cases of concurrency.
+
+Hope this experience helps.
+
+You need to design function which will resolve the given string by replacing the variables with their values. The variable will be enclosed in specific delimiter.
+For eg b -> #a#src
+a -> data#c#
+c -> base
+If input is hello#b# output should be -> hellodatabasesrc.
+The variable name wont contain delimiter
+similar to:
+https://leetcode.com/discuss/interview-experience/1670275/imp-facebook-e45-london
+
+Max possible transactions - you are given an array which has transaction amounts.Along with a initial total 'T' . if tx amount < 0 , you are making deposit, if tx amount is positive you are withdrawing.
+Once you reach a stage where you cant withdraw more you have to stop. Find max number of tx which can be done by you.
+eg arr = [-2 -3 4 1 132 ] T =0
+output - 4
+arr = [ -2 5 1 3 2 -3 -1 4 1 ] T = 5
+output - 5
+
+I recently went through the interview loop for an L4 position at Google. The recruiter reached out to me at the end of March. I requested two weeks for preparation, and my phone screen was scheduled for mid-April.
+
+Phone Screen: The question was similar to the "Text Justification" problem on LeetCode. There was a follow-up involving Binary Search. I coded the solution and explained my approach for the follow-up but couldn't complete the coding for it in time.
+
+Verdict: Hire (the recruiter reached out to convey the verdict after two weeks). I asked for some additional time for the onsite rounds, which were scheduled for the end of May.
+
+Round 1: I was asked about the longest consecutive subsequence. Follow-up 1: Find the longest increasing consecutive subsequence (elements must follow the input ordering). Follow-up 2: Find the longest increasing subsequence where adjacent elements can have a maximum difference of k. I coded solutions for the first two and explained my approach for the second follow-up.
+
+Round 2: I was asked about reservoir sampling—given a comments link to a YouTube live stream, find a random user with uniform probability. Follow-up 1: Given a set of queries involving various times 't', return the most active user until that time. Follow-up 2: Return the top k most active users until time t. I coded the solution for the first follow-up and partially coded the solution for the second follow-up.
+
+Round 3: I was given a binary matrix and asked to find the upper-left corner of the largest square of 1's. The follow-up question was: What if we are allowed to switch at most k zeros to 1's?
+
+I emailed the recruiter several times but didn’t receive a response for two months. Today, the recruiter reached out and provided the following verdicts:
+
+Round 1: Hire
+Round 2: Leaning Hire
+Round 3: Leaning Hire
+Overall Verdict: Reject
+
+The recruiter mentioned that there was nothing negative in my verdicts, but the hiring committee will reject my application for the L4 position.If they do, there will be 1 year cool down period. So, the recruiter suggested that I apply again after three months. I'm still not sure what went wrong.
+
+
+Given a sparse bit array A of size M stored in a database. The database provides an API query(L,R) which returns 1 if there is at least one bit equal to one in A[L..R] and 0 otherwise.
+
+You want to find all the 1 bits in a reasonable number of queries. E.g. for array 01100000001, positions of 1 bits are {1, 2, 10}.
+
+Return the array of all the positions of 1's.
+
+T.C -> It should not be linear.
+S.C -> It should be constant.
+
+You should not use recursion or extra function. (this part was the followup to the recursive and queue approach).
+
+I gave an interview with Google last week.
+
+Phone screen round:
+
+Problem 1: You are given an ancient scroll with a string of characters. You can erase any number of characters from the scroll, but you cannot change the order of the remaining characters. How many different versions of the scroll can you generate from the string? Each character is one of a to z.
+
+Note: The expected time complexity should handle large values of n, say 10^5. The interviewer immediately refused the brute-force solution due to its exponential time complexity. He mentioned that there was no need to provide the strings, just return the count of how many are possible.
+
+problem 2: Follow-up not remembered, couldn't solve due to time constraints.
+
+Verdict: Passed to onsite.
+
+Round 1:
+
+Imagine you have a fence in the shape of a polygon with 'n' sides, placed on a 2D coordinate system. The vertices of the polygon are defined by their coordinates (x1, y1), (x2, y2), ..., (xn, yn). You are also given 'number_of_lines' ropes, each stretching across the coordinate plane between two points, defined as (xa, ya) and (xb, yb). For each rope, calculate the length of the part where it intersects or touches the polygon.
+
+Verdict: Hire - solved it in O(number_of_lines * n log n).
+
+Round 2:
+
+You are given a magical tree with 'number_of_vertices' branches. Some branches are painted white, while others remain untouched. Two wizards, white and black, take turns painting the uncolored branches, starting with the white wizard. A wizard wins by painting a path of three connected branches with their color. Determine who wins the game or if it ends in a draw, assuming both play with perfect strategy.
+
+Verdict: Lean hire (discussed approach and pseudo-code).
+
+Round 3:
+
+You are given a city map, modeled as a directed graph with 'number_of_vertices' intersections. There are 'number_of_vertices' road maps, each a string of length 'number_of_vertices', representing one-way roads between intersections. You need to calculate the expected number of steps required to completely erase the city, where in each step, you randomly choose an intersection and remove it along with all intersections reachable from it.
+
+Input:
+3
+000
+000
+000
+
+Output:
+3.00000000000000000000
+
+Verdict: Lean hire.
+
+One more round:
+
+You are given a network of islands connected by bridges, modeled as a simple connected undirected graph with 'number_of_vertices' islands and 'number_of_edges' bridges, each with a weight. The islands are painted different colors. Find the maximum possible weight such that for every simple path connecting two islands of the same color, the weight of the path is at least this value.
+
+Verdict: Hire.
+
+Final Verdict: Reject. I guess they have better candidates with all strong hires. It’s tough to ace interviews with such high standards.
+
+
+
+Interview
+A few days back, I got the opportunity to interview with Google, and I’m sharing the problems that were asked during the rounds.
+
+Phone Screen Round:
+You are given several strings, each consisting of the characters 'A', 'B', 'C', and 'D'. The task involves performing a sequence of operations on a larger string also made of the same characters. The operation removes occurrences of these smaller strings from the larger string until none of the smaller strings are left as substrings. The string is considered "bad" if multiple possible final results can be produced by removing the substrings in different orders. Determine if a "bad" string exists.
+
+example
+
+4
+CBA
+ACB
+AD
+CAB
+Answer: Yes
+
+3
+A
+B
+C
+Answer: No
+I solved the problem using the Aho-Corasick algorithm
+Verdict: Qualified for onsite.
+
+Round 1:
+You are given an undirected graph where each vertex has an interval [i, j] written on it. Two vertices are connected by an edge if their intervals overlap. Your task is to find the number of spanning trees in this graph.
+
+example:
+2
+1 2
+1
+Output: 8
+I was able to solve the problem with a time complexity of O(N^3).
+
+Verdict: Strong hire.
+
+Round 2:
+You are given multiple rectangles, each represented by four integers (x1, y1, x2, y2). The task is to calculate the total area covered by the union of these rectangles.
+
+I was able to solve the problem in 30 minutes. It's a very standard problem, and I solve this and similar problems involving circles every time I work on geometry problems.
+
+Verdict: Hire.
+
+Round 3:
+You are given a sequence of numbers and need to transform it into another target sequence by performing operations. In each operation, you can replace a number with its remainder when divided by a chosen integer. The cost of each operation depends on the chosen integer. The goal is to determine if it's possible to transform the sequence into the target sequence and, if so, to find the minimum cost.
+
+example:
+3
+19 10 14
+0 3 4
+Output: 160
+Verdict: Lean hire.
+
+Round 4:
+You are given an infinite series of switches, each labeled with a number starting from 1. Initially, some switches are turned on, while others are turned off. Your task is to turn all the switches off.
+
+You can perform the following operation multiple times:
+
+Choose a prime number p (where p >= 3).
+Select p consecutive switches and toggle their states (i.e., if a switch is on, it will turn off; if it is off, it will turn on).
+Your goal is to determine the minimum number of operations required to turn all switches off.
+
+Input:
+2
+4 5
+Output:
+2
+Explanation: One way to achieve the goal in two operations is:
+Choose p=5 and toggle switches 1, 2, 3, 4, and 5.
+Choose p=3 and toggle switches 1, 2, and 3.
+
+Input:
+9
+1 2 3 4 5 6 7 8 9
+Output:
+3
+Explanation: A possible way to achieve the goal in three operations is:
+Choose p=3 and toggle switches 1, 2, and 3.
+Choose p=3 and toggle switches 4, 5, and 6.
+Choose p=3 and toggle switches 7, 8, and 9.
+After thinking for a couple of minutes, I solved the problem using bipartite matching."
+verdict: Hire.
+
+Overall, all five rounds went really well for me. All questions, except one, were new to me. Even the familiar ones required math wrangling, which I thoroughly enjoyed. However, the final verdict was Reject. They rejected me primarily due to missing code quality and structure, highlighting that even a single lean hire at Google could lead to rejection.
+
+
+
+I was being asked this question today on On-Site Round 2 for L4 position of Google Software Engineer. Tried applying basic scheduling algorithm to schedule the meetings and exclude the part where it is 'Do Not Schedule'.
+
+Although I missed covering a few edge cases. Couldn't think of any other solution. Any other alternative solutions?
+
+You have a list of meetings in your calendar with a start and end time.
+You are very busy, so meetings can overlap.
+You also have one "Do Not Schedule" interval during which you don't attend any meeting.
+Any meeting schedule that overlaps with a DNS slot is automatically cut such that it does not overlap with the DNS slot anymore.
+
+Return a list of non-overlapping time intervals when you are in a meeting.
+
+Meeting  | ____    _______________    ___
+         |  _____         ________          __
+DNS      |             xxxx
+-------------------------------------------------> t
+RES.     | ______  ____xxxx_______    ___   __
+Sample input (for simplicity, all intervals include the left point and exclude the right point):
+
+Meetings: [(1, 7), (5, 10), (12, 30), (22, 30), (40, 50), (60, 70)]
+DNS: (18, 25)
+Sample output: [(1, 10), (12, 18), (25, 30), (40, 50), (60, 70)]
+
+
+
+Recently I got the chance to get interviewed by Google. I applied directly on the career portal and post that the recruiter reached out to me. I was given 1 month to prepare for the same.
+
+Round 1 : Screening round 1
+It started with a brief introduction and then the panelist jumped to the question. I have already added a post for the same https://leetcode.com/discuss/interview-question/4978447/google-coding-interview-experience
+
+There were slight mis-communication where the interview didn't asked for something but it was expected from my end, which was to further optimize the solution. The recuirter mentioned that the feedback was not negative so I can have another round or I can reapply after the cooling period. I asked for another round.
+
+Feedback: Neither positive nor negative
+
+Round 2 : Screening round 2
+Gven set of points in a X-Y plane representing rectangles, find a vertical line which divides the plane into two halfs of equal areas.
+
+NOTE:
+
+Given rectangles can overlap with each other
+The veritical line can pass through the rectangles
+It was an open ended question and things were expected to get clarified by asking questions. I pictured out the question as shown below
+image
+
+It was challenging to come out with an approach. Eventually I was able to solve the question using Binary Search and the interviwer was happy with the solution.
+
+I have added the solution here : https://leetcode.com/discuss/interview-question/5587195/Google-interview-experience-or-Screening-round
+
+After few days I got the call from the recruiter that I have cleared the screening round and they want to proceed with the onsite rounds.
+
+Feedback: positive
+
+The onsite rounds were scheduled after 2 weeks.
+
+Round 3: Onsite round 1
+It started with a brief introduction and then the interviewer posted the problem.
+
+Given an array of numbers, find all the subarrays which are forming good arithmetic sequence(AP).A good arithmetic sequence is a sequence of numbers having common difference equals to -1 or 1.
+E.g {1,2,3} and {3,2,1} are good arithmethic sequence with common difference 1 & -1 respectively.
+
+I came up with a brute force solution. The interviewer asked me to further optimize the solution. I was able to come up with an O(n) soliution and the interviewer was happy with the solution.
+
+Further, I was asked to write the use cases for unit testing the same code.
+
+Feedback: positive
+
+Round 4: Onsite round 2
+It started with a brief introduction and then the interviewer posted the problem. (I have tried to frame the question from the things I was able to recall)
+
+There is a class given which has below APIs available.
+
+countWords()
+isTaskCompeleted()
+The API countWords()s blocking in nature and need not imply that the job is done. The other API - isTaskCompeleted() tells whether the job is actually completed or not.
+
+A task is represented as the number of words in a given document. There are N machines present where the job can be scheduled. Implement a method which is responsible to schedule jobs on these machines. (1 machine can handle 1 job at a time)
+
+NOTES:
+
+Make sure scheduling is correct among all the machines.
+Make sure to optimize the time for the jobs to be completed.
+Make sure to use the available APIs minimal number of times (as they are blocking calls).
+I used the round robin mechanism to schedule the tasks on different machines. Also, used queue to keep track of the next available machine. Also, added a method to check whether the job on the machine got completed or not( by using the given APIs ) to maintain the free pool machine list.
+
+The interviewer asked follow up questions on the same to optimize the solution and also tweaked the question little bit to check how am I going to solve the scenario.
+
+Feedback: positive
+
+Round 5: Onsite round 3
+
+Design a music playlist shuffler (music are represented as array of anything(can be integer, string, etc))
+
+It should always return a random music.
+The returned music should not be returned again for the next K plays.
+Randomness was expected similar to what rand() method provide in C++. I came up a solution using a Queue having time complexity of O(n) and space complexity of O(n).
+The interviewer asked me to furhter optimize the same. I was able to come up a O(1) solution having O(K) space complexity.
+
+Further, I was asked to write the use cases for unit testing the same code.
+
+Feedback: positive
+
+Round 6: Googlyness
+
+It was a very short round. I was asked about my current role and some team based questions like
+
+How would you build a team?
+You are being appointed as a manager of an underperforming team, how would you handle the team and what will be your approach to increase the efficiency of the team?
+How would you resolve a conflict within a team?
+After 1 week I got the call from recruiter mentioning that feedback of all rounds have came in and they would like to proceed with the application. The next step was to connect with a manager for team matching round.
+
+Round 7: Team matching
+
+It started with brief introduction about self which then moved to the current role in the company, the job that I am responsible for, why am I looking for a change.
+Then 1 HLD problem was asked to see how I approach the problem. Only high level flow was expected. There were few hiccups here when the manager asked particular question about the solution I came up with but overall the discussion went well.
+
+Finally, the manager briefed about the current team and roles & responsibilities.
+
+Feedback: That the manager is okay and we can proceed with the application.
+
+Now this is where things started to get in the wrong direction. I got the call from the recruiter mentioning that there seems to be an issue with the eligibility criteria for the job I applied to. This was mainly towards the YOE I was having. I was having experience of 2 years & 10 months and the recruiter mentioned that the eligibility criteria has now become very strict and they can't proceed with the application if its not having 3 years of experience. To be honest, all my expectations were shattered & I lost hope here.
+I was being asked whether I will be willing to wait for 2 months or not. I specifically asked what is going to happen after 2 months and got to know that the application will be resumed post 2 months and then the final verdict will be decided.
+
+I got the call after 1 & half months saying that they want to have another round to proceed with the application.
+
+Round 8: Extended round
+
+Same as previous rounds, the interviewer started with a brief intro and jumped on to the question. He specifically mentioned that he is not looking for the implementation and only for the approach on the question.
+
+I was being asked to design a library to solve a boolean expression and return whether the boolean expression can be evaluated to TRUE or not in any case.
+
+E.g:
+
+( (a || b ) && c ) : The expression will evaluate for TRUE when value for c is TRUE and any one of a & b is TRUE.
+a && ~a : This expression can never be evaluated to TRUE.
+The expectations were:
+
+How would a person who doesn't know how to code the underlying logic & only good with Maths going to use the Library to get the desired result ?
+How the input should be ?
+How the libarary will be invoked ?
+which data structures are going to be used & why (need to be cautious about the space & time complexity) ?
+Can you write the associated Classes & APIs for the same (only declarations) ?
+Can you code the final logic on how the expression will be evaluated ? ( we can assume we have helper APIs available to check for format & errors)
+What is the expected space & time complexity of the algorithm for part 6?
+I wrote the associated Classes, APIs, and the expression evaluation logic. Since, the question asked for all the possible scenarios where the expression can evaluate to true, we had to proced with 2^n approach where each variable can have 2 possible values (0 & 1) and there are N number of variables in a given expression.
+
+The discussion went well and the interviewer looked happy with the solution.
+
+Again, the process took a hit and I was being asked to wait until further communication.
+
+I got a call from recruiter after 1 month and the verdict was that the feeback on the Extended round didn't went well and they can't proceed with the application.
+
+Overall the process took around 6 months. I wanted to keep my focus intact & hence, I didn't applied to any other jobs (I now realize that it turned out to be a mistake). I was so determined and confident after all the rounds, but the final decision didn't go in my favor. Post this, I am trying to get over with this and hopefully I should be able to land a job with good offer soon :-) .
+
+I had thought of writing this post after getting selected, but it's okay; I won't give up and will come back stronger.
+
+
+You are given an integer array A of size N. You can jump from index J to index K, such that K > J, in the following way:
+
+during odd-numbered jumps (i.e. jumps 1, 3, 5 and so on), you jump to the smallest index K such that A[J] < A[K] and A[K] − A[J] is minimal among all possible K's.
+during even-numbered jumps (i.e. jumps 2, 4, 6 and so on), you jump to the smallest index K such that A[J] > A[K] and A[J] − A[K] is minimal among all possible K's.
+
+It may be that, for some index J, there is no legal jump. In this case the jumping stops.
+
+Write a function that, given an integer array A of length N, returns an integer denoting the number of starting points from which you can reach (maybe by jumping more than once) the end of the array A (index N − 1).
+
+A = [10, 13, 12, 14, 15]
+Answer: [14,15]
+
+
+
+Background:
+I took a referral from a friend and then was reached out by a recruiter (~mid march) from Google within one week of applying. Was asked to have a quick background check call which also happened in the same week. Post that, I asked the recruiter to allow me about a month's time for preparation as I have some strict commitments in my current org. Finally appeared for the screening round in the last week of April.
+
+Screening round:
+Got this exact same question: https://leetcode.com/discuss/interview-question/4964533/Google-Phone-Interview-Question.
+
+My solution: Since all floating values will be unique, used a set in c++ to store all the values in a sorted manner. As the floating point values continue to come in the stream, will look for any valid triplet. If a valid triplet is found, remove them from the set. Else, store the current floating point integer from the stream in the set.
+
+Suppose the current set looks like: X1,X2,X3,X4,X5,X6,......Xm
+And the current floating point integer received from stream is F. Then for a valid triplet to be removed from the set, we need to consider 2 elements immediately smaller than F and 2 elements immediately greater than F.
+X2,X3,F,X4,X5
+3 possible triplets could be:
+
+X2,X3,F
+X3,F,X4
+F,X4,X5
+If any of the above holds the condition |a-b|,|b-c|,|a-c| <=d as true, remove the numbers Xi(s) from the set and return them. Else, insert F into the set.
+
+Time complexity: O(logn) - general insert,find,erase operations in a set.
+
+Verdict: Not sure about rating but the interviewer seemed happy and the recruiter reached out after 2 days to schedule the onsite rounds.
+
+Follow up: Had asked her to give me 20 days time because of current commitments, to which she agreed and scheduled the interviews mid-May.
+
+Onsite Round #1
+Question: https://leetcode.com/discuss/interview-question/4574669/Google-or-Onsite-or-Find-partitions/
+
+Solved this using recursion with memoization. Took a 1D dp array where dp[i] represents the number of possible partitions starting from an index i. Our answer will be dp[0]. (Look at the solution in the comments in the linked article from overkillerxd.
+
+Interviewer was happy with the solution and asked a follow-up along the same lines. Answered that as well.
+
+Onsite Round #2
+Question: https://leetcode.com/discuss/interview-question/4173795/MAANG-interview-question/
+
+Was not able to come up with the greedy solution. Came up with a dp solution - took up almost the entire time. Had suggested the interviewer, we could use some greedy solution but right now I am not able to exactly come up with a solution.
+
+Onsite Round #3
+Question: Given two arrays A and B, each of size n, where A[i], B[j] represent the strength of a signal received from 2 antennas placed at two different places. A signal is considered to be valid if it is present in both the arrays A & B at a distance <= D. Find the number of valid signals.
+
+Example: A=[1,3,4,3,4,5,6], B=[4,1,8,7,6,3,2], D=2
+Answer: The valid signals are A[0] (=B[1]), A[2] (=B[0]),A[6] (=B[4]), A[3] (=B[5]). Hence the answer is 4.
+
+Solution: Solved using a sliding window of size 2d+1 storing the frequency of each signal value from B. Start traversing the array A and as we move forward to element A[i], add the element B[i+d] to the sliding window and remove element B[i-d] from the silding window. If the frequency for A[i]>0 in the current sliding window, increment the answer and decrease the frequency for A[i] in the window.
+
+Interviewer was happy with the solution.
+
+Onsite Round #4
+There was some confusion with the recruiter. Was supposed to appear for the googleyness round but instead appeared for another onsite round. The recruiter clarified later that this was not the plan.
+
+Question: https://leetcode.com/problems/logger-rate-limiter/description/
+Was also asked a follow-up where I needed to print message only when it appears once in a window [t-10,t+10]. Solved it using a map (sorted) storing mapping from time to message. If a message appears at a time T1 and appears again at a time T2 where T2<=T1+10, I mark the entry with negative timestamp in the map to indicate the entry is invalid and should not be printed. At every shouldPrintMessage call, will call another method which will print all the valid messages (with time value positive in the map) which appeared at a time <=timestamp-10.
+
+Interviewer was very happy with the solution.
+
+Was already into team matching before scheduling the Googleyness round. Matched with the second team.
+
+Googleyness Round
+Was asked general questions about my experience at Microsoft. How I solved ambiguties, about a time when I had a conflict with my manager. Was a very friendly discussion.
+
+Took 10 days to prepare my packet, get the hiring committee approval.
+
+Verdict: Selected.
+
+Compensation post: https://leetcode.com/discuss/compensation/5348790/google-l4-hyderabad/2472338
+
+
+
+Tried my best to think through during the interview but I failed to arrive at a valid answer. Will appreciate if anyone can propose candidate solutions
+
+Given that microwave takes key stroke inputs, a target cooking time and the following costs for input, find optimal input
+Input 999 will be interpreted as 9 minutes 99 seconds, 81 as 81 seconds, 1221 as 12 minutes 21 seconds
+Cost of each key stroke is 1, cost of moving the finger to a different key is 2 || 999 cost is 3, 1122 cost is 6, 1234 cost is 10
+Input has to be within 10% of target time. If the cost is same, select the input that's closest to the target
+Ex: for target time of 10 minutes, 888 is optimal(not 999)
+
+
+
+I recently had a google interview, and I was asked the below question, let me know if you get it.
+
+Basically I needed to implement cli.
+
+I was given (as strings) as directories e.g.
+/a/b/x.txt
+/a/b/p.txt
+/a/c
+/a/d/y.txt
+/a/d/z.txt
+
+Also, I was given the selected directories e.g.
+/a/d/y.txt
+/a/d/z.txt
+/a/b/p.txt
+
+My output should be
+/a/d
+/a/b/p.txt
+
+/a/d
+is the answer because it has 2 txt files (y and z), and both are selected.
+/a/b/p.txt
+is the answer because another file in the directory i.e. /a/b/x.txt is not selected, if it was selected, answer would have been /a/b
+
+Basically, if all items are selected in a particular directory, we need to return the just prev directory.
+
+I tried solving it, assuming the directories to be a tree, and used dfs. I messed up really bad.
+How can we solve this problem? If possible, can someone code it up?
+
+
+I recently gave google interviews for bangalore/Hyderabad opennings and was asked following questions:
+Phone Interview:
+Design LRU Cache : I used Ordered Dictionary in Python to do the implementations. The feedback was good
+Onsite Interviews:
+Round 1: Given a list of people each with a preference of activites from the set [A, B, C, D, E ] I had to divide them in team of 5 people such that maximum people got their preferences. Getting preferrence was not a requirement but a good to be in situation:
+For implementation I divided people into 5 buckets and then assigned the people for each team for each activity.
+Feedback: Need to be more logical, code readability not good and the edge cases not covered,( Though I dry ran on the edge cases and examples shared by the interviewer )
+Round 2: Given a list of cafes and the starting point for each friend and the list of adjacent points we need to return the cafe that minimizes the maximum distance any friend has to travel to reach the cafe
+My solution: Worked on the multi source bfs approach coded it , shared the output and dry ran on the examples and edge cases: Feedback for this round was good
+Round 3: You are given a dump of log with timestamp and name of people who became friends
+timestamp1, p1, p2
+timestamp2, p2, p3
+timestamp3, p3, p4
+timsetamp4, p5, p1
+you need to tell the timestamp when everyone became friends:
+My solution: Treat the logs as an edge for the graphs with timestamps as the weight and run union find to get the timestamp where everyone becomes friend I wasn't able to optimise it beyond the usual implementation of union find.
+Wrote the solution dry ran on the example shared had few minutes told the interviewer he can ask the follow up question if he wants. The interviewer asked about the 6 link problem. Basically the theory that states that any 2 people will be connected with each other between 6 links. How would I test this theory.
+I told him if we were checking on two people we would use BFS if we want to test on everyone we can test using multisource BFS.
+Feedback: Negative was told that I need to be more structured, logical and there was no time for the follow up question.
+
+
+
+
+
+
+Interview
+Given an array of integers, find a subarray with maximum sum?
+
+Solved using Kadane's Algorithm
+
+Follow up:
+Given an array of integers nums, find indexes [i, j] such that the subarray sum nums[i] + nums[i+1] ... nums[j-1] + nums[j] is maximum and nums[i] is equal to nums[j]
+
+Example:
+
+nums = [1, 3, 5, 6, 3, -6, 3]
+
+Answer: [1, 4]
+
+
+
+Consider a bank with some intial amount of money. Consider an array which represents list of transactions which are going to come through customers. + means deposit - means withdrawl. Bank can choose from which customer they want to start serving the customers and they can refuse any number of customers. But once they start they have to serve till the time its impossible to serve the customers. Maximize the total customers bank can serve.
+
+Example :
+Bank has 1 unit of money intially.
+Customer transactions : [1, -3, 5, -2, 1]
+
+answer = 3
+
+Bank starts with customer with deposit of 5
+1+ 5 = 6
+6 - 2 = 4
+4 + 1 =5
+
+If bank starts at in index 0 can only serve 1 customer
+1+1 =2
+2-3 = -1 not possible
+
+
+Given an array with N integers, starting index S and a value X. You are playing game in which you start from S and first move is always odd. If the move is odd you can jump to first index on the left which has value A[idx]+1. If the move is even you the same on right side. Whenever we make a jump update the previous position by X. Output the end position when you can not make any jump. If the game is going to be infinite return -1 or return the end index.
+
+From example
+
+A = [3,4,2,2,7]
+X = 4
+S=2
+
+we are at index 2, A[2] = 2; move is odd 2+1=3 exists at index 0 Array will become this
+3,4,6,2,7
+Now we are at index 0, make a jump because 4 exists on right (even move)
+
+7,4,6,2,7
+Now at index 1 4+1 5 doesnt exist on the right of 5
+
+Answer is 1 final index.
+
+A = [2,1]
+X = 2
+S = 1
+
+This is an infinite case.
+
+
+Anyone has the working solution for this with proper graph representation
+Given an undirected acyclic graph with all of the vertices
+having at most 3 neighbors.
+Every vertex is colored either
+in red or black or white.
+Please find a root vertex so that:
+
+It will form a valid binary tree.
+Vertices with the same depth are colored with the same color.
+Color should be changing
+in R->W->B->R->W->B order as depth increases.
+Please note that R->B->W->R->B->W is not allowed.
+(root can be any color,
+so it can be R->W->B->… or W->B->R->…
+or B->R->W->… starting from root)
+Return -1 if we can’t find such a vertex.
+
+Given a string s. Find triplets i,j,k (i<=j<k) such that s[i..j] and s[j+1..k] have same count of distinct characters.
+
+Ex:- abccab
+
+abc, cab is one triplets as {a,b,c} = {a,b,c}.
+
+Note:- ababab
+here ab ,abab is also one of the answer.
+Count of distinct char not actual count of char has to be same.
+
+What was the optimal solution for these?
+
+Question1:
+
+Given an array of strings "sentences", and an array of strings "usernames", find how many times each username appeared in total across all the sentences.
+
+Questions2:
+
+Given an array of strings "words", remove each word from the array that is a prefix of another word.
+
+
+
+There is a map of cities - like a real world country's map. Some cities have roads between them, and it takes a known time to traverse each road.I'm in city A and have a list of my favorite cities [F1..Fn]. Give an efficient algoritha to decide which of my favorite cities I can get to the fastest.
+
+Solved it using dijktra's with priority queue
+
+Problem was finding time complexcity. The algorithm I wrote with with min heap was traversing the same node again and again. So had to make it more efficient. But inspite of doing that the time complexcity was coming out to be (V+E)logE and not (V+E)logV which I'd learnt. Turns out E = V*(V-1), hence (V+E)2log(V). So got a bit confused.
+
+The interviewer was too good in time complexcity analysis.
+
+
+
+
+
+Given array of line segments (line between two points). Find can a line (infinite length) be drawn from origin(0,0) which does not intersect any of these lines segements.
+
+line: p1(x1,y1) to p2(x2,y2)
+Return type: True or False
+
+Follow up:
+
+Find if a line can be drawn passing through point (x,y) without intersecting any other line segments.
+
+I solved it in O(n*logn) time complexcity with some help from interviewer.
+Problem boils down to finding gaps in a list of pairs.
+
+Algo:
+
+Find angle formed by line with origin. [Interviewer mentioned that I can assume few mathematical functions if needed]. (Returns value of angle in radian)
+Convert array of line segments to array of angles(list of startAngle, endAngle).
+For case when line passes through one gap but doesn't pass from other side, he suggested we can add complement of each angle into array as well. [Complement of sector(angle1, angle2) will be sector((angle1+pi)%pi, (angle2+pe)%pi)]
+Check can we find a gap between two segment in the angles array.
+Follow up soln:
+Move origin to point given. (Shifiting origin)
+
+
+Got the following as an interview question. It seems to be a derivative of 832. Flipping an Image. I call it Flipping an Image II.
+
+Flipping an Image II
+Problem Description
+Given a grayscale image represented as a bytearray and its dimensions (width w and height h), write a function to flip the image horizontally in place. Each bit in the bytearray represents a single pixel. The width w is given in bits and is guaranteed to be a multiple of 8.
+
+The goal is to flip the image horizontally.
+
+Function Signature
+def flip_horizontally_in_place(image: bytearray, w: int, h: int) -> None:
+Parameters
+image (bytearray): A mutable sequence of bytes representing the image data, where each bit represents a single pixel.
+w (int): The width of the image in bits (number of pixels per row).
+h (int): The height of the image (number of rows).
+Constraints
+8 <= w <= 10^4
+1 <= h <= 10^3
+The total number of bytes in image is equal to (w * h) // 8.
+Example
+# Example input
+image_data = bytearray([
+    0b10100011, 0b00001111,  # Row 1: 10100011 00001111
+    0b11110000, 0b11001010,  # Row 2: 11110000 11001010
+    0b10010110, 0b01010101   # Row 3: 10010110 01010101
+])
+width = 16
+height = 3
+
+flip_horizontally_in_place(image_data, width, height)
+
+# Expected Output: Each row's bits reversed
+# Row 1 becomes: 11110000 11000101
+# Row 2 becomes: 01010011 00001111
+# Row 3 becomes: 10101010 01101001
+
+print([f'{byte:08b}' for byte in image_data])
+# Output: ['11000101', '11110000', '01010011', '00001111', '01101001', '10101010']
+Note
+You must perform the operations in place, without using extra space for another bytearray.
+Think about optimizing both the time and space complexity.
+Consider edge cases where the image width or height is at its minimum.
+Explanation
+Bit Manipulation: Directly manipulate the bits to reverse their order in each row.
+Row Processing: Process each row independently, considering the width in bits.
+
+
+
+Gave Google Interview today. Question was to find longest increasing subsequece with difference being exactly one. Solved it in O(n) but messed up with code in Google docs due to lack of time. Is it too bad? Do they scan entire code to check its accuracy?Please answer my concern if anyone has any idea :(
+Thnaks
+
+
+
+Consider a deck of normal playing cards. A playing card is represented as a string, where the first part represents the rank one of Ace and the second part represents the suit (one of Clubs C. Diamonds D. Hearts H Spades 5).
+
+A valid set of playing cards is a set of playing cards that fulfills one of the two following criteria:
+
+Criterion 1: the set has 3 or more cards and all cards in the set have the same rank and any suit. Examples:
+
+"AC", "AD", "AS" (1.e. Ace of Clubs. Diamonds and Spades)
+"SC" "SD" "SH", "SS" (1.e. Five of Clubs, Diamonds, Spades and Hearts)
+
+Criterion 2: the set has 3 or more cards and all cards in the set have the same suit and consecutive ranks. Examples:
+
+"9H", "10H", "JH", "QH", "KH"
+
+Examples of invalid sets:
+
+"2C", "3C": only two cards are present but a minimum of 3 are required
+"2C", "3C","5C": missing the 4 of Clubs.
+"20", "3C", "4H": not all cards have the same suit (mix of Clubs and Hearts)
+
+Write a function that takes as input a list of cards, and determines if the input is a valid playing card set.
+
+Examples:
+
+Input: ["2C", "2S", "2H"], Function returns: true
+
+Input: ["2C", "3C", "4C"], Function returns: true
+
+Input: ["2C", "3C", "4H"], Function returns: false
+
+
+
+You are given three sorted arrays A, B, and C, each of size n, and an integer D. The task is to count the number of unique tuples (i, j, k) where:
+
+i is an index in array A,
+j is an index in array B,
+k is an index in array C,
+such that the following conditions are satisfied:
+
+|A[i] - B[j]| ≤ D,  |A[i] - C[k]| ≤ D,  |B[j] - C[k]| ≤ D
+Input
+
+A, B, C: Lists of integers of length n, sorted in non-decreasing order.
+D: An integer representing the maximum allowable absolute difference.
+Output
+
+An integer representing the count of all valid tuples (i, j, k) that satisfy the conditions.
+
+Example
+
+Input:
+A = [0, 1]
+B = [0, 1]
+C = [0, 1]
+D = 1
+
+Output:
+8
+Explanation:
+The following 8 tuples satisfy the conditions:
+
+(i=0, j=0, k=0), (i=0, j=0, k=1), (i=0, j=1, k=0), (i=0, j=1, k=1),
+(i=1, j=0, k=0), (i=1, j=0, k=1), (i=1, j=1, k=0), (i=1, j=1, k=1)
+
+
+Given an sorted array, find the maximum frequency of a number.
+Eg: [1,2,2,3,3,3,3,4,4,5,6] : Answer: 4 (3 is repeated 4 times).
+
+O(N) is straight forward solution. Asked if the performance can be improved.
+
+
+
+Had my first onsite screening for Google (1 round for an hour) and got the question.
+
+Given a matrix where land is marked as "X", water is marked as ".". A "." is considered an ocean if it's unbounded on atleast one side. A coast is any land directly connected to the ocean. Water grid bounded on all sides by land is considerd a lake.
+Find if a given grid (co-ordinate) is a coast.
+
+Eg:
+x x x x x x
+. . . x . x . .
+. . . x x . x .
+
+isCoast(1, 3) returns True
+
+. . . . . . . .
+x x x . x .
+x . x x . x .
+x x x . x x
+x x x x x x
+
+isCoast(3, 2) returns False
+2407. Longest Increasing Subsequence II
+Hard
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums and an integer k.
+
+Find the longest subsequence of nums that meets the following requirements:
+
+The subsequence is strictly increasing and
+The difference between adjacent elements in the subsequence is at most k.
+Return the length of the longest subsequence that meets the requirements.
+
+A subsequence is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements.
+
+https://leetcode.com/problems/employee-free-time/description/
+
+https://leetcode.com/problems/read-n-characters-given-read4/description/
+
+
+1825. Finding MK Average
+Hard
+Topics
+premium lock icon
+Companies
+Hint
+You are given two integers, m and k, and a stream of integers. You are tasked to implement a data structure that calculates the MKAverage for the stream.
+
+The MKAverage can be calculated using these steps:
+
+If the number of the elements in the stream is less than m you should consider the MKAverage to be -1. Otherwise, copy the last m elements of the stream to a separate container.
+Remove the smallest k elements and the largest k elements from the container.
+Calculate the average value for the rest of the elements rounded down to the nearest integer.
+Implement the MKAverage class:
+
+MKAverage(int m, int k) Initializes the MKAverage object with an empty stream and the two integers m and k.
+void addElement(int num) Inserts a new element num into the stream.
+int calculateMKAverage() Calculates and returns the MKAverage for the current stream rounded down to the nearest integer.
+
+
+
+https://leetcode.com/problems/sentence-similarity-ii/description/
+
+
+
+
+Code
+Testcase
+Test Result
+Test Result
+223. Rectangle Area
+Medium
+Topics
+premium lock icon
+Companies
+Given the coordinates of two rectilinear rectangles in a 2D plane, return the total area covered by the two rectangles.
+
+The first rectangle is defined by its bottom-left corner (ax1, ay1) and its top-right corner (ax2, ay2).
+
+The second rectangle is defined by its bottom-left corner (bx1, by1) and its top-right corner (bx2, by2).
+
+
+https://leetcode.com/problems/shortest-common-supersequence/description/
+
+
+https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/description/
+
+
+
+https://leetcode.com/problems/find-the-safest-path-in-a-grid/description/"
+
+
+
+Given a set of jobs array and max number of cpus, where each job object contains 3 props {starttime,duration,numberofCpusNeeded}, write a function which returns true if the jobs can be executed with the given max cpus else return false even if one job can't be executed?
+
+Would appreciate solutions for this.
+JavaScript or pseudo code
+
+
+Recently was asked a modified version of
+416. Partition Equal Subset Sum (with negative numbers possible)
+
+Initial question: Given an integer array nums, return true if you can partition the array into two subsets such that the sum of the elements in both subsets is equal or false otherwise. Numbers can be negative.
+
+Bruteforce'
+
+def canPartition(nums):
+    total_sum = sum(nums)
+    
+    # If total sum is odd, can't partition into two equal subsets
+    if total_sum % 2 != 0:
+        return False
+    
+    target = total_sum // 2
+    possible_sums = {0}  # Start with 0 as a possible sum
+    
+    for num in nums:
+        if num > target:
+            continue
+        new_sums = set()
+        for s in possible_sums:
+            new_sum = s + num
+            if new_sum == target:
+                return True
+            if new_sum < target:
+                new_sums.add(new_sum)
+        possible_sums.update(new_sums)
+    
+    return target in possible_sums
+Maybe we can modify the range of sum we take in LC 416 to include negative numbers in loop 2 we check for targets. something like offset?
+
+Follow up: Return the both the subset.
+
+Follow up 2: Later we can discuss how to return all such partition.
+
+can someone post the optimized solution?
+
+
+
+Stage: Phone Screen
+Date:13/01/2025
+
+Given a Binary tree having nodes with value 0 and 1. write a function to return the number of islands ?
+
+Follow Up Questions-
+
+Return the sizes of unique islands
+
+
+Google | Onsite | Balanced Parentheses with Strings
+
+You are given a string s containing only the characters '(', ')', '{', '}', '[' and ']'. Your task is to determine if the input string is valid according to the following rules:
+
+Open brackets must be closed by the same type of brackets.
+Open brackets must be closed in the correct order.
+Additionally, this problem introduces a new rule:
+
+Each open bracket must be paired with a corresponding closing bracket in a unique way. That is, for each open bracket, there should not be multiple options for the corresponding closing bracket.
+Write a function isValidUnique(s) that returns true if s is valid and false otherwise.
+
+Example 1:
+
+vbnet
+Copy code
+Input: s = "{[()()]}"
+Output: true
+Explanation: The string is valid according to the given rules.
+Example 2:
+
+vbnet
+Copy code
+Input: s = "[(])"
+Output: false
+Explanation: The string is not valid because the brackets are not closed in the correct order.
+Example 3:
+
+vbnet
+Copy code
+Input: s = "{[(])}"
+Output: false
+Explanation: The string is not valid because there are multiple options for closing brackets for the first '{' and '[' characters.
+Feel free to comment on how you would approa****ch solving this problem considering the uniqueness constraint for pairing open and closing brackets!
+
+
+Given a sequence of stones with non-negative integers, calculate the maximum possible score starting from the beginning to end. You can jump any number of positions from each position. The score is calculated as the destination stone_value * number_of_jump_positions. Essentially the first value in the array doesn't matter as you always jump from beginning and only the destination stone value is considered in the score computation. You need to solve it in less than O(n^2) time.
+
+I could come up with O(n^2) solution but couldn't solve it in less than that time complexity. Any ideas leetcoders?
+
+For example,
+Test case 1: Stones = [1, 2, 3, 4, 5], Maximum total score = 20 #you jump to ast position, so the score would be 5 * 4 = 20
+Test case 2: Stones = [5, 4, 3, 2, 1], Maximum total score = 10 #you jump one position from beginning to end, so the score would be 4+3+2+1=10
+Test case 3: Stones = [2, 4, 6, 8, 10], Maximum total score = 40
+Test case 4: Stones = [3, 5, 2, 8, 1], Maximum total score = 25
+Test case 5: Stones = [1, 1, 1, 1, 1], Maximum total score = 4
+Test case 6: Stones = [5, 3, 5, 3, 5], Maximum total score = 20
+
+def max_score(input):
+    dp = [0] * len(input)
+    for i in range(1, len(input)):
+        for j in range(i):
+            dp[i] = max(dp[j]+(input[i]*(i-j)), dp[i])
+    return dp[-1]
+
+# Test cases
+test_cases = [
+    [1, 2, 3, 4, 5],  # Example test case
+    [5, 4, 3, 2, 1],  # Reverse order
+    [2, 4, 6, 8, 10],  # Even numbers
+    [3, 5, 2, 8, 1],  # Random order
+    [1, 1, 1, 1, 1],  # All equal
+    [5, 3, 5, 3, 5]   # Alternating
+]
+
+# Run test cases
+for i, stones in enumerate(test_cases):
+    max_total_score = max_score(stones)
+    print(f"Test case {i+1}: Stones = {stones}, Maximum total score = {max_total_score}")
+
+Is there a O(n) solution which does not bottom-up depth on this question? I got asked this question in a google on-stie interview, but I don't think it is possible to solve this question by not using the bottom-up depth and dfs.
+
+Recursively delete leave nodes in a multi-tree. Require O(n) solution
+
+Example input:
+
+      1
+   /   |  \
+  2    5   3
+ / \   | 
+7   4  9
+    |
+    8
+should return: [7, 8, 9, 3, 4, 5, 2, 1]
+
+My solution is to use bottom-up depth information to hold nodes with the same depth and then concatenate them. It is O(n) in time time complexity and O(n) in space complexity.
+
+def remove_leaves(self, root):
+    nodes_with_the_same_depth = []
+
+    def dfs(node):
+        if not node:
+            return 0
+
+        current_height = 1
+        for child in node.children:
+            current_height = max(current_height, dfs(child) + 1)
+
+        if len(nodes_with_the_same_depth) == current_height - 1:
+            nodes_with_the_same_depth.append([])
+        nodes_with_the_same_depth[current_height-1].append(node.val)
+
+        return current_height
+
+    dfs(root)
+    ans = []
+    for nodes in nodes_with_the_same_depth:
+        ans.extend(nodes)
+
+    return ans
+	
+With the example given above, nodes_with_the_same_depth will be [[7, 8, 9, 3], [4, 5], [2], [1]]. By concatenating sub-arrays, we will get the final answer.
+
+My argument why this can't be solved without using bottom-up depth is that whether it is dfs or bfs, the order of visiting each node is not guarranted to be correct as the requirement. But if we have arrays to store the nodes with the same depth, we are able to put the node in the right array with the same bottom-up tree depth. The bottom-up depth of a node determines the order when a node should be deleted. The interviewer insisted that this could be improved by not introducing the depth, but instead somehow by disconnecting leave nodes from their parents when they are deleted. However, I still don't agree with her since if not knowing the depth, there is not way to make the order of traversal correct.
+
+The above solution using bottom-up tree depth arrays is a valid one but is not what exactly in the interviewer's mind. And the interviewer did not give me enough hint to get closer to what's in her mind which is quite disappointing.
+
+Can anyone prove if I am wrong?
+
+
+
+Hi,
+
+The following question was asked to me during my recent google onsite round.
+
+Problem Statement:
+Given a playlist of songs, you have to design a song shuffler.
+This song shuffler is not like the normal song shuffler that shuffles the complete playlist at the start and returns a shuffled list, but instead when asked for a next song to be played, returns a random song from the list of songs.
+The next random song to be played should satisfy a condition that the song was not played in the last 'k' turns.
+You have to make sure, that at each call, all the eligible (not played during last k turns) songs have equal probability of being played next.
+
+For example:
+if songs = [A, B, C, D], k = 2,
+then a possible random sequence of songs can be:
+
+playNext: [ A , B , C , D ] ->  return C
+playNext: [ A , B , _ , D ] ->  return A
+playNext: [ _ , B , _ , D ] ->  return B
+
+Given a tree having nodes with value 0 and 1. write a function to return the max size of island ?
+
+
+you are on a blog website and we want to save that blog, but the blog does not fit in one screenshot and you take two screenshots of the blog
+
+but now in these two screenshots there is a possibility of overlapping content
+
+we need to process these screenshots so that we remove the overlap and return the merged document
+
+Example 
+
+​screenshots 1
+​AAA
+​BBB
+​CCC
+
+​screenshot 2
+​BBB 
+​CCC
+​DDD
+
+Merged document
+
+AAA
+BBB
+CCC
+DDD
+Example 2
+
+​screenshots 1
+​AAA
+​BBB
+
+​screenshot 2
+​CCC
+​DDD 
+
+Merged document
+
+AAA
+BBB
+CCC
+DDD
+vector<string> mergeScreenshots(vector<string> &screenshot1, vector<string> &screenshot2){...}
+Size of both screenshots is same
+screenshot1.size() = screenshot2.size()
+i.e screenshot1[0].size() = screenshot1[1].size() .... = screenshot1[n-1].size()
+
+I was able to solve the questions in O(n*n*m), where
+n = screenshot.size()
+m = screenshot[0].size()
+
+But I felt the interview wanted a more optimal approach, can we solve this in Time Complexity: O(n*m)
+
+Hint : the question is essentially finding the longest suffix in s1 which is a also a prefix for s2
+
+In the interview I gave a dfs solution with dp, the time complexity of this solution would be O(n*n*m) in the worst case (i.e when two screenshots are identical)
+
+int dfs(vector<vector<int>> &dp, vector<string> &s1, vector<string> &s2, int i, int j, int len)
+{
+  if (j < 0)
+    return len;
+
+  if (i < 0)
+    return 0;
+
+  if (dp[i][j] != 0)
+    return dp[i][j];
+
+  if (s1[i] == s2[j])
+    return dp[i][j] = dfs(dp, s1, s2, i - 1, j - 1, len + 1);
+
+  return 0;
+}
+
+vector<string> mergeScreenshots(vector<string> &screenshot1, vector<string> &screenshot2)
+{
+  int n = screenshot1.size();
+  vector<vector<int>> dp(n, vector<int>(n, 0));
+
+
+  int maxLen = 0;
+  for (int j = 0; j < n; j++)
+    maxLen = max(maxLen, dfs(dp, screenshot1, screenshot2, n - 1, j, 0));
+
+  vector<string> document = screenshot1;
+  document.insert(document.end(), screenshot2.begin() + maxLen, screenshot2.end());
+
+  return document;
+}
+After the interview was over I was able to think of a more elegant solution, the TC of this is also O(n*n*m)
+vector<string> mergeScreenshots(vector<string> &screenshot1, vector<string> &screenshot2)
+{
+  int n = screenshot1.size(), m = screenshot1[0].size();
+  string prefix, suffix;
+  int len = 0;
+
+  for (int i = n - 1, j = 0; j < n; i--, j++)
+  {
+    suffix = screenshot1[i] + suffix;
+    prefix += screenshot2[j];
+
+    if (prefix == suffix) // O(m*n) in worst case
+      len = j + 1;
+  }
+
+  vector<string> document = screenshot1;
+  document.insert(document.end(), screenshot2.begin() + len, screenshot2.end());
+
+  return document;
+}
+Could this questions be solved in O(n*m)?
+
+Update
+this could be solved in O(m*n) using Z algorithm
+You can read on Z algorithm here
+
+vector<string> mergeScreenshots(vector<string> &screenshot1, vector<string> &screenshot2)
+{
+  string s1, s2;
+  int n = screenshot1.size(), m = screenshot1[0].size();
+  for (int i = 0; i < n; i++)
+    s1 += screenshot1[i], s2 += screenshot2[i];
+
+  // ABC  BCD
+  // BCD#ABC
+  vector<int> arr = getZArray(s2 + "#" + s1);
+  int len = 0;
+  for (int el : arr)
+    if (el % m == 0)
+      len = max(len, el / m);
+
+  vector<string> document = screenshot1;
+  document.insert(document.end(), screenshot2.begin() + len, screenshot2.end());
+  return document;
+}
+code for getZArray()
+vector<int> getZArray(string text)
+{
+  int n = text.size();
+  vector<int> z(n, 0);
+  for (int i = 1, l = 0, r = 0; i < n; i++)
+  {
+    if (i <= r)
+      z[i] = min(r - i + 1, z[i - l]);
+    while (z[i] + i < n && text[z[i]] == text[z[i] + i])
+      z[i]++;
+
+    if (i + z[i] - 1 > r)
+      l = i, r = i + z[i] - 1;
+  }
+  return z;
+}
+
+
+
+Given a r x c matrix and an input String of length n.
+Check if the input string can fit in the matrix;
+Rules
+
+can occupy " ",
+cannot occupy #
+there should not be any leading or trailing spaces or other alphabets (# is ok).
+Cannot update existing letters
+You can place the string either horizontally (left to right) or vertically(top to bottom)
+need to be stored contiguously in the same row/col
+e.g
+3 x 3 [
+ "#", " ", "#"
+ " ", " ", "#"
+ "#", "c", " "
+ ]
+ str ->abc
+ ans -> true
+ "ab" can be placed as follows and "c" already exists:
+ [
+ "#", "a", "#"
+ " ", "b", "#"
+ "#", "c", " "
+ ]
+ 
+ 
+ 2 x 2[
+ " ", " "
+ " ", " "
+ ]
+ str -> a
+ ans-> false ( no matter where you place "a", there will be a leading or trailing space in the row or column)
+I could only come up with a brute force solution O(r * c * n) -> go throught all the points and check if the string can fit according to the given rules.
+Not sure if it is going to be good enought as I later realized that I missed an edge case.
+What would be a better approach?
+
+Update: As pointed out by @vishalmittal1993 the time complexity of this approach is actually O(r * c)
+Since there are only a limited number of valid start points we would never go through a point more than 4 times. (twice while row parsing, and twice while column parsing).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

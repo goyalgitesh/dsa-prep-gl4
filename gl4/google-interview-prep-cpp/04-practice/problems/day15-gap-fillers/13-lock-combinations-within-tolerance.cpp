@@ -1,0 +1,56 @@
+/*
+============================================================
+ 13. Count Lock Combinations Within Tolerance
+============================================================
+ Source     : Google — Onsite Round 3 (3-digit combination lock)
+ Difficulty : Medium
+ Day 15 — Gap Fillers (NEW shape: counting + inclusion-exclusion, wrap-around)
+
+ ---------------------------------------------------------
+ PROBLEM
+ ---------------------------------------------------------
+ A lock has a fixed number of digit positions; each digit rotates
+ circularly over numOptions values (0..numOptions-1, wrapping). The lock
+ opens if EVERY digit is within "tolerance" of the corresponding digit in
+ EITHER the user combination OR the bypass combination (circular distance).
+ tolerance 0 means exact match.
+
+ Count the number of distinct full combinations (order matters) that open
+ the lock.
+
+   int countNumberCombinations(vector<int> user, vector<int> bypass,
+                               int tolerance, int numOptions);
+
+ ---------------------------------------------------------
+ EXAMPLE
+ ---------------------------------------------------------
+ numOptions=10, tolerance=2, user=[0,1,2], bypass=[3,4,5]
+   [0,9,4] opens (each digit within 2 of user OR bypass, with wrap),
+   [1,3,7] opens, but [0,4,5] does not.
+
+ ---------------------------------------------------------
+ CONSTRAINTS
+ ---------------------------------------------------------
+ - Combinations that satisfy user OR bypass must not be double counted.
+
+ ---------------------------------------------------------
+ NOTE (spoiler-free)
+ ---------------------------------------------------------
+ Per position, the count of values within tolerance is min(2*tol+1,
+ numOptions) (wrap saturates at numOptions). The set opened by "user" is a
+ product across positions; same for "bypass". Use inclusion-exclusion:
+ |A ∪ B| = |A| + |B| - |A ∩ B|. The intersection is the product, per
+ position, of how many values lie within tolerance of BOTH the user digit
+ and the bypass digit (a circular-interval overlap count). The whole trick
+ is computing that per-position overlap correctly with wrap-around.
+============================================================
+*/
+
+#include <bits/stdc++.h>
+using namespace std;
+
+// TODO: design your interface, implement, and test below.
+
+int main() {
+    return 0;
+}

@@ -1,0 +1,57 @@
+/*
+============================================================
+ 9. Bank — Maximize Number of Customers Served
+============================================================
+ Source     : Google — Onsite (asked 2+ times, "max transactions / customers")
+ Difficulty : Medium
+ Day 15 — Gap Fillers (NEW shape: prefix balance + greedy choice of start)
+
+ ---------------------------------------------------------
+ PROBLEM
+ ---------------------------------------------------------
+ A bank starts with initial money T. An array of transactions arrives in
+ order. A positive value is a withdrawal (money leaves the bank); a
+ negative value is a deposit (money comes in). The bank may CHOOSE which
+ index to start serving from, and may refuse any prefix before it. Once it
+ starts it must serve every customer in order until serving the next one
+ would make the balance negative (then it stops).
+
+ Return the maximum number of customers the bank can serve.
+
+ ---------------------------------------------------------
+ EXAMPLES
+ ---------------------------------------------------------
+ T = 1, tx = [1, -3, 5, -2, 1]   -> 3
+   Start at the -3 deposit? Explore which start maximizes the served run.
+ T = 5, tx = [-2, 5, 1, 3, 2, -3, -1, 4, 1] -> 5
+
+ (Sign convention varies across write-ups; pick one, state it, be
+  consistent. Here: positive = withdraw, negative = deposit.)
+
+ ---------------------------------------------------------
+ CONSTRAINTS
+ ---------------------------------------------------------
+ - 1 <= n <= 10^5
+ - Target better than O(n^2) brute force over all start indices.
+
+ ---------------------------------------------------------
+ NOTE (spoiler-free)
+ ---------------------------------------------------------
+ Brute force tries every start and walks forward — O(n^2). Think in terms
+ of running balance: starting at index i with capital T, you survive up to
+ the first j where the cumulative withdrawal exceeds T plus deposits seen.
+ Prefix sums let you express "balance from i..j" in O(1); the question
+ becomes finding, for each end, the earliest start that keeps every
+ intermediate balance non-negative. A monotonic / two-pointer sweep over
+ prefix balances avoids the quadratic scan.
+============================================================
+*/
+
+#include <bits/stdc++.h>
+using namespace std;
+
+// TODO: design your interface, implement, and test below.
+
+int main() {
+    return 0;
+}
