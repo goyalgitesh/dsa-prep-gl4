@@ -1,0 +1,67 @@
+
+/* Source-level debugger · same surfaces and Xcode token colors as the reader. */
+#apDebugger [hidden]{display:none!important}
+#apDebugger,#apDebugger *{min-width:0}
+.dbg-tabs,.dbg-controls,.dbg-live-tools,.dbg-heading,.dbg-scrub{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dbg-tabs{margin:0 0 16px}
+.dbg-heading{justify-content:space-between;align-items:flex-start;margin:17px 0}
+.dbg-heading>div{flex:1;min-width:min(220px,100%)!important}
+.dbg-heading h2{margin:5px 0}
+.dbg-muted{color:var(--muted);font-size:12px;line-height:1.6;overflow-wrap:break-word}
+.dbg-picker,.dbg-live-tools,.dbg-editor-label{margin:14px 0}
+.dbg-picker label,.dbg-live-tools label,.dbg-editor-label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:650;color:var(--muted)}
+.dbg-picker select,.dbg-live-tools select,.dbg-controls select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px;max-width:100%}
+.dbg-picker select{width:min(100%,570px);font-size:14px}
+.dbg-live-tools{align-items:flex-end}
+.dbg-live-tools label{max-width:100%;flex:1}
+.dbg-live-tools label:first-child{flex:0 1 145px}
+.dbg-controls .btn{white-space:normal;font-size:12px;padding:8px 10px}
+.dbg-controls button:disabled{opacity:.42;cursor:not-allowed}
+.dbg-scrub{margin:13px 0 17px}
+.dbg-scrub input{flex:1;min-width:100px!important;accent-color:var(--accent)}
+.dbg-scrub output{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dbg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:start}
+.dbg-source,.dbg-memory,.dbg-output{border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden}
+.dbg-source{position:sticky;top:87px}
+.dbg-source header,.dbg-memory header{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;padding:12px;background:var(--bg);border-bottom:1px solid var(--line);font-size:13px}
+.dbg-source header small,.dbg-memory header small{font-size:11px}
+.dbg-code{position:relative;max-height:600px;overflow:auto;background:var(--bg);padding:8px 0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.dbg-line{display:flex;align-items:flex-start;gap:6px;width:max-content;min-width:100%!important;line-height:1.65;padding-right:10px;border-left:3px solid transparent}
+.dbg-line>span,.dbg-line>span span,.dbg-num{font:400 12.5px/1.65 "SF Mono",SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:4;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.dbg-num{position:sticky;left:0;flex:0 0 34px;text-align:right;color:var(--muted);padding:0 5px;background:var(--bg)}
+.dbg-current{background:var(--soft);border-left-color:var(--accent)}
+.dbg-current .dbg-num{color:var(--accent);background:var(--soft);font-weight:750}
+.dbg-break .dbg-num::before{content:'●';color:#e55362;margin-right:3px;font-size:9px}
+.dbg-event{padding:11px 12px;border-top:1px solid var(--line);font-size:12px;overflow-wrap:anywhere;color:var(--ink);background:var(--soft)}
+.dbg-memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px}
+.dbg-memory h3,.dbg-output h3{font-size:13px;margin:0 0 9px}
+.dbg-frame,.dbg-object{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:8px;margin-bottom:8px}
+.dbg-active-frame{border-color:var(--accent)}
+.dbg-selected{outline:2px solid var(--accent)}
+.dbg-frame h4,.dbg-object h4,.dbg-diagram h4{font-size:11px;margin:0 0 7px;overflow-wrap:anywhere;color:var(--ink)}
+.dbg-frame h4 small{display:block;font-size:10px;font-weight:400;color:var(--muted)}
+.dbg-var{display:flex;align-items:flex-start;justify-content:space-between;gap:5px;border-top:1px solid var(--line);padding:5px 0;font:12px/1.4 ui-monospace,monospace}
+.dbg-var code,.dbg-value{overflow-wrap:anywhere;word-break:normal}
+.dbg-ref{padding:2px 4px;background:var(--soft);color:var(--accent2);font:inherit;border-radius:4px;text-align:right}
+.dbg-changed{color:var(--green);font-weight:700}
+.dbg-diagram{padding:12px;border-top:1px solid var(--line)}
+.dbg-graph{display:block;width:100%;max-height:245px;overflow:visible}
+.dbg-graph circle{stroke:var(--line);stroke-width:2;fill:var(--bg)}
+.dbg-graph .dbg-hot{stroke:var(--accent);stroke-width:3;fill:var(--soft)}
+.dbg-graph line,.dbg-graph>path{stroke:var(--muted);stroke-width:1.5;fill:none}
+.dbg-graph text{fill:var(--ink);text-anchor:middle;font-size:11px;font-weight:650}
+.dbg-graph .dbg-edge{font-size:9px;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.dbg-array{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.dbg-cell{border:1px solid var(--line);border-radius:7px;padding:8px;min-width:32px!important;text-align:center;background:var(--bg);font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+.dbg-cell small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.dbg-output{margin:14px 0;padding:12px}
+.dbg-output pre{margin:0;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green)}
+.dbg-editor-label textarea{width:100%;min-height:310px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:12px;tab-size:4;font:13px/1.65 "SF Mono",SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
+.dbg-editor-label textarea[data-input]{min-height:60px}
+.dbg-consent{display:flex;align-items:flex-start;gap:9px;font-size:13px;margin:17px 0}
+.dbg-consent input{flex:0 0 auto;width:18px;height:18px;accent-color:var(--accent)}
+.dbg-status{font-size:13px;color:var(--muted);padding:8px 0;overflow-wrap:anywhere}
+.dbg-iframe{width:100%;height:700px;border:1px solid var(--line);border-radius:12px;background:#fff;display:block;margin:10px 0}
+.ap-open-debug{display:block;margin:12px 0 0;white-space:normal}
+@media(max-width:1100px){.dbg-grid{grid-template-columns:minmax(0,1fr)}.dbg-source{position:static}.dbg-code{max-height:390px}}
+@media(max-width:600px){.dbg-controls .btn{min-height:36px}.dbg-picker select,.dbg-live-tools select,.dbg-editor-label textarea{font-size:16px}.dbg-code{max-height:310px}.dbg-memory-grid{grid-template-columns:minmax(0,1fr)}.dbg-iframe{height:740px}.dbg-editor-label textarea{min-height:280px}.dbg-heading>div{flex-basis:100%}.dbg-num{flex-basis:30px}.dbg-line>span,.dbg-line>span span,.dbg-num{font-size:12px}.dbg-live-tools label{flex-basis:100%}.dbg-live-tools label:first-child{flex-basis:100%}}

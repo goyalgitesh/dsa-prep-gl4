@@ -2,6 +2,7 @@
 """Build a static, fully mirrored AlgoPath website from a local repo or ZIP.
 Only Python's standard library is required. The output can be deployed to any static host.
 """
+import sys
 import argparse, hashlib, json, shutil, subprocess, tempfile, zipfile
 from pathlib import Path, PurePosixPath
 
@@ -74,6 +75,7 @@ def build(source, output, exclude=()):
     manifest.sort(key=lambda e:e['path'])
     shutil.copy2(HERE/'index.html', output/'index.html')
     shutil.copytree(HERE/'assets', output/'assets', dirs_exist_ok=True)
+    subprocess.run([sys.executable, str(HERE/'debugger_trace.py'), str(output)], check=True)
     shutil.copy2(HERE/'THIRD-PARTY-LICENSE.txt', output/'THIRD-PARTY-LICENSE.txt')
     commit = None
     if source.is_dir() and (source / '.git').exists():
