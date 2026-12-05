@@ -42,6 +42,6 @@ Open <http://localhost:8000/>. Use a fresh output directory for each local build
 
 ## Notes
 
-The original UI, 12 concept modules, supplemental diagrams, practice workspace, language switcher, notes and progress features are preserved. This is a static site; it does not execute/judge submissions or sync progress between devices. External links/images may require internet. GitHub Pages storage and bandwidth limits apply; large source archives can affect deployment. The workflow is prepared for the existing repository's `main` branch and public Pages hosting; the actual live repository and deployment have not been tested from this environment.
+The original UI, 12 concept modules, supplemental diagrams, practice workspace, language switcher, reading navigation and progress features are preserved. This is a static site; it does not execute/judge submissions or sync progress between devices. External links/images may require internet. GitHub Pages storage and bandwidth limits apply; large source archives can affect deployment. The workflow is prepared for the existing repository's `main` branch and public Pages hosting; the actual live repository and deployment have not been tested from this environment.
 
 Original content licensing remains with the repository. Marked (MIT) is included; see `THIRD-PARTY-LICENSE.txt`.

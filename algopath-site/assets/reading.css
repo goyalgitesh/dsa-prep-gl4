@@ -1,0 +1,30 @@
+
+/* Scrollspy and live reading progress. */
+.ap-reading-progress{padding:3px 0 12px;border-bottom:1px solid var(--line);margin:0 0 8px}
+.ap-reading-label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;line-height:1.4}
+.ap-reading-label strong{font-size:13px;font-variant-numeric:tabular-nums;color:var(--accent2)}
+.ap-reading-track,.ap-reading-toptrack{height:5px;border-radius:10px;background:var(--line);overflow:hidden}
+.ap-reading-track{margin:8px 0 6px}
+.ap-reading-track>span,.ap-reading-toptrack>span{display:block;height:100%;width:0;background:var(--accent);border-radius:inherit;transition:width .12s linear}
+.ap-reading-position{color:var(--muted);font-size:11px;line-height:1.4;margin:4px 0 0}
+.ap-toc-panel{min-width:0;overflow:hidden}
+.ap-toc-panel #tocLinks{padding:3px 3px 5px 0;min-height:0;max-height:clamp(140px,calc(100vh - 275px),65vh);max-height:clamp(140px,calc(100dvh - 275px),65vh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.ap-toc-panel #tocLinks a{position:relative;display:block;border-left:3px solid transparent;border-radius:0 7px 7px 0;padding-top:6px;padding-bottom:6px;padding-right:7px;margin:1px 0;font-size:12px;line-height:1.5;word-break:normal;overflow-wrap:break-word;text-decoration:none}
+.ap-toc-panel #tocLinks a:hover{background:var(--soft);color:var(--accent2)}
+.ap-toc-panel #tocLinks a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ap-toc-panel #tocLinks a.ap-parent-heading{color:var(--ink);font-weight:600}
+.ap-toc-panel #tocLinks a.ap-current-heading{background:var(--soft);border-left-color:var(--accent);color:var(--accent2);font-weight:750}
+#docBody h1[id],#docBody h2[id],#docBody h3[id],#docBody h4[id]{scroll-margin-top:var(--ap-reading-offset,88px)!important}
+.ap-reading-strip{position:absolute;left:0;right:0;top:100%;z-index:1;pointer-events:none}
+.ap-reading-toptrack{height:3px;border-radius:0}
+.ap-reading-mobile{display:none}
+@media(min-width:1121px){.lesson-layout{grid-template-columns:minmax(0,1fr) 250px}.toc{scrollbar-width:thin}.ap-toc-panel #tocLinks{max-height:clamp(140px,calc(100vh - 275px),60vh)}}
+@media(max-width:1120px){
+ .ap-reading-strip{background:var(--panel);border-bottom:1px solid var(--line)}
+ .ap-reading-mobile{display:flex;align-items:center;gap:10px;min-width:0;width:100%;height:36px;padding:0 14px;text-align:left;color:var(--muted);font-size:12px;pointer-events:auto}
+ .ap-reading-mobile-title{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--ink);font-weight:600}
+ .ap-reading-mobile strong{font-variant-numeric:tabular-nums;color:var(--accent2)}
+ .ap-has-reading+#view{padding-top:60px}
+ .ap-toc-panel #tocLinks{max-height:45vh}
+}
+@media(prefers-reduced-motion:reduce){.ap-reading-track>span,.ap-reading-toptrack>span{transition:none}}
