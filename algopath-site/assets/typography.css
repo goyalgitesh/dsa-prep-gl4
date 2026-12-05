@@ -1,0 +1,35 @@
+/* Geist typography, self-hosted variable WOFF2 files (SIL OFL 1.1).
+   Keep syntax palettes, responsive sizing and component layout unchanged. */
+@font-face {
+  font-family: "Geist Sans";
+  src: url("./fonts/Geist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/GeistMono-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --font-ui: "Geist Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: "Geist Mono", "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+html,body,button,input,select,textarea {font-family:var(--font-ui)}
+body {font-optical-sizing:auto}
+h1,h2,h3,h4,h5,h6 {font-family:var(--font-ui)}
+pre,code,kbd,samp,.sourcepath,
+.ap-code,.ap-code pre,.ap-code pre code,.ap-code-line,.ap-code-num,.ap-code-src,.ap-code-src span,
+.md .ap-code pre,.md .ap-code pre code,.md .ap-code-line,.md .ap-code-num,.md .ap-code-src,.md .ap-code-src span,
+.ap-cell,.ap-state,.dbg-code,.dbg-line>span,.dbg-line>span span,.dbg-num,
+.dbg-var,.dbg-var code,.dbg-ref,.dbg-value,.dbg-cell,.dbg-output pre,
+.dbg-editor-label textarea,.pat-steps code,.pat-mini code {font-family:var(--font-code)}
+/* Code glyphs use a predictable width for pointer diagrams, tables and indentation. */
+pre,code,.ap-code-src,.ap-code-num,.dbg-code,.dbg-editor-label textarea{
+  font-variant-ligatures:none;
+  font-kerning:none;
+  font-feature-settings:"liga" 0,"calt" 0;
+}

@@ -45,3 +45,7 @@ Open <http://localhost:8000/>. Use a fresh output directory for each local build
 The original UI, 12 concept modules, supplemental diagrams, practice workspace, language switcher, reading navigation and progress features are preserved. This is a static site; it does not execute/judge submissions or sync progress between devices. External links/images may require internet. GitHub Pages storage and bandwidth limits apply; large source archives can affect deployment. The workflow is prepared for the existing repository's `main` branch and public Pages hosting; the actual live repository and deployment have not been tested from this environment.
 
 Original content licensing remains with the repository. Marked (MIT) is included; see `THIRD-PARTY-LICENSE.txt`.
+
+### Typography
+
+The published site uses self-hosted Geist Sans and Geist Mono from the official `geist@1.9.2` package (SIL OFL 1.1). GitHub Actions installs the variable fonts after the static build. For local builds, run `bash algopath-site/install-fonts.sh /path/to/algopath-dist` after building. System font fallbacks remain available. The syntax-highlighting colors and mobile code sizes are unchanged.
