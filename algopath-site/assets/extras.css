@@ -1,32 +1,32 @@
 
 /* AlgoPath reader and interactive visual lab */
 
-/* Xcode-inspired editor palettes; follow the existing site theme. */
+/* Xcode-inspired token colors with shared AlgoPath surfaces in both themes. */
 :root {
-  --ap-editor-bg:#ffffff; --ap-editor-fg:#262626;
-  --ap-editor-header:#f5f5f7; --ap-editor-border:#d5d5da;
-  --ap-editor-muted:#666b76; --ap-editor-label:#48484a;
-  --ap-editor-hover:#f3f5f9; --ap-editor-button:#ffffff;
-  --ap-editor-selection:#b9d7ff;
+  --ap-editor-bg:var(--bg); --ap-editor-fg:var(--ink);
+  --ap-editor-header:var(--bg); --ap-editor-border:var(--line);
+  --ap-editor-muted:var(--muted); --ap-editor-label:var(--ink);
+  --ap-editor-hover:var(--panel); --ap-editor-button:var(--panel);
+  --ap-editor-selection:var(--soft);
   --ap-syn-comment:#5d6c79; --ap-syn-keyword:#9b2393;
   --ap-syn-string:#c41a16; --ap-syn-number:#1c00cf;
   --ap-syn-type:#0b686c; --ap-syn-function:#6c36a9;
-  --ap-syn-operator:#262626; --ap-syn-directive:#78492a;
-  --ap-syn-constant:#703daa; --ap-syn-punctuation:#262626;
+  --ap-syn-operator:var(--ink); --ap-syn-directive:#78492a;
+  --ap-syn-constant:#703daa; --ap-syn-punctuation:var(--ink);
 }
 html[data-theme=dark] {
-  --ap-editor-bg:#1f1f24; --ap-editor-fg:#f0f0f2;
-  --ap-editor-header:#29292f; --ap-editor-border:#44444d;
-  --ap-editor-muted:#a5a5b0; --ap-editor-label:#e0e0e6;
-  --ap-editor-hover:#2b2b32; --ap-editor-button:#303037;
-  --ap-editor-selection:#3e567e;
+  --ap-editor-bg:var(--bg); --ap-editor-fg:var(--ink);
+  --ap-editor-header:var(--bg); --ap-editor-border:var(--line);
+  --ap-editor-muted:var(--muted); --ap-editor-label:var(--ink);
+  --ap-editor-hover:var(--panel); --ap-editor-button:var(--panel);
+  --ap-editor-selection:var(--soft);
   --ap-syn-comment:#8a99ab; --ap-syn-keyword:#ff7ab2;
   --ap-syn-string:#ff8170; --ap-syn-number:#d9c97c;
   --ap-syn-type:#6bdfff; --ap-syn-function:#b281eb;
-  --ap-syn-operator:#f0f0f2; --ap-syn-directive:#ffa14f;
-  --ap-syn-constant:#d0a8ff; --ap-syn-punctuation:#f0f0f2;
+  --ap-syn-operator:var(--ink); --ap-syn-directive:#ffa14f;
+  --ap-syn-constant:#d0a8ff; --ap-syn-punctuation:var(--ink);
 }
-.md .code-shell.ap-code{border:1px solid var(--ap-editor-border);border-radius:12px;background:var(--ap-editor-bg);overflow:hidden;margin:18px 0;color:var(--ap-editor-fg);box-shadow:0 5px 16px #0000000a}
+.md .code-shell.ap-code{border:1px solid var(--ap-editor-border);border-radius:12px;background:var(--ap-editor-bg);overflow:hidden;margin:18px 0;color:var(--ap-editor-fg);box-shadow:none}
 .ap-code-head{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--ap-editor-header);border-bottom:1px solid var(--ap-editor-border);color:var(--ap-editor-muted);font-size:11px;letter-spacing:.04em}
 .ap-code-head strong{font-size:11px;text-transform:uppercase;color:var(--ap-editor-label)}
 .ap-code-head .ap-code-meta{margin-right:auto;color:var(--ap-editor-muted)}
