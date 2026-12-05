@@ -49,3 +49,7 @@ Original content licensing remains with the repository. Marked (MIT) is included
 ### Typography
 
 The published site uses self-hosted Geist Sans and Geist Mono from the official `geist@1.9.2` package (SIL OFL 1.1). GitHub Actions installs the variable fonts after the static build. For local builds, run `bash algopath-site/install-fonts.sh /path/to/algopath-dist` after building. System font fallbacks remain available. The syntax-highlighting colors and mobile code sizes are unchanged.
+
+### Pattern sections and practice workspace
+
+Numbered patterns link to matching original Markdown headings, ranked from the selected language's concept files. Unmatched headings are labeled rather than invented. Timed practice source can be edited in place; drafts are session-memory only, resettable, and never modify GitHub. Live execution uses the existing opt-in Python Tutor integration and its snippet limits.

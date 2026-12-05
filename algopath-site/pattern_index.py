@@ -12,7 +12,7 @@ def slug(s):
     return re.sub(r'\s+','-',re.sub(r'[^\w\s-]','',s.lower().strip()).replace('_','')) or 'heading'
 def index(root):
     manifest=json.loads((root/'content-manifest.json').read_text())
-    out=[]; practice=[]
+    out=[]; practice=[]; headings=[]
     for f in manifest['files']:
         path=f['path']
         if not re.search(r'google-interview-prep-(cpp|java|python)/',path): continue
@@ -25,14 +25,25 @@ def index(root):
             practice.append({'path':path,'title':title,'prompt':prompt[:4000]});continue
         if not path.lower().endswith('.md'):continue
         s=(root/f['url']).read_text(encoding='utf-8',errors='replace')
-        lines=s.splitlines(); heading=''; fence=False; i=0
+        lines=s.splitlines(); heading=''; fence=False; i=0; seen=set(); parents=[]; anchor=''
         while i<len(lines):
             l=lines[i]
             if re.match(r'^\s*(?:\x60{3,}|~{3,})',l):
                 fence=not fence;i+=1;continue
             if fence:i+=1;continue
             h=re.match(r'^#{1,4}\s+(.+)',l)
-            if h:heading=clean(h.group(1))
+            if h:
+                heading=clean(h.group(1).rstrip('#').strip())
+                level=len(l)-len(l.lstrip('#'))
+                anchor=slug(heading)
+                original=anchor; suffix=2
+                while anchor in seen:
+                    anchor=original+'-'+str(suffix); suffix+=1
+                seen.add(anchor)
+                parents=[(lv,tx) for lv,tx in parents if lv<level]
+                if '/02-concepts/' in path:
+                    headings.append({'path':path,'heading':heading,'anchor':anchor,'level':level,'parents':[tx for lv,tx in parents]})
+                parents.append((level,heading))
             if '|' not in l or i+1>=len(lines) or not re.match(r'^\s*\|?\s*:?-{2,}',lines[i+1]):i+=1;continue
             hdr=[clean(x).lower() for x in cells(l)]
             p=next((j for j,x in enumerate(hdr) if re.match(r'^(problem(?:s|\s+name|\s*/.*)?|question|leetcode problem|lc problem|title)$',x)),None)
@@ -44,8 +55,8 @@ def index(root):
                 if len(vals)<=max(p,q):continue
                 title,insight=clean(vals[p]),clean(vals[q])
                 if not title or not insight or title=='—' or len(title)>220:continue
-                out.append({'title':title,'insight':insight[:700],'path':path,'section':heading,'anchor':slug(heading)})
-    result={'practice':practice,'sourceRows':out}
+                out.append({'title':title,'insight':insight[:700],'path':path,'section':heading,'anchor':anchor})
+    result={'practice':practice,'sourceRows':out,'headings':headings}
     (root/'pattern-source-index.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('Pattern source index: %d practice files, %d explicit problem/pattern rows.'%(len(practice),len(out)))
 if __name__=='__main__':index(Path(sys.argv[1]))

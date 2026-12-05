@@ -105,5 +105,5 @@ const s=n.querySelector('select'),panel=n.querySelector('[data-native-host]');s.
 }catch(e){if(host.isConnected)n.innerHTML='<div class="empty">Recorded traces unavailable: '+esc(e.message)+'. Custom code mode is still available.</div>'}
 }
 const oldPage=E.page;E.page=function(route){if(route==='debugger'){const h=document.getElementById('apDebugger');if(h)page(h)}else oldPage(route)};
-window.AlgoPathDebugger={liveURL,ids,samples};
+window.AlgoPathDebugger={liveURL,ids,samples,openCode};
 })();

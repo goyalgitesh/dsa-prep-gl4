@@ -1,0 +1,14 @@
+
+.pat-direct-sections{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;margin:12px 0;min-width:0}
+.pat-direct-sections>b,.pat-section-group>b{font-size:12px;display:block;margin:0 0 6px}
+.pat-section-group+.pat-section-group{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.pat-section-link{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:7px;margin:6px 0;padding:8px 10px;background:var(--panel);color:var(--accent2);text-decoration:none!important;overflow-wrap:break-word;min-width:0}
+.pat-section-link:hover{border-color:var(--accent)}.pat-section-link b{font-size:13px}.pat-section-link small{color:var(--muted);font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.practice-editor[hidden]{display:none!important}.practice-editor{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;min-width:0}
+.practice-editor-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.practice-editor-top span{font-size:11px;color:var(--muted)}
+.practice-editor label:not(.practice-consent){display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);margin:10px 0}
+.practice-editor textarea{font:13px/1.65 var(--font-code,monospace);width:100%;min-width:0;max-width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px;resize:vertical;tab-size:4;white-space:pre;overflow:auto}
+.practice-editor textarea[data-practice-code]{height:clamp(250px,55vh,600px)}.practice-editor textarea[data-practice-input]{min-height:55px}
+.practice-consent{display:flex;align-items:flex-start;gap:8px;font-size:12px;margin:12px 0}.practice-consent input{flex-shrink:0;accent-color:var(--accent)}
+.practice-editor .actions{flex-wrap:wrap;gap:7px}.practice-editor .actions button{white-space:normal}.practice-editor .dbg-iframe{max-width:100%}
+@media(max-width:600px){.practice-editor{padding:10px}.practice-editor textarea{font-size:16px}.practice-editor .actions button{min-height:38px}}
