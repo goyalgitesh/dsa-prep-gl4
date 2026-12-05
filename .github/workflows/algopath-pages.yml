@@ -51,6 +51,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/debugger.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
           NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/reading.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
           NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/patterns.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
+          NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/content-loading.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
