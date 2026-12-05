@@ -1,0 +1,49 @@
+name: Deploy AlgoPath to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: algopath-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Build static study website
+        run: |
+          python3 algopath-site/build.py "$GITHUB_WORKSPACE" \
+            --output "$RUNNER_TEMP/algopath-pages" \
+            --exclude algopath-site \
+            --exclude .github/workflows/algopath-pages.yml
+      - name: Verify published files
+        run: |
+          test -s "$RUNNER_TEMP/algopath-pages/index.html"
+          test -s "$RUNNER_TEMP/algopath-pages/content-manifest.json"
+          cat "$RUNNER_TEMP/algopath-pages/coverage-audit.json"
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/algopath-pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
