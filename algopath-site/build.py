@@ -73,6 +73,7 @@ def build(source, output, exclude=()):
             raise ValueError(f"Integrity check failed for {e['path']}")
     manifest.sort(key=lambda e:e['path'])
     shutil.copy2(HERE/'index.html', output/'index.html')
+    shutil.copytree(HERE/'assets', output/'assets', dirs_exist_ok=True)
     shutil.copy2(HERE/'THIRD-PARTY-LICENSE.txt', output/'THIRD-PARTY-LICENSE.txt')
     commit = None
     if source.is_dir() and (source / '.git').exists():
