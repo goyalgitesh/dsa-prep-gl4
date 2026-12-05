@@ -34,5 +34,5 @@ let hits=rank(db,p,lang).slice(0,limit);
 host.innerHTML=hits.length?hits.map(h=>'<a class="pat-section-link" data-pat-link="section" href="#doc/'+encodeURIComponent(h.path)+'?anchor='+encodeURIComponent(h.anchor)+'"><b>'+esc(h.heading)+'</b><small>'+esc(h.path.split('/02-concepts/')[1])+' · Jump to section ↗</small></a>').join(''):'<p class="pat-muted">No specific heading matched in this language. Use the original family guide above.</p>';
 }
 function fill(host,ids,lang,limit=4){source().then(db=>{if(!host.isConnected)return;host.replaceChildren();for(const id of ids){const p=window.AlgoPathPatternData.patterns.find(x=>x.id===id);if(!p)continue;const section=document.createElement('div');section.className='pat-section-group';if(ids.length>1){const label=document.createElement('b');label.textContent=id+' · '+p.title;section.append(label)}const div=document.createElement('div');render(div,p,db,lang,limit);section.append(div);host.append(section)}})}
-window.AlgoPathPatternSections={rank,fill,source};
+window.AlgoPathPatternSections={rank,fill,source,rules};
 })();

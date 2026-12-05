@@ -107,6 +107,7 @@ def build(source, output, exclude=()):
     (output/'index.html').write_text(page.replace('</head>','<script type="application/json" id="apEmbeddedBundle">'+bootstrap+'</script></head>',1),encoding='utf-8')
     print(f'Embedded {len(practice_payloads)} practice payloads; published {len(manifest)} source entries.')
     subprocess.run([sys.executable, str(HERE/'pattern_index.py'), str(output)], check=True)
+    subprocess.run(['node', str(HERE/'generate-lessons.cjs'), str(output)], check=True)
     (output/'.nojekyll').touch()
     counts={l:sum(e['path'].startswith(f'gl4/google-interview-prep-{l}/') for e in manifest) for l in LANGS}
     counts['shared']=len(manifest)-sum(counts.values())

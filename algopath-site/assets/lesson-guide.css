@@ -1,0 +1,10 @@
+
+.lesson-guide{margin:18px 0;padding:clamp(12px,2vw,22px);border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.lesson-guide h3{margin:22px 0 10px}.lesson-guide p{line-height:1.65;overflow-wrap:break-word}
+.lesson-guide-head{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}.lesson-guide-head label{display:flex;flex-direction:column;gap:5px;font-size:12px}.lesson-guide-head select{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px;border-radius:8px;font:inherit}
+.lesson-snippet,.lesson-dry,.lesson-decision{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;margin:10px 0;min-width:0}
+.lesson-snippet .ap-code{max-width:100%;min-width:0}.lesson-prose{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere;padding:8px}
+.lesson-step{padding:18px 12px;background:var(--soft);border-radius:9px;margin:12px 0;min-height:72px;font-family:var(--font-code,monospace);white-space:pre-wrap;overflow-wrap:anywhere}
+.lesson-steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.lesson-step-dot{border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink)}.lesson-step-dot.active{background:var(--soft);border-color:var(--accent);color:var(--accent2);font-weight:700}
+.lesson-dry input{flex:1;min-width:70px;accent-color:var(--accent)}.lesson-dry output{font-size:12px;color:var(--muted)}
+@media(max-width:600px){.lesson-guide-head select{font-size:16px}.lesson-guide{padding:10px}}
