@@ -62,16 +62,19 @@ function highlight(body,path){
     let wrap=pre.parentElement;
     if(!wrap.classList.contains('code-shell')){wrap=document.createElement('div');wrap.className='code-shell';pre.before(wrap);wrap.append(pre)}
     wrap.classList.add('ap-code');
+    const wrapInitially=typeof matchMedia==='function'&&matchMedia('(max-width: 600px)').matches&&!['text','plaintext','plain','ascii','none'].includes(languageId);
+    wrap.classList.toggle('ap-wrap',wrapInitially);
+    pre.tabIndex=0;pre.setAttribute('aria-label',label+' code block');
     wrap.querySelector('.code-copy')?.remove();
     const header=document.createElement('div');header.className='ap-code-head';
     const n=original.split('\n').length-(original.endsWith('\n')?1:0);
-    header.innerHTML='<strong>'+esc(label)+'</strong><span class="ap-code-meta">'+n+' line'+(n===1?'':'s')+'</span><button type="button" data-ap-wrap aria-pressed="false">Wrap</button><button type="button" data-ap-copy>Copy code</button>';
+    header.innerHTML='<strong>'+esc(label)+'</strong><span class="ap-code-meta">'+n+' line'+(n===1?'':'s')+'</span><button type="button" data-ap-wrap aria-pressed="'+String(wrapInitially)+'">'+(wrapInitially?'Unwrap':'Wrap')+'</button><button type="button" data-ap-copy>Copy code</button>';
     pre.before(header);
     let lines=colorLines(original,languageId);
     if(original.endsWith('\n'))lines.pop();
-    pre.innerHTML='<code>'+lines.map((l,i)=>'<span class="ap-code-line"><span class="ap-code-num" aria-hidden="true">'+(i+1)+'</span><span class="ap-code-src">'+(l||' ')+'</span></span>').join('')+'</code>';
+    pre.innerHTML='<code>'+lines.map((l,i)=>'<span class="ap-code-line"><span class="ap-code-num" aria-hidden="true">'+(i+1)+'</span><span class="ap-code-src">'+(l||'')+'</span></span>').join('\n')+'</code>';
     header.querySelector('[data-ap-copy]').onclick=()=>{if(typeof copyText==='function')copyText(original);else if(navigator.clipboard)navigator.clipboard.writeText(original)};
-    header.querySelector('[data-ap-wrap]').onclick=e=>{const on=wrap.classList.toggle('ap-wrap');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Unwrap':'Wrap'};
+    header.querySelector('[data-ap-wrap]').onclick=e=>{const on=wrap.classList.toggle('ap-wrap');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Unwrap':'Wrap';if(on)pre.scrollLeft=0};
   }
 }
 // Algorithm trace model. Each frame records actual algorithm state and the active flow step.

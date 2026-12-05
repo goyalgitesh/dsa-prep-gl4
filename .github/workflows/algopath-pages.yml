@@ -41,11 +41,13 @@ jobs:
           if ! test -x /usr/bin/google-chrome; then
             "$RUNNER_TEMP/algopath-test/node_modules/.bin/playwright" install --with-deps chromium
           fi
+          "$RUNNER_TEMP/algopath-test/node_modules/.bin/playwright" install --with-deps webkit
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/algopath-pages" > "$RUNNER_TEMP/algopath-http.log" 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/browser.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
+          NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/responsive.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
