@@ -88,6 +88,7 @@ def build(source, output, exclude=()):
         commit = subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
     label = 'Published repository' + (' · ' + commit[:7] if commit else '')
     (output/'content-manifest.json').write_text(json.dumps({'label':label,'commit':commit,'files':manifest},ensure_ascii=False),encoding='utf-8')
+    subprocess.run([sys.executable, str(HERE/'pattern_index.py'), str(output)], check=True)
     (output/'.nojekyll').touch()
     counts={l:sum(e['path'].startswith(f'gl4/google-interview-prep-{l}/') for e in manifest) for l in LANGS}
     counts['shared']=len(manifest)-sum(counts.values())
