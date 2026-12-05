@@ -77,7 +77,7 @@ function highlight(body,path){
 // Algorithm trace model. Each frame records actual algorithm state and the active flow step.
 const D=[];
 function add(module,id,title,description,complexity,flow,make){D.push({module,id,title,description,complexity,flow,make})}
-const row=(label,values,hot=[],done=[])=>({label,values:values.map(String),hot,done});
+const row=(label,values,hot=[],done=[])=>({label,values:values.map(String),hot:hot.filter(i=>i>=0&&i<values.length),done:done.filter(i=>i>=0&&i<values.length)});
 const frame=(phase,note,rows=[],state={},graph=null)=>({phase,note,rows,state,graph});
 const seq=n=>Array.from({length:n},(_,i)=>i);
 add(1,'prefix-sum','Prefix sum · range query','Build cumulative totals, then subtract the prefix before a range.','Build O(n) · query O(1) · space O(n)',['Initialize','Accumulate','Subtract'],()=>{
@@ -222,7 +222,7 @@ function mount(host, options, preferred) {
   let d=chosen,frames=d.make(),i=0,timer=null;
   function pause(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='▶ Play'}
   function draw(){if(!host.isConnected){pause();return}const f=frames[i];$('.ap-lab-title').textContent=d.title;$('.ap-desc').textContent=d.description;$('.ap-flow').innerHTML=d.flow.map((label,j)=>(j?'<span class="ap-flow-arrow">→</span>':'')+'<span class="ap-flow-node '+(f.phase===j?'active':'')+'">'+esc(label)+'</span>').join('');$('.ap-scene').innerHTML=scene(f);$('.ap-note').textContent=f.note;$('.ap-complexity').textContent=d.complexity;slider.max=String(frames.length-1);slider.value=String(i);$('output').textContent=(i+1)+' / '+frames.length;$('[data-lab=prev]').disabled=i===0;$('[data-lab=next]').disabled=i===frames.length-1}
-  function start(){if(i===frames.length-1)i=0;draw();play.textContent='❚❚ Pause';timer=setInterval(()=>{if(!host.isConnected||i>=frames.length-1){pause();return}i++;draw();if(i===frames.length-1)pause()},Number(speed.value))}
+  function start(){if(i===frames.length-1)i=0;draw();play.textContent='❚❚ Pause';timer=setInterval(()=>{if(!host.isConnected||host.closest('details')?.open===false||i>=frames.length-1){pause();return}i++;draw();if(i===frames.length-1)pause()},Number(speed.value))}
   select.value=chosen.id;select.onchange=()=>{pause();d=options.find(x=>x.id===select.value);frames=d.make();i=0;draw()};slider.oninput=()=>{pause();i=Number(slider.value);draw()};speed.onchange=()=>{if(timer!==null){pause();start()}};
   host.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{switch(b.dataset.lab){case'play':timer!==null?pause():start();break;case'reset':pause();i=0;draw();break;case'prev':pause();i=Math.max(0,i-1);draw();break;case'next':pause();i=Math.min(frames.length-1,i+1);draw();break}});
   draw();
@@ -246,5 +246,5 @@ function page(route){
   let options=D.filter(x=>x.module===Number(match[1])+1);if(!options.length)return;
   let host=document.createElement('section');old.after(host);mount(host,options,options[0].id);
 }
-window.AlgoPathExtras={document:doc,page,tokenize,colorLines,language,examples:D};
+window.AlgoPathExtras={document:doc,page,tokenize,colorLines,language,examples:D,mount,highlight};
 })();

@@ -1,0 +1,15 @@
+
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm'),crypto=require('node:crypto');
+const dir=process.argv[2];assert(dir,'Pass generated site directory');
+const manifest=JSON.parse(fs.readFileSync(path.join(dir,'content-manifest.json'),'utf8'));
+const ctx=vm.createContext({window:{}});for(const f of ['extras.js','catalog.js','hard-problems.js','learning.js'])vm.runInContext(fs.readFileSync(path.join(dir,'assets',f),'utf8'),ctx,{filename:f});
+const E=ctx.window.AlgoPathExtras,ids=new Set();let frames=0;
+for(const d of E.examples){assert(!ids.has(d.id));ids.add(d.id);const ff=d.make();assert(ff.length);frames+=ff.length;for(const f of ff){assert(f.phase>=0&&f.phase<d.flow.length,d.id);assert(typeof f.note==='string');for(const r of f.rows)assert(r.hot.every(i=>i>=0&&i<r.values.length),d.id)}}
+for(let i=1;i<=12;i++)for(const q of E.questions(i))assert(ids.has(q[1]),q[1]);
+let count=0,exact=0,related=0,overview=0,concept=0;
+for(const f of manifest.files){const b=fs.readFileSync(path.join(dir,f.url));assert.equal(b.length,f.size,f.path);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),f.sha256,f.path);count++;if(/\/04-practice\/problems\/day\d+.*\.(cpp|java|py)$/.test(f.path)||/\/02-concepts\/step\d+.*\.md$/.test(f.path)){let m=E.match(f.path);assert(m&&ids.has(m.id),f.path);if(m.kind==='exact')exact++;else if(m.kind==='related')related++;else if(m.kind==='overview')overview++;else concept++}}
+assert.equal(E.examples.find(d=>d.id==='minimum-window-substring').make().at(-1).state.best,'BANC');
+assert.equal(E.examples.find(d=>d.id==='min-threshold-enabling-grid-path').make().at(-1).state.answer,3);
+assert.equal(E.examples.find(d=>d.id==='earliest-fully-connected-time').make().at(-1).state.answer,5);
+for(const [s,l] of [['int x = 2; // note\nreturn x;','cpp'],['x = 7 // 2\n# comment','python'],['public static void main(String[] a){}','java']])assert.equal(E.tokenize(s,l).map(t=>t.v).join(''),s);
+console.log(JSON.stringify({filesVerified:count,examples:E.examples.length,frames,decisionQuestions:E.examples.length,exactProblemFiles:exact,relatedProblemFiles:related,overviewProblemFiles:overview,conceptDocuments:concept}));
