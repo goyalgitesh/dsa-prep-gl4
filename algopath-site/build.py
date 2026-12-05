@@ -21,6 +21,9 @@ def normalized(name):
         parts.insert(0, 'gl4')
     return '/'.join(parts)
 
+def is_metadata(name):
+    return any(part.lower() == '.ds_store' for part in PurePosixPath(name).parts)
+
 def files(source):
     if source.is_file():
         with zipfile.ZipFile(source) as z:
@@ -52,6 +55,9 @@ def build(source, output, exclude=()):
     seen = set()
     for name, data in files(source):
         if not name or '.git' in PurePosixPath(name).parts:
+            continue
+        if is_metadata(name):
+            excluded.append(name)
             continue
         if any(name == prefix.rstrip("/") or name.startswith(prefix.rstrip("/") + "/") for prefix in exclude):
             excluded.append(name)
