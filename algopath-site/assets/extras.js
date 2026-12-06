@@ -215,7 +215,97 @@ function graphHTML(g){
   ns.forEach((v,i)=>{let [x,y]=pos[i];s+='<circle class="'+(g.hot.includes(i)?'hot':'')+'" cx="'+x+'" cy="'+y+'" r="19"/><text x="'+x+'" y="'+y+'">'+esc(v)+'</text>'});return s+'</svg>'
 }
 let graphCount=0;
-function scene(f){return (f.graph?graphHTML(f.graph):'')+f.rows.map(r=>'<div class="ap-row-label">'+esc(r.label)+'</div><div class="ap-cells">'+(r.values.length?r.values.map((v,i)=>'<div class="ap-cell '+(r.hot.includes(i)?'hot':r.done.includes(i)?'done':'')+'">'+esc(v)+'<small>'+i+'</small></div>').join(''):'<span class="muted small">empty</span>')+'</div>').join('')+'<div class="ap-state">'+Object.entries(f.state).map(([k,v])=>'<span>'+esc(k)+': '+esc(v)+'</span>').join('')+'</div>'}
+
+/* Concept diagrams are computed from the teaching frame, not invented runtime memory. */
+function histogramFrames(heights){
+  const stack=[],frames=[];let best=0,bestRect=null;
+  const emit=(phase,note,i,action,rect=null)=>frames.push({...frame(phase,note,[row('Heights',heights,i<heights.length?[i]:[]),row('Stack indices',[...stack])],{best}),diagram:{kind:'histogram',heights:[...heights],stack:[...stack],i,action,rect,best,bestRect:bestRect&&{...bestRect}}});
+  emit(0,'Start with an empty stack. Each bar is one unit wide.',0,'Inspect');
+  for(let i=0;i<=heights.length;i++){
+    const current=i===heights.length?0:heights[i];
+    emit(0,i===heights.length?'Virtual zero-height bar: flush remaining positive bars.':'Inspect index '+i+' (height '+current+').',i,'Inspect');
+    while(stack.length&&heights[stack.at(-1)]>current){
+      const j=stack.pop(),left=stack.at(-1)??-1,width=i-left-1,height=heights[j],area=width*height;
+      const rect={start:left+1,end:i-1,height,width,area,left,right:i,popped:j};
+      if(area>best){best=area;bestRect={...rect}}
+      emit(1,'Pop index '+j+': height '+height+' cannot cross the shorter bar at '+i+'. The remaining stack top is '+left+'. Width = '+i+' − ('+left+') − 1 = '+width+'; area = '+height+' × '+width+' = '+area+'.',i,'Pop & measure',rect);
+    }
+    if(i<heights.length){stack.push(i);emit(2,'Push index '+i+'. Its right boundary is still unknown.',i,'Push')}
+  }
+  emit(3,'All positive bars have been evaluated. Largest rectangle area = '+best+'.',heights.length,'Complete',bestRect);
+  return frames;
+}
+function palindromeFrames(s){
+ const chars=Array.from(s),frames=[];let best={start:0,length:0};
+ const emit=(phase,note,l,r,c,g,match)=>frames.push({...frame(phase,note,[row('String',chars,[l,r])],{best:best.length}),diagram:{kind:'palindrome',chars:[...chars],l,r,c,g,match,best:{...best}}});
+ for(let c=0;c<chars.length;c++)for(let g=0;g<=1;g++){
+   let l=c,r=c+g;emit(0,'Choose '+(g?'even center between '+c+' and '+(c+1):'odd center at '+c)+'.',l,r,c,g,null);
+   while(l>=0&&r<chars.length&&chars[l]===chars[r]){
+      const length=r-l+1;if(length>best.length)best={start:l,length};
+      emit(1,'Compare '+chars[l]+' and '+chars[r]+': match. Valid length '+length+'. Expand outward.',l,r,c,g,true);l--;r++;
+   }
+   emit(2,l<0||r>=chars.length?'Stop: one pointer is outside the string.':'Stop: '+chars[l]+' and '+chars[r]+' do not match.',l,r,c,g,false);
+ }
+ emit(3,'Return the longest palindrome: '+chars.slice(best.start,best.start+best.length).join('')+'.',-1,-1,-1,0,null);
+ return frames;
+}
+function diagramSVG(f,id){
+ const d=f.diagram;
+ const txt=(x,y,s,cls='')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'">'+esc(s)+'</text>';
+ const rect=(x,y,w,h,cls)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="3" class="'+cls+'"/>';
+ const line=(x,y,xx,yy,cls)=>'<line x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'" class="'+cls+'"/>';
+ const svg=(body,h=240,label='Algorithm diagram')=>'<svg class="concept-svg" viewBox="0 0 560 '+h+'" role="img" aria-label="'+esc(label)+'">'+body+'</svg>';
+ if(d?.kind==='histogram'){
+   const a=d.heights,n=a.length,w=420/Math.max(n+1,1),x=i=>55+i*w,base=190,scale=125/Math.max(1,...a);
+   let s=txt(55,19,'HEIGHT × WIDTH = AREA','cv-label')+line(40,base,530,base,'cv-axis');
+   for(let h=0;h<=Math.max(...a,0);h++){s+=txt(32,base-h*scale+4,h,'cv-tick')+line(40,base-h*scale,530,base-h*scale,'cv-grid')}
+   a.forEach((h,i)=>{s+=rect(x(i)+2,base-h*scale,w-4,h*scale,'cv-bar '+(d.stack.includes(i)?'cv-in-stack':'')+(i===d.i?' cv-current':''))+txt(x(i)+w/2,base-h*scale-8,h,'cv-value')+txt(x(i)+w/2,base+20,i,'cv-tick')});
+   if(d.i===n)s+=line(x(n),35,x(n),base,'cv-boundary')+txt(x(n)+w/2,base+20,'0*','cv-tick');
+   if(d.rect){const r=d.rect;s+=rect(x(r.start)+1,base-r.height*scale,w*r.width-2,r.height*scale,'cv-area')+line(x(r.start),base+32,x(r.end+1),base+32,'cv-measure')+txt((x(r.start)+x(r.end+1))/2,base+49,'width '+r.width,'cv-value');s+=line(x(r.start),40,x(r.start),base,'cv-boundary')+line(x(r.end+1),40,x(r.end+1),base,'cv-boundary');}
+   const stack='<div class="cv-stack"><strong>Monotonic stack · top →</strong><div>'+ (d.stack.map(i=>'<span class="cv-stack-item">i='+i+' · h='+a[i]+'</span>').join('')||'<span class="cv-empty">empty</span>')+'</div></div>';
+   const calc=d.rect?'<div class="cv-equation">left boundary '+d.rect.left+' · right boundary '+d.rect.right+'<br><strong>'+d.rect.height+' × '+d.rect.width+' = '+d.rect.area+'</strong> &nbsp; Best so far: '+d.best+'</div>':'<div class="cv-equation">'+esc(d.action)+' · Best area: '+d.best+'</div>';
+   return '<div class="cv-visual" data-concept-kind="histogram">'+svg(s,255,'Histogram bars and current rectangle')+stack+calc+'</div>';
+ }
+ if(d?.kind==='palindrome'){
+   const n=d.chars.length,w=Math.min(86,440/Math.max(1,n)),start=(560-n*w)/2,x=i=>start+i*w;
+   let s=txt(280,24,'Compare both sides of the center','cv-label');
+   for(let i=0;i<n;i++){let c='cv-cell';if(i>=d.best.start&&i<d.best.start+d.best.length)c+=' cv-best';if(i===d.l||i===d.r)c+=d.match===false?' cv-mismatch':' cv-current';s+=rect(x(i)+3,82,w-6,54,c)+txt(x(i)+w/2,115,d.chars[i],'cv-value')+txt(x(i)+w/2,152,i,'cv-tick')}
+   if(d.c>=0){let cx=x(d.c)+(d.g?w:w/2);s+=line(cx,48,cx,75,'cv-boundary')+txt(cx,42,d.g?'even center':'odd center','cv-tick')}
+   for(const [p,label] of [[d.l,'L'],[d.r,'R']])if(p>=0&&p<n)s+=txt(x(p)+w/2,179,d.l===d.r?'L / R':label,'cv-value');
+   if(d.l>=0&&d.r<n&&d.l!==d.r){s+='<path class="cv-measure" d="M '+(x(d.l)+w/2)+' 79 Q 280 34 '+(x(d.r)+w/2)+' 79" fill="none"/>'}
+   return '<div class="cv-visual" data-concept-kind="palindrome">'+svg(s,200,'Palindrome center and outward comparison')+'<div class="cv-equation">Longest so far: <strong>'+esc(d.chars.slice(d.best.start,d.best.start+d.best.length).join('')||'—')+'</strong> · length '+d.best.length+'</div></div>';
+ }
+ // Shared representations only for frame types whose data supports the semantics.
+ const state=f.state||{},rows=f.rows||[];
+ if(['sliding-window','variable-window','minimum-window-substring','two-pointers','binary-search','sliding-window-maximum'].includes(id)&&rows[0]?.values.length){
+   const a=rows[0].values,n=a.length,w=Math.min(58,484/n),start=(560-n*w)/2,x=i=>start+i*w;
+   const valid=Number.isInteger(state.left)&&Number.isInteger(state.right),binary=id==='binary-search',window=id!=='two-pointers'&&!binary;
+   let s=txt(280,20,binary?'The remaining search interval':window?'The active contiguous window':'Compare two endpoints','cv-label');
+   for(let i=0;i<n;i++){let c='cv-cell';if(binary&&Number.isInteger(state.low)&&Number.isInteger(state.high)&&!(i>=state.low&&i<state.high))c+=' cv-discard';if(rows[0].hot.includes(i))c+=' cv-current';s+=rect(x(i)+2,56,w-4,46,c)+txt(x(i)+w/2,83,a[i],'cv-value')+txt(x(i)+w/2,118,i,'cv-tick')}
+   if(valid){let l=state.left,r=state.right;if(l>=0&&r<n&&l<=r){if(window)s+=rect(x(l),51,(r-l+1)*w,56,'cv-outline');s+=txt(x(l)+w/2,143,'L','cv-value')+txt(x(r)+w/2,159,'R','cv-value');}}
+   if(binary&&Number.isInteger(state.low)&&Number.isInteger(state.high)){const l=state.low,r=state.high;if(r>l)s+=rect(x(l),51,(r-l)*w,56,'cv-outline');s+=txt(280,147,'Remaining: ['+l+', '+r+')','cv-value')}
+   return '<div class="cv-visual" data-concept-kind="'+(binary?'search':window?'window':'pointers')+'">'+svg(s,180,'Active range and pointer positions')+'</div>';
+ }
+ if(id==='intervals'||id==='greedy'||id==='sweep-line'){
+   const parsed=rows.map(r=>({label:r.label,values:r.values.map(v=>String(v).match(/^\[\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*[\])]/)),hot:r.hot})).filter(r=>r.values.length&&r.values.every(Boolean));
+   if(parsed.length){const all=parsed.flatMap(r=>r.values.flatMap(v=>[Number(v[1]),Number(v[2])])),min=Math.min(...all),max=Math.max(...all),x=v=>85+(v-min)*430/Math.max(1,max-min);let y=22,s='';
+   for(const r of parsed){s+=txt(12,y,r.label,'cv-left');y+=18;for(let i=0;i<r.values.length;i++){let v=r.values[i],l=Number(v[1]),h=Number(v[2]);s+=rect(x(l),y,x(h)-x(l),20,'cv-interval '+(r.hot.includes(i)?'cv-current':''))+txt(x(l),y-3,l,'cv-tick')+txt(x(h),y-3,h,'cv-tick');y+=34}}
+   return '<div class="cv-visual" data-concept-kind="intervals">'+svg(s,y+12,'Intervals drawn to scale on a shared number line')+'</div>';}
+ }
+ const matrix=rows.filter(r=>/^Row \d+$/.test(r.label));
+ if(matrix.length>1&&matrix.every(r=>r.values.length===matrix[0].values.length)){
+   const n=matrix[0].values.length,w=Math.min(55,425/n),x=(560-n*w)/2;let s='';
+   matrix.forEach((r,i)=>r.values.forEach((v,j)=>{let c='cv-cell '+(r.hot.includes(j)?'cv-current':r.done.includes(j)?'cv-best':'');s+=rect(x+j*w,30+i*40,w-3,37,c)+txt(x+(j+.5)*w,54+i*40,v,'cv-value')}));
+   for(let j=0;j<n;j++)s+=txt(x+(j+.5)*w,20,j,'cv-tick');
+   matrix.forEach((r,i)=>s+=txt(x-17,54+i*40,i,'cv-tick'));
+   return '<div class="cv-visual" data-concept-kind="matrix">'+svg(s,45+matrix.length*40,'Two-dimensional grid with active cells')+'</div>';
+ }
+ const st=rows.find(r=>/^(Stack|Stack indices|Monotone stack)$/i.test(r.label));
+ if(st){const h=34,x=190,w=180;let s=txt(280,20,'Top of stack','cv-label');st.values.slice().reverse().forEach((v,i)=>{s+=rect(x,35+i*h,w,h-4,'cv-cell '+(i===0?'cv-current':''))+txt(x+w/2,55+i*h,v,'cv-value')});if(!st.values.length)s+=txt(280,60,'Empty','cv-tick');return '<div class="cv-visual" data-concept-kind="stack">'+svg(s,Math.max(90,50+st.values.length*h),'Stack shown vertically with top at the top')+'</div>';}
+ return '';
+}
+
+function scene(f,id){return diagramSVG(f,id)+(f.graph?graphHTML(f.graph):'')+f.rows.map(r=>'<div class="ap-row-label">'+esc(r.label)+'</div><div class="ap-cells">'+(r.values.length?r.values.map((v,i)=>'<div class="ap-cell '+(r.hot.includes(i)?'hot':r.done.includes(i)?'done':'')+'">'+esc(v)+'<small>'+i+'</small></div>').join(''):'<span class="muted small">empty</span>')+'</div>').join('')+'<div class="ap-state">'+Object.entries(f.state).map(([k,v])=>'<span>'+esc(k)+': '+esc(v)+'</span>').join('')+'</div>'}
 function mount(host, options, preferred) {
   if(!options.length||host.dataset.apMounted)return;
   host.dataset.apMounted='1';host.classList.add('ap-lab');
@@ -224,7 +314,7 @@ function mount(host, options, preferred) {
   const $=sel=>host.querySelector(sel),select=$('.ap-lab-header select'),speed=$('.ap-lab-controls select'),slider=$('input'),play=$('[data-lab=play]');
   let d=chosen,frames=d.make(),i=0,timer=null;
   function pause(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='▶ Play'}
-  function draw(){if(!host.isConnected){pause();return}const f=frames[i];$('.ap-lab-title').textContent=d.title;$('.ap-desc').textContent=d.description;$('.ap-flow').innerHTML=d.flow.map((label,j)=>(j?'<span class="ap-flow-arrow">→</span>':'')+'<span class="ap-flow-node '+(f.phase===j?'active':'')+'">'+esc(label)+'</span>').join('');$('.ap-scene').innerHTML=scene(f);$('.ap-note').textContent=f.note;const prev=frames[i-1],delta=[];if(prev){for(const r of f.rows){const old=prev.rows.find(x=>x.label===r.label);if(!old){delta.push('New row: '+(r.label||'container'));continue}for(let j=0;j<Math.max(old.values.length,r.values.length);j++){const a=old.values[j],b=r.values[j];if(JSON.stringify(a)!==JSON.stringify(b))delta.push((r.label||'container')+'['+j+']: '+(a===undefined?'insert '+b:b===undefined?'remove '+a:a+' → '+b))}}for(const [k,v] of Object.entries(f.state))if(JSON.stringify(prev.state[k])!==JSON.stringify(v))delta.push(k+': '+(prev.state[k]===undefined?'—':prev.state[k])+' → '+v)}$('[data-lab-changes]').textContent='Conceptual state changes (not runtime memory): '+(prev?(delta.join(' · ')||'No displayed value changed.'):'Initial state.');$('.ap-complexity').textContent=d.complexity;slider.max=String(frames.length-1);slider.value=String(i);$('output').textContent=(i+1)+' / '+frames.length;$('[data-lab=prev]').disabled=i===0;$('[data-lab=next]').disabled=i===frames.length-1}
+  function draw(){if(!host.isConnected){pause();return}const f=frames[i];$('.ap-lab-title').textContent=d.title;$('.ap-desc').textContent=d.description;$('.ap-flow').innerHTML=d.flow.map((label,j)=>(j?'<span class="ap-flow-arrow">→</span>':'')+'<span class="ap-flow-node '+(f.phase===j?'active':'')+'">'+esc(label)+'</span>').join('');$('.ap-scene').innerHTML=scene(f,d.id);$('.ap-note').textContent=f.note;const prev=frames[i-1],delta=[];if(prev){for(const r of f.rows){const old=prev.rows.find(x=>x.label===r.label);if(!old){delta.push('New row: '+(r.label||'container'));continue}for(let j=0;j<Math.max(old.values.length,r.values.length);j++){const a=old.values[j],b=r.values[j];if(JSON.stringify(a)!==JSON.stringify(b))delta.push((r.label||'container')+'['+j+']: '+(a===undefined?'insert '+b:b===undefined?'remove '+a:a+' → '+b))}}for(const [k,v] of Object.entries(f.state))if(JSON.stringify(prev.state[k])!==JSON.stringify(v))delta.push(k+': '+(prev.state[k]===undefined?'—':prev.state[k])+' → '+v)}$('[data-lab-changes]').textContent='Conceptual state changes (not runtime memory): '+(prev?(delta.join(' · ')||'No displayed value changed.'):'Initial state.');$('.ap-complexity').textContent=d.complexity;slider.max=String(frames.length-1);slider.value=String(i);$('output').textContent=(i+1)+' / '+frames.length;$('[data-lab=prev]').disabled=i===0;$('[data-lab=next]').disabled=i===frames.length-1}
   function start(){if(i===frames.length-1)i=0;draw();play.textContent='❚❚ Pause';timer=setInterval(()=>{if(!host.isConnected||host.closest('details')?.open===false||i>=frames.length-1){pause();return}i++;draw();if(i===frames.length-1)pause()},Number(speed.value))}
   select.value=chosen.id;select.onchange=()=>{pause();d=options.find(x=>x.id===select.value);frames=d.make();i=0;draw()};slider.oninput=()=>{pause();i=Number(slider.value);draw()};speed.onchange=()=>{if(timer!==null){pause();start()}};
   host.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{switch(b.dataset.lab){case'play':timer!==null?pause():start();break;case'reset':pause();i=0;draw();break;case'prev':pause();i=Math.max(0,i-1);draw();break;case'next':pause();i=Math.min(frames.length-1,i+1);draw();break}});
@@ -249,5 +339,5 @@ function page(route){
   let options=D.filter(x=>x.module===Number(match[1])+1);if(!options.length)return;
   let host=document.createElement('section');old.after(host);mount(host,options,options[0].id);
 }
-window.AlgoPathExtras={document:doc,page,tokenize,colorLines,language,examples:D,mount,highlight};
+window.AlgoPathExtras={document:doc,page,tokenize,colorLines,language,examples:D,mount,highlight,histogramFrames,palindromeFrames,diagramSVG};
 })();

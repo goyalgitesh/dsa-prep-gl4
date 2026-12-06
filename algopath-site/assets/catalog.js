@@ -55,13 +55,8 @@ trace(4,'floyd-cycle','Floyd cycle detection','Slow moves one edge; fast moves t
 [0,'Advance slow to 2, fast to 1.',[['Nodes',[0,1,2,3],[1,2]]],{slow:2,fast:1}],
 [1,'Both meet at node 3.',[['Nodes',[0,1,2,3],[3]]],{slow:3,fast:3}],
 [2,'Reset one pointer to 0; move both one edge. Meet at entry 1.',[['Nodes',[0,1,2,3],[1]]],{entry:1}]]);
-trace(4,'largest-rectangle','Largest rectangle in histogram','Pop taller bars when a lower bar fixes the right boundary.','O(n) time · O(n) space',['Push increasing','Pop bar','Calculate width'],[
-[0,'Push height 2 at index 0.',[['Heights',[2,1,5,6,2,3],[0]],['Stack',[0]]]],
-[1,'Height 1 ends rectangle for 2; area=2. Push 1.',[['Heights',[2,1,5,6,2,3],[1]],['Stack',[1]]],{best:2}],
-[0,'Push indices 2 and 3.',[['Heights',[2,1,5,6,2,3],[2,3]],['Stack',[1,2,3]]]],
-[2,'At index 4, pop 6: width 1, area 6; pop 5: width 2, area 10.',[['Heights',[2,1,5,6,2,3],[2,3]],['Stack',[1]]],{best:10}],
-[0,'Push 4 and 5; append virtual zero to flush.',[['Stack',[1,4,5]]]],
-[2,'Remaining areas 3,8,6 cannot beat 10.',[['Answer',[10]]],{best:10}]]);
+add(4,'largest-rectangle','Largest rectangle in histogram','Watch the exact rectangle bounded by the nearest shorter bars.','O(n) time · O(n) space',['Inspect bar','Pop and measure','Push index','Complete'],()=>E.histogramFrames([2,1,2]));
+add(3,'palindrome-center','Palindrome center expansion','Compare characters symmetrically around odd and even centers.','O(n²) time · O(1) working space',['Choose center','Match and expand','Stop','Complete'],()=>E.palindromeFrames('abba'));
 add(5,'min-threshold-enabling-grid-path','Minimum threshold enabling grid path','Find the smallest threshold whose allowed cells connect start to destination.','O(mn log R) time · O(mn) space',['Pick threshold','BFS feasibility','Narrow bounds'],()=>{let a=[[0,2,5],[1,3,4],[8,2,3]],lo=0,hi=8,f=[];while(lo<hi){let mid=Math.floor((lo+hi)/2),q=[[0,0]],seen=new Set();if(a[0][0]<=mid)seen.add('0,0');else q=[];while(q.length){let [r,c]=q.shift();for(let [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){let x=r+dr,y=c+dc;if(a[x]?.[y]!==undefined&&a[x][y]<=mid&&!seen.has(x+','+y)){seen.add(x+','+y);q.push([x,y])}}}let ok=seen.has('2,2');f.push(frame(1,'Threshold '+mid+(ok?' reaches destination.':' cannot reach destination.'),a.map((v,r)=>row('Row '+r,v,seq(v.length).filter(c=>seen.has(r+','+c)))),{low:lo,high:hi,threshold:mid,reachable:ok}));if(ok)hi=mid;else lo=mid+1}f.push(frame(2,'Smallest feasible threshold is '+lo+'.',a.map((v,r)=>row('Row '+r,v)),{answer:lo}));return f});
 trace(5,'binary-search-answer','Binary search on answer · minimum capacity','When feasibility is monotone, find the first true capacity.','O(n log sum) time · O(1) extra space',['Propose capacity','Greedy feasibility','Shrink interval'],[
 [1,'Weights [2,3,4,5], 2 days. Capacity 9 is feasible: [2,3,4] and [5].',[['Weights',[2,3,4,5],[0,1,2]]],{lo:5,hi:14,mid:9,days:2}],
