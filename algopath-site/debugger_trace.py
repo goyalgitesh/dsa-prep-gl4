@@ -471,6 +471,122 @@ def count_subarrays(a, target):
 print(count_subarrays([1, -1, 2], 2))
 ''',"2\n")
 
+example("atlas-003","P003 · Fixed window","Pattern Atlas",'''
+def solve(a,k):
+    total=0
+    for i in range(k):
+        total+=a[i]  # First complete window.
+    best=total
+    for r in range(k,len(a)):
+        total+=a[r]  # Incoming value.
+        total-=a[r-k]  # Outgoing value.
+        best=max(best,total)
+    return best
+print(solve([2,1,5,1,3],3))
+''',"9\n")
+
+example("atlas-004","P004 · Variable window","Pattern Atlas",'''
+def solve(s):
+    seen=set()
+    left=best=0
+    for right,ch in enumerate(s):
+        while ch in seen:
+            seen.remove(s[left])  # Restore uniqueness.
+            left+=1
+        seen.add(ch)
+        best=max(best,right-left+1)
+    return best
+print(solve("abcaeb"))
+''',"4\n")
+
+example("atlas-011","P011 · Kadane","Pattern Atlas",'''
+def solve(a):
+    ending=best=a[0]  # Nonempty; handles all-negative arrays.
+    for i in range(1,len(a)):
+        ending=max(a[i],ending+a[i])  # Restart or extend.
+        best=max(best,ending)
+    return best
+print(solve([-2,3,-1,4]))
+''',"6\n")
+
+example("atlas-014","P014 · Complement lookup","Pattern Atlas",'''
+def solve(a,target):
+    seen={}
+    for i,x in enumerate(a):
+        need=target-x
+        if need in seen:  # Query before insert.
+            return seen[need],i
+        seen[x]=i
+    return -1,-1
+print(*solve([4,2,7,11],9))
+''',"1 2\n")
+
+example("atlas-032","P032 · Monotonic stack","Pattern Atlas",'''
+def solve(a):
+    stack=[]
+    ans=[-1]*len(a)
+    for i,x in enumerate(a):
+        while stack and a[stack[-1]]<x:
+            j=stack.pop()  # Resolve a waiting index.
+            ans[j]=x
+        stack.append(i)
+    return ans
+print(*solve([2,1,4,3]))
+''',"4 4 -1 -1\n")
+
+example("atlas-035","P035 · Lower bound","Pattern Atlas",'''
+def solve(a,target):
+    lo,hi=0,len(a)
+    while lo<hi:
+        mid=lo+(hi-lo)//2
+        if a[mid]<target:
+            lo=mid+1  # Mid cannot be the answer.
+        else:
+            hi=mid  # Keep mid as a candidate.
+    return lo
+print(solve([1,3,3,5],3))
+''',"1\n")
+
+example("atlas-063","P063 · Multi-source BFS","Pattern Atlas",'''
+from collections import deque
+def solve(g,sources):
+    dist=[-1]*len(g)
+    queue=deque()
+    for s in sources:
+        if dist[s]==-1:
+            dist[s]=0
+            queue.append(s)
+    while queue:
+        u=queue.popleft()
+        for v in g[u]:
+            if dist[v]==-1:
+                dist[v]=dist[u]+1
+                queue.append(v)  # Mark before enqueue.
+    return dist
+print(*solve([[1],[0,2],[1,3],[2,4],[3]],[0,4]))
+''',"0 1 2 1 0\n")
+
+example("atlas-070","P070 · Union-find","Pattern Atlas",'''
+def solve():
+    parent=list(range(4))
+    size=[1]*4
+    def find(x):
+        while x!=parent[x]:
+            parent[x]=parent[parent[x]]  # Path halving.
+            x=parent[x]
+        return x
+    for u,v in [(0,1),(2,3),(1,2)]:
+        a,b=find(u),find(v)
+        if a==b:
+            continue
+        if size[a]<size[b]:
+            a,b=b,a
+        parent[b]=a
+        size[a]+=size[b]
+    return int(find(0)==find(3))
+print(solve())
+''',"1\n")
+
 def generate(example):
     source = example["code"]
     filename = "<algopath:" + example["id"] + ">"

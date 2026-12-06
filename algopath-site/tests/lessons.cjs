@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const authored=JSON.parse(fs.readFileSync(path.join(process.argv[2],'assets','lesson-guide.js'),'utf8').match(/const authored=(\{.*\});/)[1]);
 const cp=require('node:child_process'),os=require('node:os'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-code-'));
-try{for(const [id,a] of Object.entries(authored)){const expected={P001:'3',P002:'2',P028:'abba'}[id];
+try{for(const [id,a] of Object.entries(authored)){const expected={"P028":"abba","P001":"3","P002":"2","P003":"9","P004":"4","P011":"6","P014":"1 2","P032":"4 4 -1 -1","P035":"1","P063":"0 1 2 1 0","P070":"1"}[id];
 for(const [lang,code] of Object.entries(a.code)){const name={cpp:'example.cpp',java:'Main.java',python:'example.py'}[lang];fs.writeFileSync(path.join(tmp,name),code);const run=(cmd,args)=>cp.execFileSync(cmd,args,{cwd:tmp,encoding:'utf8',timeout:30000}).trim();let actual;
 if(lang==='cpp'){run('g++',['-std=c++17',name,'-o','example']);actual=run(path.join(tmp,'example'),[])}else if(lang==='java'){run('javac',[name]);actual=run('java',['Main'])}else actual=run('python3',[name]);assert.equal(actual,expected,id+' '+lang);
 }}}finally{fs.rmSync(tmp,{recursive:true,force:true})}
