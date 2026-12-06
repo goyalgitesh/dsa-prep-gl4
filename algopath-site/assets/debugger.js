@@ -30,6 +30,7 @@ const u='https://pythontutor.com/'+(embed?'iframe-embed.html':'visualize.html')+
 if(code.length>2000||u.length>5600)throw Error('Snippet exceeds the external visualizer link limit. Shorten it or copy the code into the external editor.');
 return u
 }
+function openRecorded(id){wanted=id;draft=null;location.hash='debugger'}
 function openCode(code,lang){draft={code,lang};wanted=null;location.hash='debugger'}
 const prevHighlight=E.highlight;
 E.highlight=function(body,path){
@@ -53,15 +54,62 @@ const by=new Map(f.heap.map(o=>[o.id,o])),vars=new Map(f.stack.flatMap(s=>s.vars
 const nodes=f.heap.filter(o=>o.type==='Node');if(nodes.length){const n=nodes.map(o=>({id:o.id,label:fmt(o.items.find(([k])=>k==='value')?.[1])})),edges=nodes.flatMap(o=>o.items.filter(([k,v])=>['next','left','right'].includes(k)&&v.ref).map(([k,v])=>({from:o.id,to:v.ref,label:k})));parts.push('<section class="dbg-diagram"><h4>Linked nodes · actual field references</h4>'+graph(n,edges,['head','cur','prev','root','node','slow','fast'].map(k=>vars.get(k)?.ref))+'</section>')}
 const g=get('graph');if(g?.type==='dict'){let edges=[];for(const [k,v] of g.items)for(const [,x] of by.get(v.ref)?.items||[]){const t=by.get(x.ref);if(t?.items.length>=2)edges.push({from:k,to:String(t.items[0][1].value),label:t.items[1][1].value});else if(x.value!==undefined)edges.push({from:k,to:String(x.value)})}parts.push('<section class="dbg-diagram"><h4>Graph adjacency</h4>'+graph(g.items.map(([k])=>({id:k,label:k})),edges,['u','v'].map(k=>String(vars.get(k)?.value)))+'</section>')}
 const h=get('heap');if(h?.items.length){const n=h.items.map(([k,v])=>({id:k,label:v.ref?(by.get(v.ref)?.items.map(x=>fmt(x[1])).join(',')||v.ref):fmt(v)}));parts.push('<section class="dbg-diagram"><h4>Heap array → binary tree</h4>'+graph(n,n.slice(1).map((x,i)=>({from:String(Math.floor(i/2)),to:x.id})))+'<p class="dbg-muted">Derived from the array named heap.</p></section>')}
-for(const [name,v] of vars){const o=by.get(v?.ref);if(!o||!['list','tuple','deque'].includes(o.type))continue;
+for(const [name,v] of vars){const o=by.get(v?.ref);if(!o||!['list','tuple','deque','dict','set'].includes(o.type))continue;
 if(o.items.length&&o.items.every(([,x])=>['list','tuple'].includes(by.get(x.ref)?.type))){parts.push('<section class="dbg-diagram"><h4>'+esc(name)+' · nested sequence / matrix</h4><div class="dbg-matrix">'+o.items.map(([,x])=>'<div class="dbg-array">'+by.get(x.ref).items.map(([k,z])=>'<span class="dbg-cell">'+esc(fmt(z))+'</span>').join('')+'</div>').join('')+'</div></section>')}
-else if(['stack','queue','heap','dp','a','arr','prefix','parent','out','answer'].includes(name))parts.push('<section class="dbg-diagram"><h4>'+esc(name)+' · '+(name==='stack'?'LIFO stack':name==='queue'?'FIFO queue':'indexed sequence')+'</h4><div class="dbg-array">'+(o.items.map(([k,z])=>'<div class="dbg-cell">'+esc(fmt(z))+'<small>'+esc(k)+'</small></div>').join('')||'<em>empty</em>')+'</div></section>')}
+else parts.push('<section class="dbg-diagram"><h4>'+esc(name)+' · '+(name==='stack'?'LIFO stack':name==='queue'?'FIFO queue':o.type==='dict'?'key/value map':o.type==='set'?'set (display order only)':'indexed sequence')+'</h4><div class="dbg-array">'+(o.items.map(([k,z])=>'<div class="dbg-cell">'+esc(fmt(z))+'<small>'+esc(k)+'</small></div>').join('')||'<em>empty</em>')+'</div></section>')}
 return parts.join('')
+}
+function changes(old,f){
+if(!old)return ['Initial snapshot: no previous step.'];
+const messages=[],fmtVal=v=>v?fmt(v):'—',same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+for(const o of f.heap){
+const before=old.heap.find(x=>x.id===o.id);
+if(!before){messages.push(o.id+' ('+o.type+') is now reachable'+(o.items.length?' with '+o.items.length+' entries':' and empty')+'.');continue}
+if(o.type==='set'){
+const prev=before.items.map(x=>x[1]),now=o.items.map(x=>x[1]);
+for(const v of prev)if(!now.some(x=>same(x,v)))messages.push(o.id+': remove '+fmtVal(v));
+for(const v of now)if(!prev.some(x=>same(x,v)))messages.push(o.id+': add '+fmtVal(v));
+continue;
+}
+if(['list','deque','tuple'].includes(o.type)){
+const prev=before.items.map(x=>x[1]),now=o.items.map(x=>x[1]);
+const eq=(a,b)=>same(a,b);
+if(now.length===prev.length+1&&prev.every((v,i)=>eq(v,now[i]))){messages.push(o.id+': append/push '+fmtVal(now.at(-1)));continue}
+if(prev.length===now.length+1&&now.every((v,i)=>eq(v,prev[i]))){messages.push(o.id+': remove/pop last '+fmtVal(prev.at(-1)));continue}
+if(prev.length===now.length+1&&now.every((v,i)=>eq(v,prev[i+1]))){messages.push(o.id+': remove first '+fmtVal(prev[0]));continue}
+if(now.length===prev.length+1&&prev.every((v,i)=>eq(v,now[i+1]))){messages.push(o.id+': insert at front '+fmtVal(now[0]));continue}
+}
+const a=new Map(before.items),b=new Map(o.items);
+for(const [k,v] of b){if(!a.has(k))messages.push(o.id+'['+k+']: insert '+fmtVal(v));else if(!same(a.get(k),v))messages.push(o.id+'['+k+']: update '+fmtVal(a.get(k))+' → '+fmtVal(v))}
+for(const [k,v] of a)if(!b.has(k))messages.push(o.id+'['+k+']: remove '+fmtVal(v))
+}
+for(const o of old.heap)if(!f.heap.some(x=>x.id===o.id))messages.push(o.id+' is no longer reachable from displayed frames (not proof of deallocation).');
+for(let i=0;i<f.stack.length;i++){const frame=f.stack[i],prev=old.stack[i];if(!prev||frame.name!==prev.name){messages.push('Enter '+frame.name+' frame.');continue}
+const a=new Map(prev.vars);for(const [k,v] of frame.vars)if(!a.has(k)||!same(a.get(k),v))messages.push(frame.name+'.'+k+': '+fmtVal(a.get(k))+' → '+fmtVal(v));for(const [k,v] of a)if(!frame.vars.some(x=>x[0]===k))messages.push(frame.name+'.'+k+' leaves scope.')}
+if(old.stack.length>f.stack.length)messages.push('Return: '+(old.stack.length-f.stack.length)+' call frame(s) left the stack.');
+return messages.length?messages:['No visible change in locals or reachable objects since the previous event.'];
+}
+function explainLine(line){
+const s=line.trim(),comment=s.match(/\s+#\s+(.+)$/);
+if(comment)return comment[1];
+if(/^def /.test(s))return 'Define a reusable function; its body runs when called.';
+if(/^class /.test(s))return 'Define a class; its instances will have their own object identities.';
+if(/^for /.test(s))return 'Advance the loop and bind the next item, or exit when exhausted.';
+if(/^while /.test(s))return 'Evaluate the condition; continue only while it is true.';
+if(/^(if|elif) /.test(s))return 'Evaluate this condition to choose the next branch.';
+if(/^else:/.test(s))return 'Run this branch only when the preceding condition was false.';
+if(/^return\b/.test(s))return 'Compute the result and return control to the caller.';
+if(/\.append\(|\.appendleft\(|heappush\(/.test(s))return 'Insert an item into the container; inspect the next snapshot for its new state.';
+if(/\.pop\(|\.popleft\(|heappop\(|\.remove\(|\bdel /.test(s))return 'Remove an item; inspect the next snapshot to see which value disappeared.';
+if(/\.add\(/.test(s))return 'Add a value to the set if it is not already present.';
+if(/^print\(/.test(s))return 'Write the evaluated value to the console.';
+if(/=/.test(s))return 'Evaluate the right-hand expression, then bind or update the target.';
+return 'Execute this statement and compare the next runtime snapshot.';
 }
 function native(host,ex,onLive){
 let i=0,timer=null,breaks=new Set(),selected='';
 const src=ex.code.trimEnd().split('\n'),colors=E.colorLines(ex.code.trimEnd(),'python');
-host.innerHTML='<div class="dbg-heading"><div><span class="eyebrow">REAL PYTHON TRACE · RECORDED AT BUILD</span><h2>'+esc(ex.title)+'</h2><p class="dbg-muted">The active line is about to execute; return events show a completed call. Object IDs are stable symbolic identities, not physical addresses.</p></div><button type="button" class="btn" data-edit>Edit & run live</button></div><div class="dbg-controls">'+[['first','|←'],['prev','← Back'],['next','Step into →'],['over','Step over'],['out','Step out'],['continue','Continue'],['play','▶ Play'],['last','→|']].map(([k,t])=>'<button type="button" class="btn '+(k==='next'?'primary':'')+'" data-act="'+k+'">'+t+'</button>').join('')+'<select aria-label="Debugger playback speed"><option value="1200">0.5×</option><option value="600" selected>1×</option><option value="250">2×</option></select></div><div class="dbg-scrub"><input type="range" aria-label="Execution step" min="0" max="'+(ex.frames.length-1)+'" value="0"><output></output></div><div class="dbg-grid"><section class="dbg-source"><header><b>Source · Python</b><small>Click line numbers to set breakpoints</small></header><div class="dbg-code" tabindex="0">'+src.map((_,j)=>'<div class="dbg-line" data-line="'+(j+1)+'"><button type="button" class="dbg-num" aria-label="Breakpoint at line '+(j+1)+'" aria-pressed="false">'+(j+1)+'</button><span>'+colors[j]+'</span></div>').join('')+'</div><div class="dbg-event" aria-live="polite"></div></section><section class="dbg-memory"><header><b>Runtime memory</b><small>Click ↗ object ID to follow a reference</small></header><div class="dbg-memory-grid"><section><h3>Call stack</h3><div data-stack></div></section><section><h3>Objects / heap</h3><div data-heap></div></section></div><div data-diagrams></div></section></div><section class="dbg-output"><h3>Console output</h3><pre></pre></section><p class="dbg-muted">Python-level locals and reachable compound objects only. Built-in calls execute as one source event; interpreter internals and physical memory addresses are not captured.</p>';
+host.innerHTML='<div class="dbg-heading"><div><span class="eyebrow">REAL PYTHON TRACE · RECORDED AT BUILD</span><h2>'+esc(ex.title)+'</h2><p class="dbg-muted">The active line is about to execute; return events show a completed call. Object IDs are stable symbolic identities, not physical addresses.</p></div><button type="button" class="btn" data-edit>Edit & run live</button></div><div class="dbg-controls">'+[['first','|←'],['prev','← Back'],['next','Step into →'],['over','Step over'],['out','Step out'],['continue','Continue'],['play','▶ Play'],['last','→|']].map(([k,t])=>'<button type="button" class="btn '+(k==='next'?'primary':'')+'" data-act="'+k+'">'+t+'</button>').join('')+'<select aria-label="Debugger playback speed"><option value="1200">0.5×</option><option value="600" selected>1×</option><option value="250">2×</option></select></div><div class="dbg-scrub"><input type="range" aria-label="Execution step" min="0" max="'+(ex.frames.length-1)+'" value="0"><output></output></div><div class="dbg-grid"><section class="dbg-source"><header><b>Source · Python</b><small>Click line numbers to set breakpoints</small></header><div class="dbg-code" tabindex="0">'+src.map((_,j)=>'<div class="dbg-line" data-line="'+(j+1)+'"><button type="button" class="dbg-num" aria-label="Breakpoint at line '+(j+1)+'" aria-pressed="false">'+(j+1)+'</button><span>'+colors[j]+'</span></div>').join('')+'</div><div class="dbg-event" aria-live="polite"></div><p class="dbg-muted" data-line-explain></p><section class="dbg-diagram"><h4>Changes since the previous event</h4><ul data-deltas></ul></section></section><section class="dbg-memory"><header><b>Runtime memory</b><small>Click ↗ object ID to follow a reference</small></header><div class="dbg-memory-grid"><section><h3>Call stack</h3><div data-stack></div></section><section><h3>Objects / heap</h3><div data-heap></div></section></div><div data-diagrams></div></section></div><section class="dbg-output"><h3>Console output</h3><pre></pre></section><p class="dbg-muted">Python-level locals and reachable compound objects only. Built-in calls execute as one source event; interpreter internals and physical memory addresses are not captured.</p>';
 const $=s=>host.querySelector(s),slider=$('.dbg-scrub input'),play=$('[data-act=play]');
 function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='▶ Play'}
 function draw(scroll=true){
@@ -69,6 +117,8 @@ if(!host.isConnected){stop();return}const f=ex.frames[i],old=ex.frames[i-1];slid
 host.querySelectorAll('.dbg-line').forEach(e=>{const n=Number(e.dataset.line);e.classList.toggle('dbg-current',n===f.line);e.classList.toggle('dbg-break',breaks.has(n));e.firstElementChild.setAttribute('aria-pressed',String(breaks.has(n)))});
 if(scroll){const pane=$('.dbg-code'),cur=$('.dbg-current');if(cur){const y=cur.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop;if(y<pane.scrollTop||y+cur.offsetHeight>pane.scrollTop+pane.clientHeight)pane.scrollTop=Math.max(0,y-pane.clientHeight/3)}}
 $('.dbg-event').textContent=f.event==='return'?'Return from '+f.stack.at(-1)?.name+' → '+fmt(f.return):'Next: '+(src[f.line-1]||'').trim();
+$('[data-line-explain]').textContent=f.event==='return'?'This call has completed; the returned value is shown above.':explainLine(src[f.line-1]||'');
+$('[data-deltas]').innerHTML=changes(old,f).map(x=>'<li>'+esc(x)+'</li>').join('');
 $('[data-stack]').innerHTML=f.stack.slice().reverse().map((s,j)=>{let p=old?.stack[f.stack.length-1-j];return '<div class="dbg-frame '+(j===0?'dbg-active-frame':'')+'"><h4>'+esc(s.name==='<module>'?'Global frame':s.name)+' <small>line '+s.line+'</small></h4>'+s.vars.map(([k,v])=>'<div class="dbg-var"><code>'+esc(k)+'</code>'+value(v,p?.vars.find(([x])=>x===k)?.[1])+'</div>').join('')+'</div>'}).join('');
 $('[data-heap]').innerHTML=f.heap.map(o=>{let p=old?.heap.find(x=>x.id===o.id);return '<div class="dbg-object '+(selected===o.id?'dbg-selected':'')+'" data-object="'+esc(o.id)+'"><h4>'+esc(o.id)+' · '+esc(o.type)+'</h4>'+(o.items.map(([k,v])=>'<div class="dbg-var"><code>'+esc(k)+'</code>'+value(v,p?.items.find(([x])=>x===k)?.[1])+'</div>').join('')||'<small>empty</small>')+'</div>'}).join('')||'<p class="dbg-muted">No reachable compound objects yet.</p>';
 $('[data-diagrams]').innerHTML=diagrams(f);$('.dbg-output pre').textContent=f.stdout||'—';
@@ -106,5 +156,5 @@ const s=n.querySelector('select'),panel=n.querySelector('[data-native-host]');s.
 }catch(e){if(host.isConnected)n.innerHTML='<div class="empty">Recorded traces unavailable: '+esc(e.message)+'. Custom code mode is still available.</div>'}
 }
 const oldPage=E.page;E.page=function(route){if(route==='debugger'){const h=document.getElementById('apDebugger');if(h)page(h)}else oldPage(route)};
-window.AlgoPathDebugger={liveURL,ids,samples,openCode};
+window.AlgoPathDebugger={liveURL,ids,samples,openCode,openRecorded};
 })();

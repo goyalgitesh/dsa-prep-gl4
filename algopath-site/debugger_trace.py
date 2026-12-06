@@ -423,6 +423,54 @@ for start, finish in sorted(intervals, key=lambda x:x[1]):
 print(chosen)
 ''',"[(1, 3), (4, 6), (6, 8)]\n")
 
+example("palindrome-center","P028 · Longest palindrome","Pattern Atlas",'''
+def longest_palindrome(s):
+    best_start = 0  # Start index of the best palindrome so far.
+    best_len = 0  # Zero also handles the empty string.
+    for center in range(len(s)):  # Visit each character.
+        for l, r in ((center, center), (center, center + 1)):  # Odd and even centers.
+            while l >= 0 and r < len(s) and s[l] == s[r]:  # Bounds before indexing; match both ends.
+                length = r - l + 1  # Inclusive range length.
+                if length > best_len:  # Replace only with a longer match.
+                    best_start = l  # Save the left endpoint.
+                    best_len = length  # Save the length.
+                l -= 1  # Expand one character to the left.
+                r += 1  # Expand one character to the right.
+    return s[best_start:best_start + best_len]  # Slice only once.
+
+print(longest_palindrome("abba"))
+''',"abba\n")
+
+example("atlas-prefix-sum","P001 · Static range sums","Pattern Atlas",'''
+def build_prefix(a):
+    prefix = [0]  # Sum of zero elements.
+    for x in a:
+        prefix.append(prefix[-1] + x)  # Add the next value.
+    return prefix
+
+def range_sum(prefix, l, r):
+    return prefix[r + 1] - prefix[l]  # Remove the prefix before l.
+
+a = [2, 4, -1]
+prefix = build_prefix(a)
+print(range_sum(prefix, 1, 2))
+''',"3\n")
+
+example("atlas-prefix-frequency","P002 · Count target subarrays","Pattern Atlas",'''
+def count_subarrays(a, target):
+    freq = {0: 1}  # Empty prefix enables ranges starting at index 0.
+    prefix = 0  # Running sum.
+    answer = 0  # Count of nonempty matching ranges.
+    for x in a:
+        prefix += x  # Include the current element.
+        need = prefix - target  # Required earlier prefix.
+        answer += freq.get(need, 0)  # Count every compatible start.
+        freq[prefix] = freq.get(prefix, 0) + 1  # Insert only after querying.
+    return answer
+
+print(count_subarrays([1, -1, 2], 2))
+''',"2\n")
+
 def generate(example):
     source = example["code"]
     filename = "<algopath:" + example["id"] + ">"

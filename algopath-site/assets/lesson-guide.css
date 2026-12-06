@@ -10,3 +10,5 @@
 @media(max-width:600px){.lesson-guide-head select{font-size:16px}.lesson-guide{padding:10px}}
 
 .lesson-guide-head h3{margin:6px 0 0;font-size:18px}
+
+.lesson-guide ol{padding-inline-start:1.5rem}.lesson-guide li{margin:7px 0;overflow-wrap:anywhere}.lesson-guide [data-primary-code]{max-width:100%;min-width:0}.dbg-diagram [data-deltas]{padding-inline-start:1.35rem;overflow-wrap:anywhere;margin:8px 0}.dbg-diagram [data-deltas] li{margin:4px 0}.dbg-array{flex-wrap:wrap}.lesson-guide [data-authored] p{margin:7px 0}
