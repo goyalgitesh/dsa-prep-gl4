@@ -257,7 +257,7 @@ function diagramSVG(f,id){
  const svg=(body,h=240,label='Algorithm diagram')=>'<svg class="concept-svg" viewBox="0 0 560 '+h+'" role="img" aria-label="'+esc(label)+'">'+body+'</svg>';
  if(d?.kind==='histogram'){
    const a=d.heights,n=a.length,w=420/Math.max(n+1,1),x=i=>55+i*w,base=190,scale=125/Math.max(1,...a);
-   let s=txt(55,19,'HEIGHT × WIDTH = AREA','cv-label')+line(40,base,530,base,'cv-axis');
+   let s=txt(280,19,'HEIGHT × WIDTH = AREA','cv-label')+line(40,base,530,base,'cv-axis');
    for(let h=0;h<=Math.max(...a,0);h++){s+=txt(32,base-h*scale+4,h,'cv-tick')+line(40,base-h*scale,530,base-h*scale,'cv-grid')}
    a.forEach((h,i)=>{s+=rect(x(i)+2,base-h*scale,w-4,h*scale,'cv-bar '+(d.stack.includes(i)?'cv-in-stack':'')+(i===d.i?' cv-current':''))+txt(x(i)+w/2,base-h*scale-8,h,'cv-value')+txt(x(i)+w/2,base+20,i,'cv-tick')});
    if(d.i===n)s+=line(x(n),35,x(n),base,'cv-boundary')+txt(x(n)+w/2,base+20,'0*','cv-tick');
@@ -271,7 +271,7 @@ function diagramSVG(f,id){
    let s=txt(280,24,'Compare both sides of the center','cv-label');
    for(let i=0;i<n;i++){let c='cv-cell';if(i>=d.best.start&&i<d.best.start+d.best.length)c+=' cv-best';if(i===d.l||i===d.r)c+=d.match===false?' cv-mismatch':' cv-current';s+=rect(x(i)+3,82,w-6,54,c)+txt(x(i)+w/2,115,d.chars[i],'cv-value')+txt(x(i)+w/2,152,i,'cv-tick')}
    if(d.c>=0){let cx=x(d.c)+(d.g?w:w/2);s+=line(cx,48,cx,75,'cv-boundary')+txt(cx,42,d.g?'even center':'odd center','cv-tick')}
-   for(const [p,label] of [[d.l,'L'],[d.r,'R']])if(p>=0&&p<n)s+=txt(x(p)+w/2,179,d.l===d.r?'L / R':label,'cv-value');
+   for(const [p,label] of [[d.l,'L'],[d.r,'R']])if(p>=0&&p<n&&(label==='L'||d.l!==d.r))s+=txt(x(p)+w/2,179,d.l===d.r?'L / R':label,'cv-value');
    if(d.l>=0&&d.r<n&&d.l!==d.r){s+='<path class="cv-measure" d="M '+(x(d.l)+w/2)+' 79 Q 280 34 '+(x(d.r)+w/2)+' 79" fill="none"/>'}
    return '<div class="cv-visual" data-concept-kind="palindrome">'+svg(s,200,'Palindrome center and outward comparison')+'<div class="cv-equation">Longest so far: <strong>'+esc(d.chars.slice(d.best.start,d.best.start+d.best.length).join('')||'—')+'</strong> · length '+d.best.length+'</div></div>';
  }
@@ -300,7 +300,51 @@ function diagramSVG(f,id){
    matrix.forEach((r,i)=>s+=txt(x-17,54+i*40,i,'cv-tick'));
    return '<div class="cv-visual" data-concept-kind="matrix">'+svg(s,45+matrix.length*40,'Two-dimensional grid with active cells')+'</div>';
  }
- const st=rows.find(r=>/^(Stack|Stack indices|Monotone stack)$/i.test(r.label));
+
+ // A stack/queue, a keyed mapping, and a DP dependency each deserve a different geometry.
+ const wrap=(kind,body,h,label,extra='')=>'<div class="cv-visual" data-concept-kind="'+kind+'">'+svg(body,h,label)+extra+'</div>';
+ const queue=rows.find(r=>/^(Queue|Deque|BFS queue|Monotonic deque)$/i.test(r.label));
+ if(id==='union-find'){
+   const p=rows.find(r=>r.label==='Parent array')?.values.map(Number);
+   if(p){const levels=p.map((_,i)=>{let v=i,k=0;while(p[v]!==v&&k<p.length){v=p[v];k++}return k});
+   const coords=p.map((_,i)=>[45+i*470/Math.max(1,p.length-1),46+levels[i]*65]);let s=txt(280,16,'Roots identify connected components','cv-label');
+   p.forEach((v,i)=>{if(v===i)return;let [x,y]=coords[i],[xx,yy]=coords[v];s+=line(x,y-19,xx,yy+19,'cv-measure')+txt((x+xx)/2,(y+yy)/2,'↑','cv-tick')});
+   p.forEach((v,i)=>{let[x,y]=coords[i];s+='<circle cx="'+x+'" cy="'+y+'" r="19" class="cv-cell '+(v===i?'cv-best':'')+'"/>'+txt(x,y,i,'cv-value')});
+   return wrap('dsu',s,Math.max(110,Math.max(...levels)*65+85),'Disjoint-set parent links and roots');}
+ }
+ if(id==='prefix-sum'){
+   const input=rows.find(r=>r.label==='Input'),prefix=rows.find(r=>r.label==='Prefix');
+   if(input&&prefix){const n=input.values.length,w=420/(n+1),x=i=>60+i*w;let s=txt(280,20,'Each prefix is a boundary total','cv-label');
+   input.values.forEach((v,i)=>{s+=rect(x(i)+w/2+3,52,w-6,44,'cv-cell '+(input.hot.includes(i)?'cv-current':''))+txt(x(i)+w,74,v,'cv-value')});
+   prefix.values.forEach((v,i)=>{s+=line(x(i)+w/2,99,x(i)+w/2,116,'cv-grid')+txt(x(i)+w/2,132,v,prefix.hot.includes(i)?'cv-value':'cv-tick')+txt(x(i)+w/2,149,'P'+i,'cv-tick')});
+   if(prefix.hot.length===2){const [l,r]=prefix.hot;s+=rect(x(l)+w/2,48,(r-l)*w,52,'cv-outline')+txt(280,177,prefix.values[r]+' − '+prefix.values[l]+' = '+state.answer,'cv-value')}
+   return wrap('prefix',s,195,'Prefix totals aligned to array boundaries');}
+ }
+ if(id==='hash-design'){
+   const input=rows.find(r=>r.label==='Input'),map=rows.find(r=>r.label==='Map');
+   if(input&&map){let s=txt(280,20,'Look for a previously stored complement','cv-label'),w=400/input.values.length;
+   input.values.forEach((v,i)=>{s+=rect(80+i*w,40,w-5,40,'cv-cell '+(input.hot.includes(i)?'cv-current':''))+txt(80+i*w+(w-5)/2,60,v,'cv-value')+txt(80+i*w+(w-5)/2,94,i,'cv-tick')});
+   s+=txt(150,119,'KEY','cv-label')+txt(410,119,'STORED INDEX','cv-label');
+   map.values.forEach((v,i)=>{const [k,val]=String(v).split(' → ');let y=135+i*38;s+=rect(90,y,120,30,'cv-cell')+txt(150,y+15,k,'cv-value')+line(215,y+15,345,y+15,'cv-measure')+txt(280,y+15,'→','cv-value')+rect(350,y,120,30,'cv-cell')+txt(410,y+15,val??'—','cv-value')});
+   return wrap('hash-map',s,Math.max(175,145+38*map.values.length),'Hash-map keys point to stored indices');}
+ }
+ if(id==='linear-dp'&&Number.isFinite(state.skip)&&Number.isFinite(state.take)){
+   let s=txt(280,20,'Choose the better of two legal transitions','cv-label')+rect(65,43,185,55,'cv-cell '+(state.skip>=state.take?'cv-best':''))+rect(310,43,185,55,'cv-cell '+(state.take>=state.skip?'cv-best':''))+txt(157,58,'Skip current','cv-tick')+txt(157,82,state.skip,'cv-value')+txt(402,58,'Take + previous compatible','cv-tick')+txt(402,82,state.take,'cv-value')+line(157,98,252,140,'cv-measure')+line(402,98,308,140,'cv-measure')+rect(195,140,170,48,'cv-current')+txt(280,164,'max = '+state.best,'cv-value');
+   return wrap('dp-choice',s,205,'Two dynamic-programming dependencies converge on the optimal state');
+ }
+ if(queue){
+   let n=queue.values.length,w=Math.min(74,430/Math.max(1,n)),x=(560-n*w)/2,s=txt(90,20,'FRONT · REMOVE','cv-label')+txt(466,20,'BACK · ADD','cv-label');
+   if(!n)s+=txt(280,68,'Empty queue','cv-tick');else queue.values.forEach((v,i)=>{s+=rect(x+i*w+2,48,w-4,42,'cv-cell '+(i===0?'cv-current':''))+txt(x+(i+.5)*w,69,v,'cv-value')});
+   return wrap('queue',s,110,'FIFO queue with front and back');
+ }
+ if(id==='fenwick-tree'){
+   const values=rows.find(r=>r.label==='Tree');
+   if(values){let n=values.values.length,w=440/n,x=i=>60+i*w,s=txt(280,18,'Each node covers a lowbit-sized suffix','cv-label');
+   for(let i=1;i<=n;i++){let len=i&-i,y=49+Math.log2(len)*38;s+=rect(x(i-len)+2,y,len*w-4,28,'cv-cell '+(values.hot.includes(i-1)?'cv-current':''))+txt(x(i-len)+len*w/2,y+14,'T'+i+' = '+values.values[i-1],'cv-value')}
+   for(let i=1;i<=n;i++)s+=txt(x(i-1)+w/2,170,i,'cv-tick');return wrap('fenwick',s,185,'Fenwick tree node ranges');}
+ }
+
+ const st=rows.find(r=>/^(Stack|Stack indices|Monotone stack|Stack \(bottom → top\))$/i.test(r.label));
  if(st){const h=34,x=190,w=180;let s=txt(280,20,'Top of stack','cv-label');st.values.slice().reverse().forEach((v,i)=>{s+=rect(x,35+i*h,w,h-4,'cv-cell '+(i===0?'cv-current':''))+txt(x+w/2,55+i*h,v,'cv-value')});if(!st.values.length)s+=txt(280,60,'Empty','cv-tick');return '<div class="cv-visual" data-concept-kind="stack">'+svg(s,Math.max(90,50+st.values.length*h),'Stack shown vertically with top at the top')+'</div>';}
  return '';
 }
@@ -310,11 +354,11 @@ function mount(host, options, preferred) {
   if(!options.length||host.dataset.apMounted)return;
   host.dataset.apMounted='1';host.classList.add('ap-lab');
   const chosen=options.find(x=>x.id===preferred)||options[0];
-  host.innerHTML='<div class="ap-lab-header"><div><div class="eyebrow">Interactive algorithm lab</div><div class="ap-lab-title"></div></div><select class="ap-select" aria-label="Choose algorithm">'+options.map(d=>'<option value="'+d.id+'">'+esc(d.title)+'</option>').join('')+'</select></div><div class="ap-desc"></div><div class="ap-flow"></div><div class="ap-scene"></div><div class="ap-note" aria-live="polite"></div><div class="ap-note" data-lab-changes></div><div class="ap-lab-controls"><button data-lab="reset" type="button">↺ Reset</button><button data-lab="prev" type="button">← Prev</button><button data-lab="play" type="button">▶ Play</button><button data-lab="next" type="button" class="ap-primary">Next →</button><input type="range" min="0" value="0" aria-label="Algorithm step"><output></output><select class="ap-select" aria-label="Playback speed"><option value="1500">0.5×</option><option value="800" selected>1×</option><option value="350">2×</option></select></div><div class="ap-complexity"></div>';
+  host.innerHTML='<div class="ap-lab-header"><div><div class="eyebrow">Interactive algorithm lab</div><div class="ap-lab-title"></div></div><select class="ap-select" aria-label="Choose algorithm">'+options.map(d=>'<option value="'+d.id+'">'+esc(d.title)+'</option>').join('')+'</select></div><div class="ap-desc"></div><div class="ap-flow"></div><div class="cv-stage"><div class="cv-stage-head"><span data-phase-name></span><span data-progress></span></div><div class="ap-scene"></div></div><div class="cv-explanation"><strong>What happens in this step?</strong><div class="ap-note" aria-live="polite"></div></div><details class="cv-state-details"><summary>Inspect state changes</summary><div class="ap-note" data-lab-changes></div></details><div class="ap-lab-controls"><button data-lab="reset" type="button">↺ Reset</button><button data-lab="prev" type="button">← Prev</button><button data-lab="play" type="button">▶ Play</button><button data-lab="next" type="button" class="ap-primary">Next →</button><input type="range" min="0" value="0" aria-label="Algorithm step"><output></output><select class="ap-select" aria-label="Playback speed"><option value="1500">0.5×</option><option value="800" selected>1×</option><option value="350">2×</option></select></div><div class="ap-complexity"></div>';
   const $=sel=>host.querySelector(sel),select=$('.ap-lab-header select'),speed=$('.ap-lab-controls select'),slider=$('input'),play=$('[data-lab=play]');
   let d=chosen,frames=d.make(),i=0,timer=null;
   function pause(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='▶ Play'}
-  function draw(){if(!host.isConnected){pause();return}const f=frames[i];$('.ap-lab-title').textContent=d.title;$('.ap-desc').textContent=d.description;$('.ap-flow').innerHTML=d.flow.map((label,j)=>(j?'<span class="ap-flow-arrow">→</span>':'')+'<span class="ap-flow-node '+(f.phase===j?'active':'')+'">'+esc(label)+'</span>').join('');$('.ap-scene').innerHTML=scene(f,d.id);$('.ap-note').textContent=f.note;const prev=frames[i-1],delta=[];if(prev){for(const r of f.rows){const old=prev.rows.find(x=>x.label===r.label);if(!old){delta.push('New row: '+(r.label||'container'));continue}for(let j=0;j<Math.max(old.values.length,r.values.length);j++){const a=old.values[j],b=r.values[j];if(JSON.stringify(a)!==JSON.stringify(b))delta.push((r.label||'container')+'['+j+']: '+(a===undefined?'insert '+b:b===undefined?'remove '+a:a+' → '+b))}}for(const [k,v] of Object.entries(f.state))if(JSON.stringify(prev.state[k])!==JSON.stringify(v))delta.push(k+': '+(prev.state[k]===undefined?'—':prev.state[k])+' → '+v)}$('[data-lab-changes]').textContent='Conceptual state changes (not runtime memory): '+(prev?(delta.join(' · ')||'No displayed value changed.'):'Initial state.');$('.ap-complexity').textContent=d.complexity;slider.max=String(frames.length-1);slider.value=String(i);$('output').textContent=(i+1)+' / '+frames.length;$('[data-lab=prev]').disabled=i===0;$('[data-lab=next]').disabled=i===frames.length-1}
+  function draw(){if(!host.isConnected){pause();return}const f=frames[i];$('[data-phase-name]').textContent=d.flow[f.phase];$('[data-progress]').textContent='Step '+(i+1)+' of '+frames.length;$('.ap-lab-title').textContent=d.title;$('.ap-desc').textContent=d.description;$('.ap-flow').innerHTML=d.flow.map((label,j)=>(j?'<span class="ap-flow-arrow">→</span>':'')+'<span class="ap-flow-node '+(f.phase===j?'active':'')+'">'+esc(label)+'</span>').join('');$('.ap-scene').innerHTML=scene(f,d.id);$('.ap-note').textContent=f.note;const prev=frames[i-1],delta=[];if(prev){for(const r of f.rows){const old=prev.rows.find(x=>x.label===r.label);if(!old){delta.push('New row: '+(r.label||'container'));continue}for(let j=0;j<Math.max(old.values.length,r.values.length);j++){const a=old.values[j],b=r.values[j];if(JSON.stringify(a)!==JSON.stringify(b))delta.push((r.label||'container')+'['+j+']: '+(a===undefined?'insert '+b:b===undefined?'remove '+a:a+' → '+b))}}for(const [k,v] of Object.entries(f.state))if(JSON.stringify(prev.state[k])!==JSON.stringify(v))delta.push(k+': '+(prev.state[k]===undefined?'—':prev.state[k])+' → '+v)}$('[data-lab-changes]').textContent='Conceptual state changes (not runtime memory): '+(prev?(delta.join(' · ')||'No displayed value changed.'):'Initial state.');$('.ap-complexity').textContent=d.complexity;slider.max=String(frames.length-1);slider.value=String(i);$('output').textContent=(i+1)+' / '+frames.length;$('[data-lab=prev]').disabled=i===0;$('[data-lab=next]').disabled=i===frames.length-1}
   function start(){if(i===frames.length-1)i=0;draw();play.textContent='❚❚ Pause';timer=setInterval(()=>{if(!host.isConnected||host.closest('details')?.open===false||i>=frames.length-1){pause();return}i++;draw();if(i===frames.length-1)pause()},Number(speed.value))}
   select.value=chosen.id;select.onchange=()=>{pause();d=options.find(x=>x.id===select.value);frames=d.make();i=0;draw()};slider.oninput=()=>{pause();i=Number(slider.value);draw()};speed.onchange=()=>{if(timer!==null){pause();start()}};
   host.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{switch(b.dataset.lab){case'play':timer!==null?pause():start();break;case'reset':pause();i=0;draw();break;case'prev':pause();i=Math.max(0,i-1);draw();break;case'next':pause();i=Math.min(frames.length-1,i+1);draw();break}});

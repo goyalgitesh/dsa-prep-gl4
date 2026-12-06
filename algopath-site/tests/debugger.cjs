@@ -2,7 +2,8 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
 const {chromium,webkit,devices}=require('playwright');
 const root=process.argv[2],base=process.argv[3],data=JSON.parse(fs.readFileSync(path.join(root,'debugger-traces.json'),'utf8')),manifest=JSON.parse(fs.readFileSync(path.join(root,'content-manifest.json'),'utf8'));
-assert.equal(data.examples.length,44);
+assert.equal(data.examples.length,45);
+assert.equal(data.examples.find(e=>e.id==='atlas-histogram').output,'3\n');
 for(const [id,output] of [['palindrome-center','abba\n'],['atlas-prefix-sum','3\n'],['atlas-prefix-frequency','2\n']])assert.equal(data.examples.find(e=>e.id===id).output,output);
 const ids=new Set();let events=0;
 for(const e of data.examples){assert(!ids.has(e.id));ids.add(e.id);assert(e.frames.length>1);assert.equal(e.frames.at(-1).stdout,e.output);for(const f of e.frames){assert(f.line>=1&&f.line<=e.code.trimEnd().split('\n').length,e.id);assert(f.stack.length);const objects=new Set(f.heap.map(x=>x.id));for(const v of [...f.stack.flatMap(s=>s.vars.map(x=>x[1])),...f.heap.flatMap(h=>h.items.map(x=>x[1])),...(f.return?[f.return]:[])])if(v.ref)assert(objects.has(v.ref),e.id+' '+v.ref);events++}}

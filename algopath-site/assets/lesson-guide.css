@@ -32,3 +32,18 @@
 .cv-stack-item:last-child{border-color:var(--accent)}.cv-empty{color:var(--muted)}
 .cv-equation{padding:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .cv-equation strong{font-size:18px;color:var(--ink)}
+
+/* One visual language across all teaching surfaces. */
+.cv-stage{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.cv-stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.cv-stage-head [data-phase-name]{font-weight:700;color:var(--ink)}
+.cv-stage .ap-scene{padding:12px;min-width:0}
+.cv-stage .cv-visual{border:none;background:transparent;padding:0}
+.cv-explanation{margin:12px 0;padding:12px 14px;border-inline-start:3px solid var(--accent);background:var(--soft);border-radius:7px}
+.cv-explanation .ap-note{padding:6px 0 0;background:transparent;border:0}
+.cv-state-details{font-size:13px;margin:8px 0;overflow-wrap:anywhere}
+.cv-state-details summary{cursor:pointer;color:var(--muted)}
+.cv-stage .ap-graph{max-width:100%;min-width:0}
+.cv-stage .ap-state{flex-wrap:wrap}
+.cv-stage .ap-cell{transition:background-color .18s,border-color .18s}
+@media(prefers-reduced-motion:reduce){.cv-stage .ap-cell{transition:none}}

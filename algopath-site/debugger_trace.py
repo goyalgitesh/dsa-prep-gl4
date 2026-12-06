@@ -587,6 +587,25 @@ def solve():
 print(solve())
 ''',"1\n")
 
+example("atlas-histogram","P033 · Largest histogram rectangle","Pattern Atlas",'''
+def largest_rectangle(heights):
+    stack = []  # Indices with unresolved right boundaries.
+    best = 0
+    for i in range(len(heights) + 1):
+        current = heights[i] if i < len(heights) else 0  # Virtual sentinel.
+        while stack and heights[stack[-1]] > current:
+            j = stack.pop()  # Current index fixes the right boundary.
+            left = stack[-1] if stack else -1
+            width = i - left - 1  # Exclude both boundaries.
+            area = heights[j] * width
+            best = max(best, area)
+        if i < len(heights):
+            stack.append(i)  # Right boundary still unknown.
+    return best
+
+print(largest_rectangle([2, 1, 2]))
+''',"3\n")
+
 def generate(example):
     source = example["code"]
     filename = "<algopath:" + example["id"] + ">"
