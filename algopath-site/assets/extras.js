@@ -344,6 +344,70 @@ function diagramSVG(f,id){
    for(let i=1;i<=n;i++)s+=txt(x(i-1)+w/2,170,i,'cv-tick');return wrap('fenwick',s,185,'Fenwick tree node ranges');}
  }
 
+
+ // A diagram of a fixed example is grounded in that example's authored topology.
+ const graphSpec={
+ 'bellman-ford':{nodes:['A','B','C'],edges:[[0,1,4],[0,2,5],[1,2,-3]],directed:true,positions:[[45,95],[180,25],[310,95]],row:'Distances'},
+ 'kruskal':{nodes:['A','B','C','D'],edges:[[0,1,1],[1,2,2],[0,2,3],[2,3,4]],positions:[[45,95],[125,25],[210,95],[310,95]],row:'Chosen'},
+ 'prim':{nodes:['A','B','C','D'],edges:[[0,1,1],[1,2,2],[0,2,3],[2,3,4]],positions:[[45,95],[125,25],[210,95],[310,95]],row:'Visited'},
+ 'bipartite':{nodes:['A','B','C'],edges:[[0,1],[1,2],[2,0]],positions:[[55,100],[175,25],[295,100]],row:'Colors'},
+ 'tarjan-scc':{nodes:['A','B','C','D'],edges:[[0,1],[1,2],[2,0],[2,3]],directed:true,positions:[[35,95],[110,25],[190,95],[310,95]],row:'Stack'},
+ 'bridges':{nodes:['A','B','C','D'],edges:[[0,1],[1,2],[2,0],[2,3]],positions:[[35,95],[110,25],[190,95],[310,95]],row:'Low-link'},
+ 'distance-sum-from-every-tree-node':{nodes:['0','1','2','3'],edges:[[0,1],[1,2],[1,3]],positions:[[175,22],[175,75],[80,130],[270,130]],row:'Answers'},
+ 'lowest-common-ancestor':{nodes:['3','5','1','6','2'],edges:[[0,1],[0,2],[1,3],[1,4]],tree:true,row:'Nodes'}
+ }[id];
+ if(graphSpec){
+   const r=rows.find(x=>x.label===graphSpec.row)||rows.find(x=>x.label==='Answer'),active=[];
+   if(r){
+      if(['Visited','Stack'].includes(r.label))for(const v of r.values){let i=graphSpec.nodes.indexOf(v);if(i>=0)active.push(i)}
+      else if(r.label==='Chosen')for(const v of r.values){for(const c of v.split(':')[0]){let i=graphSpec.nodes.indexOf(c);if(i>=0&&!active.includes(i))active.push(i)}}
+      else active.push(...r.hot);
+   }
+   const values= r&&['Distances','Answer','Colors','Low-link','Answers'].includes(r.label)?r.values:null;
+   const nodes=graphSpec.nodes.map((v,i)=>values?.[i]!==undefined?v+':'+values[i]:v);
+   const legend=values?'<p class="cv-caption">Node label: vertex : '+esc(r.label.toLowerCase())+'</p>':'';
+   return '<div class="cv-visual" data-concept-kind="graph-topology">'+graphHTML({...graphSpec,nodes,hot:active})+legend+'</div>';
+ }
+ if(id==='earliest-fully-connected-time'){
+   const nodes=['0','1','2','3'],r=rows.find(r=>r.label==='Active edges'),edges=(r?.values||[]).map(v=>v.split('–').map(Number));
+   return '<div class="cv-visual" data-concept-kind="dynamic-graph">'+graphHTML({nodes,edges,hot:[],positions:[[50,45],[300,45],[50,115],[300,115]]})+'<p class="cv-caption">Only currently active friendships are drawn.</p></div>';
+ }
+ if(id==='floyd-cycle'){
+   const p=[[65,48],[180,48],[325,48],[325,137]],edges=[[0,1],[1,2],[2,3],[3,1]];let s=txt(280,18,'Follow next references at different speeds','cv-label');
+   for(const [i,j] of edges){let[x,y]=p[i],[xx,yy]=p[j],len=Math.hypot(xx-x,yy-y),dx=(xx-x)/len,dy=(yy-y)/len;s+=line(x+dx*23,y+dy*23,xx-dx*23,yy-dy*23,'cv-measure')+txt(xx-dx*31,yy-dy*31,j===1&&i===3?'↖':i===2?'↓':'→','cv-value')}
+   p.forEach(([x,y],i)=>{s+='<circle cx="'+x+'" cy="'+y+'" r="21" class="cv-cell '+(state.entry===i||state.slow===i||state.fast===i?'cv-current':'')+'"/>'+txt(x,y,i,'cv-value');let labels=[];if(state.slow===i)labels.push('slow');if(state.fast===i)labels.push('fast');if(state.entry===i)labels.push('entry');if(labels.length)s+=txt(x,y+38,labels.join(' + '),'cv-tick')});
+   return wrap('linked-cycle',s,195,'Linked cycle with slow and fast pointers');
+ }
+ if(id==='two-heaps'){
+   const lower=rows.find(r=>r.label==='Lower max-heap values'),upper=rows.find(r=>r.label==='Upper min-heap values');
+   if(lower&&upper){let s=txt(140,20,'LOWER HALF · MAX ROOT','cv-label')+txt(420,20,'UPPER HALF · MIN ROOT','cv-label')+line(280,33,280,145,'cv-grid');
+   [lower,upper].forEach((r,k)=>{const x0=k*280;r.values.forEach((v,i)=>{let level=Math.floor(Math.log2(i+1)),j=i-(2**level-1),x=x0+(j+.5)*280/(2**level),y=55+level*46;if(i){const parent=(i-1)>>1,pl=Math.floor(Math.log2(parent+1)),pj=parent-(2**pl-1),px=x0+(pj+.5)*280/(2**pl),py=55+pl*46;s+=line(px,py+18,x,y-18,'cv-grid')}s+='<circle cx="'+x+'" cy="'+y+'" r="19" class="cv-cell '+(i===0?'cv-current':'')+'"/>'+txt(x,y,v,'cv-value')});if(!r.values.length)s+=txt(x0+140,68,'empty','cv-tick')});
+   s+=txt(280,167,'Median = '+state.median,'cv-value');return wrap('two-heaps',s,190,'Two heap roots and the median (halves shown sorted)');}
+ }
+ if(id==='backtracking'){
+   const r=rows.find(r=>r.label==='Current choice'),depth=state.depth;if(r&&Number.isInteger(depth)){let s=txt(280,18,'Choose or skip one element at each level','cv-label'),chars=['A','B','C'];let mask=0;for(let d=0;d<3;d++)mask=mask*2+(r.values.includes(chars[d])?0:1);
+   for(let level=0;level<=3;level++){const count=2**level;for(let j=0;j<count;j++){const x=(j+.5)*560/count,y=47+level*53,active=level<=Math.min(3,depth+1)&&j===(mask>>(3-level));if(level){const px=(Math.floor(j/2)+.5)*560/(count/2),py=y-53;s+=line(px,py+13,x,y-13,active?'cv-measure':'cv-grid')}s+='<circle cx="'+x+'" cy="'+y+'" r="13" class="cv-cell '+(active?'cv-current':'')+'"/>'+txt(x,y,level===0?'∅':j%2?'−':'+'+chars[level-1],'cv-tick')}}
+   return wrap('recursion-tree',s,232,'Subset decision tree with the current choice path');}
+ }
+ if(id==='sweep-line'){
+   const ranges=[[1,4],[2,5],[4,6]],x=v=>90+(v-1)*84;let s=txt(280,20,'Half-open meeting intervals','cv-label');
+   ranges.forEach(([l,r],i)=>{const y=47+i*38;s+=txt(40,y+10,'#'+(i+1),'cv-tick')+rect(x(l),y,x(r)-x(l),20,'cv-interval')});
+   for(let j=1;j<=6;j++)s+=line(x(j),38,x(j),165,'cv-grid')+txt(x(j),180,j,'cv-tick');
+   const events=rows.find(r=>r.label==='Events');if(events?.hot.length){let val=events.values[events.hot.at(-1)],n=Number(val.split(':')[0]);if(Number.isFinite(n))s+=line(x(n),34,x(n),166,'cv-boundary')+txt(x(n),28,'sweep','cv-tick')}
+   return wrap('sweep',s,200,'Meeting intervals and sweep position');
+ }
+ if(id==='trapping-rain-water'){
+   const a=[3,0,2,0,4],cur=rows.find(r=>r.label==='Height')?.hot||[],upto=state.answer!==undefined?3:state.water===7?3:state.water===4?2:state.water===3?1:0,w=80,x=i=>80+i*w,base=175,scale=32;let s=txt(280,18,'Water fills only the space below the limiting wall','cv-label')+line(40,base,530,base,'cv-axis');
+   a.forEach((h,i)=>{s+=rect(x(i)+2,base-h*scale,w-4,h*scale,'cv-bar '+(cur.includes(i)?'cv-current':''))+txt(x(i)+w/2,base+15,i,'cv-tick')+txt(x(i)+w/2,base-h*scale-8,h,'cv-value');if(i>=1&&i<=upto&&h<3)s+=rect(x(i)+2,base-3*scale,w-4,(3-h)*scale,'cv-water')+txt(x(i)+w/2,base-(3+h)*scale/2,3-h,'cv-value')});
+   return wrap('water',s,200,'Bar heights and accumulated trapped water','<div class="cv-equation">Water counted: <strong>'+esc(state.answer??state.water??0)+'</strong></div>');
+ }
+ if(id==='two-sequence-dp'||id==='floyd-warshall'){
+   const n=rows[0]?.values.length;if(n&&rows.every(r=>r.values.length===n)){const w=65,x=280-n*w/2;let s=txt(280,18,id==='two-sequence-dp'?'LCS prefix states':'Shortest distance matrix','cv-label');
+   rows.forEach((r,i)=>{s+=txt(x-23,53+i*40,r.label==='Empty'?'∅':r.label,'cv-tick');r.values.forEach((v,j)=>{s+=rect(x+j*w,34+i*40,w-4,36,'cv-cell '+(r.hot.includes(j)?'cv-current':''))+txt(x+(j+.5)*w-2,52+i*40,v,'cv-value')})});
+   for(let j=0;j<n;j++)s+=txt(x+(j+.5)*w-2,27,id==='two-sequence-dp'?['∅','a','c'][j]:['A','B','C'][j],'cv-tick');
+   return wrap('dp-table',s,50+rows.length*40,'Matrix of prefix or distance states');}
+ }
+
  const st=rows.find(r=>/^(Stack|Stack indices|Monotone stack|Stack \(bottom → top\))$/i.test(r.label));
  if(st){const h=34,x=190,w=180;let s=txt(280,20,'Top of stack','cv-label');st.values.slice().reverse().forEach((v,i)=>{s+=rect(x,35+i*h,w,h-4,'cv-cell '+(i===0?'cv-current':''))+txt(x+w/2,55+i*h,v,'cv-value')});if(!st.values.length)s+=txt(280,60,'Empty','cv-tick');return '<div class="cv-visual" data-concept-kind="stack">'+svg(s,Math.max(90,50+st.values.length*h),'Stack shown vertically with top at the top')+'</div>';}
  return '';
