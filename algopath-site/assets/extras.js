@@ -98,7 +98,7 @@ add(1,'sliding-window','Sliding window · fixed size','Slide a window of length 
 });
 add(1,'variable-window','Sliding window · longest valid substring','Find the longest substring without repeating characters; shrink only when invalid.','Time O(n) · space O(alphabet)',['Expand','Shrink if duplicate','Update best'],()=>{
   let a=[...'abcaeb'],seen=new Set(),l=0,best=0,f=[];
-  a.forEach((x,r)=>{f.push(frame(0,'Try adding '+x+'.',[row('String',a,seq(r-l+1).map(i=>l+i))],{left:l,right:r}));while(seen.has(x)){let removed=a[l];seen.delete(removed);l++;f.push(frame(1,'Remove '+removed+' from the left to restore uniqueness.',[row('String',a,seq(r-l+1).map(i=>l+i))],{left:l,right:r}))}seen.add(x);best=Math.max(best,r-l+1);f.push(frame(2,'Window is valid. Best length = '+best+'.',[row('String',a,seq(r-l+1).map(i=>l+i))],{best,window:[...seen].join('')}))});return f
+  a.forEach((x,r)=>{f.push(frame(0,'Try adding '+x+'.',[row('String',a,seq(r-l+1).map(i=>l+i))],{left:l,right:r,best}));while(seen.has(x)){let removed=a[l];seen.delete(removed);l++;f.push(frame(1,'Remove '+removed+' from the left to restore uniqueness.',[row('String',a,seq(r-l+1).map(i=>l+i))],{left:l,right:r,best}))}seen.add(x);best=Math.max(best,r-l+1);f.push(frame(2,'Window is valid. Best length = '+best+'.',[row('String',a,seq(r-l+1).map(i=>l+i))],{left:l,right:r,best,window:a.slice(l,r+1).join('')}))});return f
 });
 add(1,'matrix','Matrix · spiral traversal','Visit the perimeter, then shrink the four boundaries.','Time O(mn) · auxiliary space O(1), excluding output',['Top row','Right column','Bottom row','Left column'],()=>{
   let a=[[1,2,3],[4,5,6],[7,8,9]],out=[],seen=new Set(),f=[];
@@ -118,7 +118,7 @@ add(4,'linked-lists','Linked list · reverse pointers','Save the next node befor
 });
 add(4,'monotonic-stack','Monotonic stack · next greater element','Pop smaller pending elements when a greater value appears.','Time O(n) · space O(n)',['Inspect','Pop smaller','Push index'],()=>{
   let a=[2,1,4,3],s=[],ans=Array(a.length).fill(-1),f=[];
-  a.forEach((v,i)=>{while(s.length&&a[s.at(-1)]<v){let j=s.pop();ans[j]=v;f.push(frame(1,'Pop index '+j+': next greater is '+v+'.',[row('Input',a,[i,j]),row('Stack indices',[...s]),row('Answers',[...ans],[j])]))}s.push(i);f.push(frame(2,'Push index '+i+'; stack values remain non-increasing.',[row('Input',a,[i]),row('Stack indices',[...s]),row('Answers',[...ans])]))});f.push(frame(0,'Remaining indices have no greater element to the right.',[row('Input',a),row('Answers',ans)],{answer:ans.join(', ')}));return f
+  a.forEach((v,i)=>{while(s.length&&a[s.at(-1)]<v){let j=s.pop();ans[j]=v;f.push(frame(1,'Pop index '+j+': next greater is '+v+'.',[row('Input',a,[i,j]),row('Stack indices',[...s]),row('Answers',[...ans],[j])]))}s.push(i);f.push(frame(2,'Push index '+i+'; stack values remain non-increasing.',[row('Input',a,[i]),row('Stack indices',[...s]),row('Answers',[...ans])]))});f.push(frame(0,'Remaining indices have no greater element to the right.',[row('Input',a),row('Stack indices',[...s]),row('Answers',ans)],{answer:ans.join(', ')}));return f
 });
 add(4,'stack','Stack · valid parentheses','Push opening brackets, pop matching closing brackets.','Time O(n) · space O(n)',['Read','Push','Match / pop','Check empty'],()=>{
   let a=[...'([]){}'],s=[],f=[],pairs={')':'(',']':'[','}':'{'};
@@ -293,6 +293,29 @@ function diagramSVG(f,id){
    if(id==='variable-window'){let counts={};if(l!==undefined)for(let i=l;i<=r;i++)counts[a.values[i]]=(counts[a.values[i]]||0)+1;let keys=Object.keys(counts),q=arr(keys.map(k=>k+': '+counts[k]),174,keys.flatMap((k,i)=>counts[k]>1?[i]:[]),80);s+=txt(280,159,'Window character counts','cv-label')+q.s+txt(280,228,Object.values(counts).some(v=>v>1)?'Duplicate → shrink left':'Unique → valid window','cv-value');return wrap2('window',s,247,'Window and its frequency constraint',st.best!==undefined?'Best length so far: '+st.best:'Check the active range before recording a best length.')}
    if(id==='sliding-window'){s+=txt(280,156,'Sum = '+st.sum+' · Best = '+st.best,'cv-value');return wrap2('window',s,181,'Window boundaries and running sum',f.note)}
    return wrap2('pointers',s,180,'Endpoint pointers and target comparison',f.note);
+ }
+ }
+
+
+ {const get=n=>f.rows.find(r=>r.label===n);
+ const arrow2=(x,y,xx,yy)=>{let dx=xx-x,dy=yy-y,n=Math.hypot(dx,dy)||1,u=dx/n,v=dy/n;return line(x,y,xx,yy,'cv-measure')+'<path d="M '+(xx-u*7-v*4)+' '+(yy-v*7+u*4)+' L '+xx+' '+yy+' L '+(xx-u*7+v*4)+' '+(yy-v*7-u*4)+'" class="cv-measure"/>'};
+ const wrap3=(kind,s,h,label,detail='')=>'<div class="cv-visual" data-concept-kind="'+kind+'">'+svg(s,h,label)+(detail?'<div class="cv-equation">'+esc(detail)+'</div>':'')+'</div>';
+ if(id==='grid-dp'||id==='two-sequence-dp'||id==='floyd-warshall'){
+   const r=f.rows.filter(x=>id==='grid-dp'?/^Row /.test(x.label):true),n=r[0].values.length,w=83,h=61,x=(560-n*w)/2,y=65,c=(i,j)=>[x+(j+.5)*w,y+(i+.5)*h];
+   let cur=null,src=[],formula='',s=txt(280,18,id==='grid-dp'?'Count paths into each cell':id==='two-sequence-dp'?'Compare the two prefix endings':'Allow an additional intermediate vertex','cv-label');
+   if(id==='grid-dp'){let i=r.findIndex(x=>x.hot.length),j=r[i].hot[0];cur=[i,j];if(i)src.push([i-1,j]);if(j)src.push([i,j-1]);formula=i===0&&j===0?'Start cell = 1 path':'dp['+i+']['+j+'] = '+(i?r[i-1].values[j]:'0')+' + '+(j?r[i].values[j-1]:'0')+' = '+r[i].values[j];}
+   if(id==='two-sequence-dp'){let {i,j}=f.state;cur=[i,j];let match='abc'[i-1]==='ac'[j-1];src=match?[[i-1,j-1]]:[[i-1,j],[i,j-1]];formula=match?'Match '+ 'abc'[i-1]+': '+r[i-1].values[j-1]+' + 1 = '+r[i].values[j]:'Mismatch '+ 'abc'[i-1]+' vs '+'ac'[j-1]+': max('+r[i-1].values[j]+', '+r[i].values[j-1]+') = '+r[i].values[j];}
+   if(id==='floyd-warshall'&&f.phase>0){cur=[0,2];src=[[0,1],[1,2]];formula='A→B→C costs 3 + 2 = 5; compare with direct cost 10. '+(f.phase===2?'Store 5.':'Next: store the smaller cost.');}
+   for(let j=0;j<n;j++)s+=txt(c(0,j)[0],49,id==='two-sequence-dp'?['∅','a','c'][j]:id==='floyd-warshall'?['A','B','C'][j]:j,'cv-tick');
+   r.forEach((row,i)=>{s+=txt(x-24,c(i,0)[1],row.label==='Empty'?'∅':id==='grid-dp'?i:row.label,'cv-value');row.values.forEach((val,j)=>{let [xx,yy]=c(i,j),active=cur?.[0]===i&&cur?.[1]===j,dep=src.some(([a,b])=>a===i&&b===j),future=cur&&id!=='floyd-warshall'&&(i>cur[0]||i===cur[0]&&j>cur[1])&&i>=(id==='two-sequence-dp'?1:0)&&j>=(id==='two-sequence-dp'?1:0);s+=rect(xx-w/2+5,yy-h/2+5,w-10,h-10,'cv-cell '+(active?'cv-current':dep?'cv-best':future?'cv-discard':''))+txt(xx,yy,future?'·':val,'cv-value')})});
+   if(cur)for(const q of src){let [a,b]=c(...q),[xx,yy]=c(...cur),dx=xx-a,dy=yy-b,len=Math.hypot(dx,dy)||1;s+=arrow2(a+dx/len*24,b+dy/len*24,xx-dx/len*24,yy-dy/len*24)}
+   return wrap3(id==='grid-dp'?'matrix':'dp-table',s,y+r.length*h+12,'DP dependency cells, arrows and active destination',formula||'Initial direct-edge distances.');
+ }
+ if(id==='kruskal'||id==='prim'||id==='bipartite'||id==='bridges'){
+   let bip=id==='bipartite',bridge=id==='bridges',nodes=bip?['A','B','C']:['A','B','C','D'],pts=bip?[[100,135],[280,45],[460,135]]:[[65,130],[205,45],[345,130],[495,130]],edges=bip?[[0,1],[1,2],[2,0]]:bridge?[[0,1],[1,2],[2,0],[2,3]]:[[0,1,1],[1,2,2],[0,2,3],[2,3,4]],chosen=(get('Chosen')?.values||[]).map(x=>x.split(':')[0]),front=(get('Frontier')?.values||[]).map(x=>x.split(':')[0]),colors=get('Colors')?.values||[],vis=get('Visited')?.values||[],s=txt(280,18,bip?'Adjacent nodes must have opposite colors':bridge?'A bridge is the only connection to a subtree':'Keep accepted edges visible throughout','cv-label');
+   for(const [a,b,w] of edges){let [x,y]=pts[a],[xx,yy]=pts[b],key=nodes[a]+nodes[b],accepted=chosen.includes(key)||chosen.includes(key[1]+key[0]),conflict=bip&&f.state.answer===false&&colors[a]===colors[b],cut=bridge&&get('Bridge')&&a===2&&b===3,skip=id==='kruskal'&&f.note.startsWith('AC connects')&&key==='AC',frontier=front.includes(key);s+=line(x,y,xx,yy,accepted?'cv-edge-accepted':conflict||cut||skip?'cv-edge-rejected':frontier?'cv-edge-frontier':'cv-grid');if(w!==undefined)s+=txt((x+xx)/2,(y+yy)/2-12,w,'cv-value');if(conflict||cut||skip)s+=txt((x+xx)/2,(y+yy)/2+14,conflict?'conflict':cut?'bridge':'skip','cv-tick')}
+   nodes.forEach((n,i)=>{let [x,y]=pts[i],col=colors[i],label=col&&col!=='?'?n+' '+col:n,style=col==='red'?'cv-node-red':col==='blue'?'cv-node-blue':vis.includes(n)?'cv-best':'';s+='<circle cx="'+x+'" cy="'+y+'" r="24" class="cv-cell '+style+'"/>'+txt(x,y,n,'cv-value');if(col)s+=txt(x,y+35,col,'cv-tick');const low=get('Low-link')?.values[i],disc=get('Discovery')?.values[i];if(low!==undefined||disc!==undefined)s+=txt(x,y+36,low!==undefined?'low='+low:'disc='+disc,'cv-tick')});
+   return wrap3('graph-topology',s,190,bip?'Two-color graph and conflicting edge':bridge?'Bridge and low-link graph':'Minimum spanning tree with selected and frontier edges',bip?'Same-color edge is invalid.':bridge?f.note:'Solid teal = accepted; dashed blue = frontier; red = rejected. Weight: '+(f.state.answer??f.state.weight??0));
  }
  }
 

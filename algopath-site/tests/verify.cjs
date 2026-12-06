@@ -14,6 +14,8 @@ for(const file of ['pattern-data.js','lesson-guide.js'])vm.runInContext(fs.readF
 assert.equal(ctx.window.AlgoPathPatternData.patterns.length,110);
 for(const p of ctx.window.AlgoPathPatternData.patterns){const id=ctx.window.AlgoPathLessons.visual[p.id];assert(ids.has(id),'Missing exact concept mapping: '+p.id);const example=E.examples.find(d=>d.id===id);assert(example.make().every(f=>E.diagramSVG(f,id)||f.graph),p.id);}
 assert.equal(Object.keys(E.teaching).length,E.examples.length);
+const deque=E.examples.find(d=>d.id==='sliding-window-maximum').make();for(const fr of deque){assert(fr.rows.some(r=>r.label==='Output'));assert(Number.isInteger(fr.state.left)&&Number.isInteger(fr.state.right));}assert.equal(deque.at(-1).rows.find(r=>r.label==='Output').values.join(','),'3,3,5,5,6,7');
+assert(E.examples.find(d=>d.id==='monotonic-stack').make().at(-1).rows.some(r=>r.label==='Stack indices'&&r.values.join(',')==='2,3'));
 for(let i=1;i<=12;i++)for(const q of E.questions(i))assert(ids.has(q[1]),q[1]);
 let count=0,exact=0,related=0,overview=0,concept=0;
 for(const f of manifest.files){assert(!f.path.split('/').some(p=>p.toLowerCase()==='.ds_store'),'macOS metadata leaked into manifest: '+f.path);const b=fs.readFileSync(path.join(dir,f.url));assert.equal(b.length,f.size,f.path);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),f.sha256,f.path);count++;if(/\/04-practice\/problems\/day\d+.*\.(cpp|java|py)$/.test(f.path)||/\/02-concepts\/step\d+.*\.md$/.test(f.path)){let m=E.match(f.path);assert(m&&ids.has(m.id),f.path);if(m.kind==='exact')exact++;else if(m.kind==='related')related++;else if(m.kind==='overview')overview++;else concept++}}
