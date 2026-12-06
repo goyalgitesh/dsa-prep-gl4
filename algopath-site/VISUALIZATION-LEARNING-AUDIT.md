@@ -129,3 +129,5 @@ Each lab has a separately written invariant shown next to its diagram. This sour
 | compute-turnstile-crossing-times | Serve FIFO within each direction; previous-second direction determines priority. | No waiting people: jump to t=5 and reset idle priority. Person 3 crosses. |
 | largest-single-color-rectangle | Consecutive same-color column heights convert each row into a histogram. | Last row has no A. Repeat for B and C; neither exceeds 4. |
 | minimize-max-height-grid-path | Path cost extends by max(previous cost, next height), not by addition. | Destination height 7 itself forces lower bound 7. Route through 1,2,3 reaches it with cost 7. |
+
+| three-way-partition | Maintain four labeled regions and recheck the scan pointer after right-side swaps. | Empty unknown region implies sorted output. |
