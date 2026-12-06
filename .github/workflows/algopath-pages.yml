@@ -37,6 +37,8 @@ jobs:
           cat "$RUNNER_TEMP/algopath-pages/coverage-audit.json"
       - name: Validate all source assets and visual traces
         run: node algopath-site/tests/verify.cjs "$RUNNER_TEMP/algopath-pages"
+      - name: Compile and validate curated reference solutions
+        run: python3 algopath-site/tests/reference_solutions.py "$RUNNER_TEMP/algopath-pages"
       - name: Browser smoke tests
         run: |
           npm install --prefix "$RUNNER_TEMP/algopath-test" --no-audit --no-fund playwright@1.51.1

@@ -55,3 +55,10 @@ Run build, content checks, all existing regressions and new candidate-workspace 
 
 ## Definition of done for future releases
 A learner can explain the invariant, implement from scratch, dry-run adversarial cases, state complexity, and adapt to a changed constraint. Reading a page or self-rating a mock does not establish interview readiness or a hiring probability. Every new exercise should have a reviewed statement, explicit source status, independently tested reference implementation per supported language, complexity, edge cases, follow-up, and trace. Maintain the register until remaining manual verification and deeper technical work are complete.
+
+## Follow-up release: integrated study workflow
+
+- The first candidate release failed its browser assertion for the assisted-outcome option; deployment was skipped. The test now requires the independent option to be absent after revealing a hint; the save guard also rejects an independent assisted rating.
+- Build logs identified 329/339 explicit starter files and 336/339 extracted statements. Added four separate reference implementations per language (12 files total), without overwriting starter exercises. The release gate compiles/runs each implementation against independent oracles. Remaining starters without curated references: 317/339. This is a first reference tranche, not a complete solution bank.
+- Home now shows an actionable next session; pattern detail pages contain recall, prerequisite suggestions, and blind exercise links. Review includes structured mistake categories and recurring gaps. Mock code drafts survive a tab reload via session storage, subject to browser storage availability. Reference/source navigation marks an active attempt assisted.
+- Every feature is still subject to the replacement workflow; exhaustive technical review, accessibility and real-device profiling remain open.

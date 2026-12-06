@@ -69,6 +69,12 @@ def index(root):
                 title,insight=clean(vals[p]),clean(vals[q])
                 if not title or not insight or title=='—' or len(title)>220:continue
                 out.append({'title':title,'insight':insight[:700],'path':path,'section':heading,'anchor':anchor})
+    refs={f['path'] for f in manifest['files'] if '/04-practice/reference-solutions/' in f['path']}
+    for item in practice:
+        path=item['path']
+        name=re.sub(r'^\d+-','',Path(path).name)
+        ref=path.split('/04-practice/')[0]+'/04-practice/reference-solutions/'+name
+        if ref in refs: item['referencePath']=ref
     result={'practice':practice,'sourceRows':out,'headings':headings}
     (root/'pattern-source-index.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('Pattern source index: %d practice files, %d explicit problem/pattern rows.'%(len(practice),len(out)))
