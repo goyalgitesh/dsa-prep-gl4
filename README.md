@@ -23,3 +23,7 @@ All three folders have the same layout, step-by-step order and file names:
 ```
 00-start-here → 03-language-guide → 01-study-plans → 02-concepts (step01..step12) → 04-practice → 05-revision
 ```
+
+## Public curriculum
+
+Choose the [30-day curriculum](gl4/google-interview-prep-cpp/01-study-plans/STUDY-PLAN-30-DAYS.md), [14-day review](gl4/google-interview-prep-cpp/01-study-plans/STUDY-PLAN-2-WEEKS.md), [7-day revision](gl4/google-interview-prep-cpp/01-study-plans/EXECUTION-PREP-7-DAY.md), or [1-day readiness plan](gl4/google-interview-prep-cpp/00-start-here/INTERVIEW-DAY-PLAN.md). All are available in each language. AlgoPath excludes session material, raw interview accounts, archives, and obsolete dated plans from its published curriculum. This is independent educational material, not official Google guidance.

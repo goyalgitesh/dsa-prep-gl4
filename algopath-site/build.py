@@ -5,6 +5,7 @@ Only Python's standard library is required. The output can be deployed to any st
 import sys
 import argparse, base64, hashlib, json, re, shutil, subprocess, tempfile, zipfile
 from pathlib import Path, PurePosixPath
+from curriculum_policy import public_path, clean_markdown, PRIVATE_TEXT
 
 HERE = Path(__file__).resolve().parent
 REPO = 'https://github.com/goyalgitesh/dsa-prep-gl4.git'
@@ -54,10 +55,11 @@ def build(source, output, exclude=()):
     practice_payloads = {}
     excluded = []
     seen = set()
+    audit_text = {'scanned':0,'refined':0,'removed_blocks':0,'remaining_flags':0}
     for name, data in files(source):
         if not name or '.git' in PurePosixPath(name).parts:
             continue
-        if is_metadata(name):
+        if not public_path(name) or is_metadata(name):
             excluded.append(name)
             continue
         if any(name == prefix.rstrip("/") or name.startswith(prefix.rstrip("/") + "/") for prefix in exclude):
@@ -66,6 +68,19 @@ def build(source, output, exclude=()):
         if name in seen:
             raise ValueError(f'Duplicate source path: {name}')
         seen.add(name)
+        if re.search(r'\.(md|txt|cpp|cc|c|h|hpp|java|py|sh|json|csv|tsv|yaml|yml|js|ts|xml|html|css|rst|toml|ini)$',name,re.I):
+            text=data.decode('utf-8',errors='replace')
+            audit_text['scanned']+=1
+            if name.lower().endswith('.md'):
+                cleaned,removed=clean_markdown(text)
+                if cleaned!=text:
+                    data=cleaned.encode('utf-8')
+                    audit_text['refined']+=1
+                    audit_text['removed_blocks']+=removed
+                text=cleaned
+            if PRIVATE_TEXT.search(text):
+                audit_text['remaining_flags']+=1
+                print('Editorial review flag:',name)
         digest = hashlib.sha256(data).hexdigest()
         filename = digest + '.bin'
         if not (content / filename).exists():
@@ -107,11 +122,12 @@ def build(source, output, exclude=()):
     (output/'index.html').write_text(page.replace('</head>','<script type="application/json" id="apEmbeddedBundle">'+bootstrap+'</script></head>',1),encoding='utf-8')
     print(f'Embedded {len(practice_payloads)} practice payloads; published {len(manifest)} source entries.')
     subprocess.run([sys.executable, str(HERE/'pattern_index.py'), str(output)], check=True)
+    (output/'assets/public-pattern-index.js').write_text('window.AlgoPathPublicIndex='+ (output/'pattern-source-index.json').read_text(encoding='utf-8')+';\n',encoding='utf-8')
     subprocess.run(['node', str(HERE/'generate-lessons.cjs'), str(output)], check=True)
     (output/'.nojekyll').touch()
     counts={l:sum(e['path'].startswith(f'gl4/google-interview-prep-{l}/') for e in manifest) for l in LANGS}
     counts['shared']=len(manifest)-sum(counts.values())
-    audit={'total_files':len(manifest),'counts':counts,'total_source_bytes':sum(e['size'] for e in manifest),'verified_sha256':True,'source_commit':commit,'excluded_deployment_files':sorted(excluded)}
+    audit={'total_files':len(manifest),'counts':counts,'total_source_bytes':sum(e['size'] for e in manifest),'verified_sha256':True,'source_commit':commit,'excluded_deployment_file_count':len(excluded),'curriculum_audit':audit_text}
     (output/'coverage-audit.json').write_text(json.dumps(audit,indent=2),encoding='utf-8')
     print(json.dumps(audit,indent=2));print('Website:',output/'index.html')
 

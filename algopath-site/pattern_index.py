@@ -47,7 +47,7 @@ def index(root):
             if '|' not in l or i+1>=len(lines) or not re.match(r'^\s*\|?\s*:?-{2,}',lines[i+1]):i+=1;continue
             hdr=[clean(x).lower() for x in cells(l)]
             p=next((j for j,x in enumerate(hdr) if re.match(r'^(problem(?:s|\s+name|\s*/.*)?|question|leetcode problem|lc problem|title)$',x)),None)
-            q=next((j for j,x in enumerate(hdr) if re.search(r'pattern|key insight|approach|technique|variant|solution idea',x)),None)
+            q=next((j for j,x in enumerate(hdr) if re.search(r'pattern|key insight|approach|technique|variant|solution idea|^why$|^edit$|^delta$',x)),None)
             if p is None or q is None or p==q:i+=1;continue
             i+=2
             while i<len(lines) and lines[i].lstrip().startswith('|'):

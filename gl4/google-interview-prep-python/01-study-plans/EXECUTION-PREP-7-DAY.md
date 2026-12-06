@@ -1,248 +1,107 @@
-# EXECUTION PREP — 7-Day Google L4 DSA Screen
+# 7-day focused Google L4 revision
 
-> **You are not missing knowledge.** Your repo already has the templates, the bug
-> patterns, the complexity tables, and the 300-problem map. This week is about
-> **execution under pressure** — turning recognition into confident reconstruction.
->
-> Companion docs: `ULTIMATE-REVISION.md` (templates), `INTERVIEW-DAY-PLAN.md`
-> (7 bug patterns + pre-submit checklist), `PROBLEM-MAPPING.md` (problem→pattern),
-> `STUDY-PLAN-2-WEEKS.md` (topic plan). This file does NOT repeat those — it adds
-> the missing layer: the *process* that makes existing knowledge fire on the day.
+**Language:** Python 3.10+. Budget 3–5 hours/day. Use if basic DSA is already familiar; choose the 30-day route for learning from scratch.
 
----
+Independent study content, not an official Google question list or a guarantee of selection. Stick to one language. Mastery means explaining an invariant, implementing it without notes and adapting it to a new constraint.
 
-## The diagnosis (read once)
+## Daily workflow
 
-Every symptom you reported is the same root cause wearing different costumes:
+- **15 min recall:** reconstruct one prior invariant and template from memory.
+- **30–45 min learn:** read the core pattern guide, dry-run its example, and explain the invariant. Skim additional variations; do not force mastery of every advanced topic today.
+- **90–120 min solve:** work on the named anchor and repository exercise before revealing their guides. Clarify constraints, state a brute-force baseline, justify the optimization, then code. Optional problem only if time permits.
+- **20–30 min review:** run normal, boundary and adversarial cases; record the cause of any failure. Reattempt weak problems after 1, 3 and 7 days.
 
-**Your study method built *recognition*, not *reconstruction*** — and under interview
-stress the deliberate steps get evicted from working memory.
+## Day 1 — Arrays and scan invariants and related families
 
-- **"2nd solve feels half-hearted"** → fluency illusion (Bjork). Re-reading *feels*
-  like mastery but only builds recognition. Confidence comes from re-deriving cold.
-- **"Can't do edge cases/pseudocode first"** → under stress, attention narrows and
-  your brain fires its most over-learned action: *typing*. Willpower can't beat it.
-- **"One map or two? Big statements overwhelm"** → working memory holds ~4 chunks
-  (Cowan). Nothing written down = deciding by gut against a moving target.
-- **"Can't trace manually"** → hand-tracing is running a CPU in a 4-slot buffer. It
-  overflows, so you guess. Fix = put the simulation on paper.
-- **"45 minutes"** → one vague threat competing with the problem for working memory.
+**Review:** [P001 Prefix sums & split balance](#patterns/P001) · [P006 Two pointers & sorted merge](#patterns/P006) · [P007 Read/write pointer & partition](#patterns/P007) · [P011 Kadane & running extrema](#patterns/P011) · [P093 Run-length / contiguous run counting](#patterns/P093) · [P002 Prefix state + hash map](#patterns/P002) · [P012 Prefix remainder / parity / XOR](#patterns/P012) · [P015 Keyed best prefix state](#patterns/P015) · [P097 Prefix/suffix minima & monotone feasibility](#patterns/P097) · [P102 Noncontiguous prefix/suffix inversion](#patterns/P102) · [P003 Fixed sliding window](#patterns/P003) · [P004 Variable sliding window](#patterns/P004) · [P005 Exactly K via at-most](#patterns/P005) · [P034 Monotonic deque](#patterns/P034) · [P013 Hash membership, frequencies & signatures](#patterns/P013) · [P014 Complement lookup & pair counting](#patterns/P014) · [P094 Frequency + greedy multiset consumption](#patterns/P094) · [P100 String ordering / canonicalization](#patterns/P100) · [P008 Difference array & range addition](#patterns/P008) · [P009 Matrix traversal & in-place encoding](#patterns/P009) · [P010 2D prefix sums](#patterns/P010) · [P092 Reverse range painting](#patterns/P092).
 
-The fixes below are **mechanical, not heroic**. They offload the work onto the page
-and onto over-learned cues, so panic has nowhere to live.
+**Code:**
+- [LC 303 — range sum query immutable](https://leetcode.com/problems/range-sum-query-immutable/)
+- [Count subarrays target sum](../04-practice/problems/day2-subarrays-hashing-topk/01-count-subarrays-target-sum.py)
+- [Shortest subarray k distinct](../04-practice/problems/day11-heaps-kway-sliding-window/03-shortest-subarray-k-distinct.py)
 
----
+**Optional:** [Split gold chain fairly](../04-practice/problems/day1-arrays-prefix-sums/02-split-gold-chain-fairly.py).
 
-## FIX 1 — "2nd solve feels half-hearted" → Blank-page recall + justify-the-invariant
+**Checkpoint:** Reconstruct one template from each core family. On Day 7 do one 45-minute unseen mock, then correct errors.
 
-**Stop reviewing. Start retrieving.**
+## Day 2 — String matching and related families
 
-- **Never re-read a solution to "refresh."** Cover it. Re-solve cold, on a timer, no
-  peeking until genuinely stuck. The difficulty IS the mechanism (retrieval practice).
-- **Before coding any seen problem, state the loop/recursion INVARIANT + one sentence
-  of WHY it's correct — out loud, without looking.** Example:
-  > *"Invariant: everything in `[0, write)` is valid; `read` scans ahead. Correct
-  > because each element is examined once and only valid ones advance `write`."*
+**Review:** [P023 KMP & prefix-function matching](#patterns/P023) · [P024 Z algorithm](#patterns/P024) · [P025 Rolling hash](#patterns/P025) · [P108 Streaming pattern matching](#patterns/P108) · [P026 Parsing & string simulation](#patterns/P026) · [P027 Wildcard matching](#patterns/P027) · [P028 Palindrome / center expansion](#patterns/P028) · [P029 Linked list rewiring](#patterns/P029) · [P030 Fast/slow pointers & cycle](#patterns/P030) · [P031 Stack & nesting / collision](#patterns/P031) · [P032 Monotonic stack](#patterns/P032) · [P033 Histogram & contribution counting](#patterns/P033) · [P101 Greedy monotone stack with budget](#patterns/P101).
 
-  If you can say *why*, the solve becomes reconstruction, not recital — and the
-  hollow feeling disappears.
-- **Insight Log:** one sentence per problem capturing the *aha*, never the code.
-  > *"subarray-sum-k → prefix[i]=prefix[j]−k, so count earlier prefixes; seed count[0]=1."*
+**Code:**
+- [LC 28 — find the index of the first occurrence in a string](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/)
+- [Decompress nested repeats](../04-practice/problems/day7-strings-backtracking-mixed/01-decompress-nested-repeats.py)
+- [Linked list odd or even length](../04-practice/problems/day8-trees-linkedlists/02-linked-list-odd-or-even-length.py)
 
-  You memorize the *lever*, not the lines.
-- **Predict-then-check:** before each re-solve, predict "clean / shaky / fail." After,
-  compare. Trains accurate self-assessment so confidence becomes evidence, not a feeling.
+**Optional:** [Detect remove matched words stream](../04-practice/problems/day6-design-data-structures/02-detect-remove-matched-words-stream.py).
 
-> **Red-flag rule:** if a problem *feels too easy* on review, that's the fluency
-> illusion — re-solve it cold and timed. Easy-feeling is a warning, not a green light.
+**Checkpoint:** Reconstruct one template from each core family. On Day 7 do one 45-minute unseen mock, then correct errors.
 
----
+## Day 3 — Binary search and monotone answers and related families
 
-## FIX 2 — "Can't plan before coding" → The hands-off launch ritual
+**Review:** [P035 Binary search on sorted order](#patterns/P035) · [P036 Binary search on answer](#patterns/P036) · [P037 Partition / rotated / peak search](#patterns/P037) · [P038 Merge intervals & interval union](#patterns/P038) · [P039 Sweep line & active count](#patterns/P039) · [P040 Greedy earliest finish / coverage](#patterns/P040) · [P043 Greedy scan / exchange](#patterns/P043) · [P095 Weighted interval scheduling](#patterns/P095) · [P041 Resource assignment with heaps](#patterns/P041) · [P042 Geometry sweep / area partition](#patterns/P042) · [P044 Top K & bounded heap](#patterns/P044) · [P045 K-way merge / best-first frontier](#patterns/P045) · [P046 Two heaps / balanced halves](#patterns/P046) · [P048 Quickselect / bucket ranking](#patterns/P048) · [P099 Compressed sorted runs & rank merge](#patterns/P099) · [P047 Sliding rank aggregate](#patterns/P047) · [P021 Rolling time window / counter](#patterns/P021) · [P022 Ordered indexes & multi-index design](#patterns/P022).
 
-**The cue (the whole trick):** the instant the interviewer stops talking, **your hands
-leave the keyboard and stay in your lap until you've said the green-light sentence.**
-The physical hands-off move beats the type-first reflex.
+**Code:**
+- [LC 704 — binary search](https://leetcode.com/problems/binary-search/)
+- [Min rooms needed](../04-practice/problems/day3-intervals-sweep-line/01-min-rooms-needed.py)
+- [Assign meetings to rooms with delays](../04-practice/problems/day3-intervals-sweep-line/08-assign-meetings-to-rooms-with-delays.py)
 
-**Run this OUT LOUD, every problem** (it doubles as communication credit):
+**Optional:** [Median of merged rle arrays](../04-practice/problems/day11-heaps-kway-sliding-window/06-median-of-merged-rle-arrays.py).
 
-| Step | Say / do |
-|---|---|
-| **R** estate | "Let me confirm: I'm given ___, I return ___. Right?" |
-| **E** xample | Write one concrete input→output, then one tricky one |
-| **C** ontract | Signature + each structure: *"a map keyed on X storing Y, because I need ___"* |
-| **A** pproach + O() | "Brute force is ___ at O(_). Better: ___, O(time)/O(space). Sound right before I code?" |
-| **P** seudocode | 5–9 **numbered comment lines** in the editor |
-| **E** dge cases | Walk the taxonomy below aloud; write `// EDGE:` for live ones |
-| **S** tart | "I'm going to start coding now — stop me if the approach looks wrong." |
+**Checkpoint:** Reconstruct one template from each core family. On Day 7 do one 45-minute unseen mock, then correct errors.
 
-Then **code underneath each numbered comment** — the pseudocode scaffolds the
-solution, so you never re-derive the plan.
+## Day 4 — Backtracking and generation and related families
 
-**Edge-case taxonomy — recall it, don't invent it.** Walk all 9 every time; most
-problems light up only 3–4:
+**Review:** [P049 Backtracking subsets / permutations](#patterns/P049) · [P050 Path-local DFS / word search](#patterns/P050) · [P105 Combinatorial generation / pruning](#patterns/P105) · [P053 Tree traversal & level BFS](#patterns/P053) · [P054 Ancestor paths / LCA](#patterns/P054) · [P060 Binary lifting / tree queries](#patterns/P060) · [P107 Tree/graph validation](#patterns/P107) · [P055 Tree DP & rerooting](#patterns/P055) · [P056 Trie & prefix ranking](#patterns/P056) · [P057 Segment tree & lazy updates](#patterns/P057) · [P058 Fenwick tree / order statistics](#patterns/P058) · [P059 Balanced ordered set / multiset](#patterns/P059) · [P098 Matrix histogram reduction](#patterns/P098).
 
-> **empty (size 0) · single element · duplicates/all-same · overflow/negatives ·
-> sorted/reverse/unsorted · cycles/self-reference · boundaries (first/last, lo==hi,
-> target at min/max) · no valid answer (return −1/{}/"") · one huge value at the limit**
+**Code:**
+- [LC 79 — word search](https://leetcode.com/problems/word-search/)
+- [Right side view binary tree](../04-practice/problems/day8-trees-linkedlists/05-right-side-view-binary-tree.py)
+- [Distance sum from every tree node](../04-practice/problems/day8-trees-linkedlists/04-distance-sum-from-every-tree-node.py)
 
-> **Pitfall:** doing the ritual on *hard* problems only. The cue over-learns only if
-> it fires **every** time — easy ones included.
+**Optional:** [Next closest time](../04-practice/problems/day7-strings-backtracking-mixed/07-next-closest-time.py).
 
----
+**Checkpoint:** Reconstruct one template from each core family. On Day 7 do one 45-minute unseen mock, then correct errors.
 
-## FIX 3 — "One map or two? Big statements overwhelm" → Shrink, then derive state
+## Day 5 — Graph traversal and related families
 
-**Move 1 — Shrink the statement (~90s, write as comments):**
-```
-// E (Entities):    the nouns — player, score, tweet, key
-// O (Operations):  every method + EXACT signature + required complexity, one per line
-// Q (the Question): the ONE core thing, in a single sentence
-// C (Constraints):  sizes, ranges, duplicates? ordering? ties?
-```
-Then **hand-trace one tiny 3–4 step example** — surfaces hidden requirements (ties,
-recency, "largest timestamp ≤") the prose buried.
+**Review:** [P061 BFS shortest hops](#patterns/P061) · [P062 DFS / flood fill / components](#patterns/P062) · [P063 Multi-source BFS](#patterns/P063) · [P076 Graph clone & identity map](#patterns/P076) · [P103 Streaming grid connectivity](#patterns/P103) · [P110 Graph edge filters & induced subgraphs](#patterns/P110) · [P064 Dijkstra & additive weighted paths](#patterns/P064) · [P065 Minimax / modified path cost](#patterns/P065) · [P066 Bellman-Ford / bounded edges](#patterns/P066) · [P067 0-1 BFS](#patterns/P067) · [P068 Floyd-Warshall](#patterns/P068) · [P075 Expanded-state search](#patterns/P075) · [P096 Constrained shortest path via decomposition](#patterns/P096) · [P069 Topological order & dependency propagation](#patterns/P069) · [P070 Union-find / incremental connectivity](#patterns/P070) · [P071 Dynamic connectivity with deletions](#patterns/P071) · [P072 Minimum spanning tree](#patterns/P072) · [P073 Bipartite coloring & matching](#patterns/P073) · [P074 Low-link / SCC / bridges](#patterns/P074).
 
-**Move 2 — Derive structures from the queries.** For each op write *"given X, I need Y
-in <time>"*, then apply:
+**Code:**
+- [LC 200 — number of islands](https://leetcode.com/problems/number-of-islands/)
+- [Minimize max height grid path](../04-practice/problems/day10-binary-search-geometry/02-minimize-max-height-grid-path.py)
+- [Find all recipes producible](../04-practice/problems/day13-topo-graph-variants/01-find-all-recipes-producible.py)
 
-> ### The Different-Key Rule (your "one map or two" answer)
-> Add a **second** structure *exactly when* an operation looks something up **by a
-> different key** than your first map, **OR** needs an ordering/aggregate
-> (min/max/top-K/range/recency) the first map can't answer in time.
-> Same key, no ordering → **one map. Full stop.**
+**Optional:** [Clone graph](../04-practice/problems/day4-graph-bfs-dfs/09-clone-graph.py).
 
-**Resolve by NAMING, never by gut:** write `map1: id → score` and `sorted: score → ids`.
-*"Two maps only because two different keys."* The confusion dissolves the moment each
-map's key+payload is on paper.
+**Checkpoint:** Reconstruct one template from each core family. On Day 7 do one 45-minute unseen mock, then correct errors.
 
-| Problem | Answer | Why |
-|---|---|---|
-| LC 380 RandomizedSet | array + 1 map (value→index) | same key, one extra for O(1) random |
-| LC 146 LRU | map + doubly-linked list | *recency* forces the second structure |
-| LC 981 TimeMap | **ONE** dict (key→sorted list) | the trap is thinking it's two |
-| LC 1244 / LC 355 | + ordered/heap structure | score/time is a *second key* |
+## Day 6 — Linear DP and LIS and related families
 
-> **Pitfall:** two maps "to be safe" = a sync bug surface. Write the invariant once:
-> *"on remove, update BOTH."*
+**Review:** [P077 Linear DP / take-skip](#patterns/P077) · [P078 LIS / ordered chain](#patterns/P078) · [P086 Memoization & ordered jump DP](#patterns/P086) · [P106 DP optimization / range transitions](#patterns/P106) · [P079 Knapsack / subset sum](#patterns/P079) · [P080 Grid DP](#patterns/P080) · [P081 Two-sequence DP](#patterns/P081) · [P082 Interval / partition DP](#patterns/P082) · [P083 Bitmask DP](#patterns/P083) · [P084 State machine DP](#patterns/P084) · [P085 Digit DP](#patterns/P085) · [P052 Game search / minimax](#patterns/P052).
 
----
+**Code:**
+- [LC 198 — house robber](https://leetcode.com/problems/house-robber/)
+- [Optimize 01 to bounded knapsack](../04-practice/problems/day9-dynamic-programming/03-optimize-01-to-bounded-knapsack.py)
+- [Determine winner stack merging game](../04-practice/problems/day14-interactive-game-math-misc/03-determine-winner-stack-merging-game.py)
 
-## FIX 4 — "Can't trace manually" → The trace table
+**Optional:** [Odd even jump](../04-practice/problems/day15-gap-fillers/12-odd-even-jump.py).
 
-1. **Pick the smallest adversarial input** that still hits the tricky branch — usually
-   3–5 elements (`[2,2,3]` for a dup bug, `[5]` for single-element, `[]` for empty).
-2. **Draw a grid:** one column per *mutable* variable (+ loop index + the condition),
-   one row per step.
-3. **Be the CPU:** execute one line at a time, write each value as it changes. Working
-   memory now handles **one transition at a time**.
-4. **Assert at each branch:** "I expect `left=2` here — does the table agree?"
-   Mismatch = bug found.
+**Checkpoint:** Reconstruct one template from each core family. On Day 7 do one 45-minute unseen mock, then correct errors.
 
-**Where bugs hide (check hardest):** loop bounds (`<` vs `<=`), off-by-one, **stale
-state** (updated one structure, forgot the other), **wrong update order** (read before write).
+## Day 7 — Design, maths and randomness and related families
 
-> This is a **rehearsed habit**, not interview-day improvisation. Trace something every
-> day — including code you wrote *yesterday*, read cold. Cross-check against the "7 bug
-> patterns" in `INTERVIEW-DAY-PLAN.md`: the table finds *where*, that doc says *what* to suspect.
+**Review:** [P016 LRU / indexed linked list](#patterns/P016) · [P017 Versioned store & ordered lookup](#patterns/P017) · [P018 Event queues & state simulation](#patterns/P018) · [P019 Undo/redo & change logs](#patterns/P019) · [P020 Sparse representation & iterator design](#patterns/P020) · [P087 Bit operations & XOR identities](#patterns/P087) · [P088 Number theory & modular arithmetic](#patterns/P088) · [P089 Reservoir sampling & random design](#patterns/P089) · [P090 Combinatorics & inclusion-exclusion](#patterns/P090) · [P091 Sorting / divide and conquer](#patterns/P091) · [P104 Weighted random selection](#patterns/P104) · [P109 Randomized order & bounded exclusion](#patterns/P109) · [P051 Interactive candidate elimination](#patterns/P051) · [P001 Prefix sums & split balance](#patterns/P001) · [P002 Prefix state + hash map](#patterns/P002) · [P004 Variable sliding window](#patterns/P004) · [P023 KMP & prefix-function matching](#patterns/P023) · [P032 Monotonic stack](#patterns/P032) · [P053 Tree traversal & level BFS](#patterns/P053) · [P055 Tree DP & rerooting](#patterns/P055) · [P063 Multi-source BFS](#patterns/P063) · [P064 Dijkstra & additive weighted paths](#patterns/P064) · [P069 Topological order & dependency propagation](#patterns/P069) · [P016 LRU / indexed linked list](#patterns/P016) · [P047 Sliding rank aggregate](#patterns/P047) · [P077 Linear DP / take-skip](#patterns/P077) · [P078 LIS / ordered chain](#patterns/P078) · [P079 Knapsack / subset sum](#patterns/P079) · [P036 Binary search on answer](#patterns/P036) · [P039 Sweep line & active count](#patterns/P039) · [P065 Minimax / modified path cost](#patterns/P065) · [P071 Dynamic connectivity with deletions](#patterns/P071) · [P004 Variable sliding window](#patterns/P004) · [P044 Top K & bounded heap](#patterns/P044) · [P054 Ancestor paths / LCA](#patterns/P054) · [P069 Topological order & dependency propagation](#patterns/P069) · [P077 Linear DP / take-skip](#patterns/P077).
 
----
+**Code:**
+- [LC 146 — lru cache](https://leetcode.com/problems/lru-cache/)
+- [Bank maximize customers](../04-practice/problems/day15-gap-fillers/09-bank-maximize-customers.py)
+- [Signal propagation time](../04-practice/problems/day13-topo-graph-variants/04-signal-propagation-time.py)
 
-## FIX 5 — "45 minutes" → Fixed clock with hard exit gates
+**Optional:** [Random tree node and leaf](../04-practice/problems/day15-gap-fillers/06-random-tree-node-and-leaf.py).
 
-Budget ~36 min of solving (greeting/wrap-up eats the rest). **Write 6 absolute clock
-times at minute 0:**
-```
-// 0:05 clarify+examples | 0:09 approach+O() agreed | 0:12 pseudocode
-// 0:30 code complete    | 0:38 trace+test          | 0:40 optimize/buffer
-```
+**Checkpoint:** Reconstruct one template from each core family. On Day 7 do one 45-minute unseen mock, then correct errors.
 
-**Two non-negotiable gates:**
-- **0:09 — commit.** No approach by min 9–10? Say the brute force out loud and start
-  there. *"Let me lock in the brute force — O(n²) — and optimize from there."* A coded
-  brute force earns partial credit; an empty editor at 0:15 does not.
-- **0:30 — stop coding, even mid-line, and trace.** Testing is *reserved*, not leftover.
-  **At Google, untested code reads as unfinished.** A clean traced solution beats a
-  rushed untested one.
+## Final evening
 
-Glance at the clock **only at checkpoints** — continuous watching is itself a load.
-
-> **Two-problem case:** the screen is sometimes two ~20-min problems. Rehearse a faster
-> cadence so you're never caught flat: **`2-3-2-9-3`** (clarify 2 / approach 2 /
-> pseudocode 1 / code 9 / trace 3). Run a known-cold problem on this clock 2–3 times.
-
----
-
-## Three additions that target your previous rejection
-
-1. **30-second arousal reset.** Before the hands-off cue: one slow exhale-biased breath
-   + reframe *"this is readiness, not danger."* Stress is what evicts the ritual — this
-   is the cheapest counter.
-2. **Wrong-approach pivot.** Likely silent killer last time: you committed, the
-   interviewer pushed back, you didn't pivot cleanly. In mocks, have your partner reject
-   your first approach. Practice: *"Good point — that breaks on ___. Let me reconsider..."*
-   Taking hints gracefully is scored; defensiveness is a red flag.
-3. **Solo communication self-rubric.** Record yourself; score 4 yes/no items: *Did I
-   confirm the restate? State WHY before each block? Name each structure's purpose? State
-   complexity?* Silent coding is a top single-cause rejection at Google.
-
----
-
-## The 7-Day Schedule (~1–1.5h weekday, more on weekend)
-
-> Trimmed to ONE focused block + daily ritual. **Protect 7–8h sleep every night** —
-> the entire strategy depends on rested retrieval. Do not cram new problems in the
-> last 48h.
-
-### Daily ritual (every day, ~10 min)
-- **Warm-up (5 min):** read the cue card aloud — ritual steps, edge-9 taxonomy,
-  Different-Key Rule, the six clock times. Reloading cues, NOT relearning content.
-- **Hands-off rep (1 min):** read a one-line prompt, drop hands to lap, say the
-  green-light sentence ×3.
-- **Mini-log (3 min, BEFORE peeking at any solution):** the one step you were tempted
-  to skip + any missed edge case + your "first checkpoint missed" time.
-
-| Day | Focus | The one block |
-|---|---|---|
-| **1 (today)** | Install hands-off cue (Fix 2) | Make the cue card. 5 launch-ritual-only reps (no code) — all 7 steps aloud, stop at pseudocode+edges. **Fix 1:** re-solve 1 "known" problem cold, state its invariant + why. |
-| **2** | Big statements + structure choice (Fix 3) | 3 EOQS shrink reps (no code) on LRU / RandomizedSet / TimeMap, then derive structures by the Different-Key Rule. Confirm TimeMap is *one* map. |
-| **3** | Install the clock — relaxed mock (Fix 5) | One **recorded** 50-min mock (generous clock) on a graph problem. Write the 6 checkpoints, solve aloud, log first checkpoint missed. |
-| **4** | Decisiveness + design under clock (Fix 3+5) | Approach-gate sprint: 4 problems, run *only* to the 0:09 commit; force brute-force-out-loud if stuck. |
-| **5** | Tracing + reserved testing (Fix 4+5) | **Trace-table drill:** code one bug-trap problem to 30:00, *stop*, then trace a tiny adversarial input for 8:00. Log every bug the trace caught. |
-| **6** | Full dress rehearsal | One **strict 45-min recorded mock**, full ritual + clock + trace. Have a partner reject your first approach once (pivot rehearsal). Then taper. |
-| **7** | Rest + prime | **No new problems.** 10-min cue-card read + one familiar warm-up rep. Visualize the opening 90 seconds. Sleep. |
-
-**Mechanics fixes:**
-- **Interleave, don't coast.** `PROBLEM-MAPPING.md` is grouped *by pattern*, so picking
-  from it tells you the answer. Use a **shuffled, pattern-blind deck** so you must
-  *identify* the pattern cold (that's what trains your weak spots).
-- **No mock partner?** Record against a webcam; enforce the green-light gate by review
-  (zero typing before the green-light sentence). Collapse Days 5–6 mocks into one if short.
-
----
-
-## Interview-day cue card (glance at this, nothing else)
-
-```
-BREATHE (1 slow exhale) → "readiness, not danger"
-HANDS IN LAP until green light.
-
-R-E-C-A-P-E-S, out loud:
-  Restate · Example · Contract(keyed-on/stores/because)
-  Approach+O() · Pseudocode(numbered //) · Edge cases(walk the 9) · "Starting now"
-
-CLOCK:  0:05 clarify · 0:09 COMMIT(brute force if stuck) · 0:12 pseudocode
-        0:30 STOP CODING, TRACE · 0:38 test · 0:40 buffer
-
-EDGE-9: empty·one·dups·overflow·sorted·cycle·boundary·no-answer·huge
-ONE MAP OR TWO? second only if different key OR ordering needed.
-STUCK? say brute force.  WRONG? "good point, let me reconsider."
-TRACE: smallest adversarial input · table · assert at each branch.
-NEVER go silent >10s.
-```
-
----
-
-**The single highest-leverage change:** stop re-reading solutions; re-solve cold and
-say *why* it's correct. That one habit attacks your #1 symptom (confidence) and feeds
-everything else.
+Read the [1-day readiness checklist](../00-start-here/INTERVIEW-DAY-PLAN.md). Stop adding unfamiliar advanced topics; rest and prepare your environment.

@@ -17,7 +17,7 @@ const aliases=[
 const rules=aliases.map(s=>new RegExp('(?:^|\\b)(?:'+s+')(?:\\b|$)','i'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cache;
-function source(){return cache??=fetch('./pattern-source-index.json').then(r=>{if(!r.ok)throw Error('index unavailable');return r.json()}).catch(()=>({headings:[]}))}
+function source(){if(window.AlgoPathPublicIndex)return Promise.resolve(window.AlgoPathPublicIndex);return cache??=fetch('./pattern-source-index.json').then(r=>{if(!r.ok)throw Error('index unavailable');return r.json()}).catch(()=>({headings:[]}))}
 function rank(db,p,lang){
 const rx=rules[Number(p.id.slice(1))-1];if(!rx)return [];
 return (db.headings||[]).filter(h=>h.path.includes('prep-'+lang+'/')&&rx.test(h.heading)).map(h=>{
