@@ -1,35 +1,42 @@
 /*
-
-Problem Description
-You are given a time in 24-hour format as a string "HH:MM" (like "19:34" or "23:59"). Your task is to find the next closest time that can be formed by reusing only the digits that appear in the given time. You can use any digit from the original time as many times as you want.
-
-For example:
-
-If the input is "19:34", you can only use the digits 1, 9, 3, and 4 to form the next time
-Each digit can be reused multiple times - you could use 1 four times to make "11:11" if that's valid
-The next closest time means the earliest valid time that comes after the given time. If no such time exists on the same day (within 24 hours), you should wrap around to the next day and find the earliest possible time using the available digits.
-
-Key constraints:
-
-The input time string is always valid (proper format with two digits for hours and minutes)
-The output must be a valid 24-hour time (hours from 00 to 23, minutes from 00 to 59)
-You must use only the digits present in the original time, but can repeat them as needed
-For instance:
-
-Input: "19:34" might return "19:39" (using digits 1, 9, 3, 4)
-Input: "23:59" might return "22:22" (wrapping to next day's earliest time with digits 2, 3, 5, 9)
-
+============================================================
+ 7. Next Closest Time
+============================================================
+ Difficulty : Medium
+ ---------------------------------------------------------
+ PROBLEM
+ ---------------------------------------------------------
+ Given a valid 24-hour time HH:MM, return the next time that
+ can be formed using only digits from the original time.
+ Digits may be reused without limit. Search strictly after
+ the input; wrap to the next day if needed. If the input is
+ the only valid time, return it after 24 hours.
+ ---------------------------------------------------------
+ INPUT
+ ---------------------------------------------------------
+ A string HH:MM.
+ ---------------------------------------------------------
+ OUTPUT
+ ---------------------------------------------------------
+ The earliest valid later time, formatted HH:MM.
+ ---------------------------------------------------------
+ EXAMPLES
+ ---------------------------------------------------------
+ Input: "19:34"
+ Output: "19:39"
+ Input: "23:59"
+ Output: "22:22"
+ Input: "11:11"
+ Output: "11:11"
+ ---------------------------------------------------------
+ CONSTRAINTS
+ ---------------------------------------------------------
+ The input is a valid 24-hour time.
+============================================================
 */
 
 import java.util.*;
-
-// Run:  ../run.sh day7-strings-backtracking-mixed/07-next-closest-time.java      (or: java 07-next-closest-time.java)
-// Java 11+ single-file launch: the file name does not need to match the class.
-class Main {
-
-    // TODO: design your interface, implement, and test below.
-
-    public static void main(String[] args) {
-        // Write your own tests here (given examples + edge cases).
-    }
+class Main{
+ static String solve(String s){Set<Character>d=new HashSet<>();for(char c:s.toCharArray())if(c!=':')d.add(c);int t=Integer.parseInt(s.substring(0,2))*60+Integer.parseInt(s.substring(3));for(int k=1;k<=1440;k++){int v=(t+k)%1440;String r=String.format(Locale.ROOT,"%02d:%02d",v/60,v%60);boolean ok=true;for(char c:r.toCharArray())if(c!=':'&&!d.contains(c))ok=false;if(ok)return r;}throw new AssertionError();}
+ public static void main(String[]args){if(!solve("19:34").equals("19:39")||!solve("23:59").equals("22:22")||!solve("11:11").equals("11:11"))throw new AssertionError();}
 }

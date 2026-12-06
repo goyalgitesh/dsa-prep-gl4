@@ -28,6 +28,10 @@ jobs:
             --output "$RUNNER_TEMP/algopath-pages" \
             --exclude algopath-site \
             --exclude .github/workflows/algopath-pages.yml
+      - name: Pack frontend assets (pinned esbuild)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/algopath-pack" --no-audit --no-fund esbuild@0.25.12
+          NODE_PATH="$RUNNER_TEMP/algopath-pack/node_modules" node algopath-site/pack-assets.cjs "$RUNNER_TEMP/algopath-pages"
       - name: Install self-hosted Geist fonts
         run: bash algopath-site/install-fonts.sh "$RUNNER_TEMP/algopath-pages"
       - name: Verify published files
@@ -41,6 +45,8 @@ jobs:
         run: python3 algopath-site/tests/reference_solutions.py "$RUNNER_TEMP/algopath-pages"
       - name: Test corrected original algorithms and examples
         run: python3 algopath-site/tests/correctness_regressions.py "$RUNNER_TEMP/algopath-pages"
+      - name: Validate expanded concept examples and next-time exercise
+        run: python3 algopath-site/tests/concept_examples.py "$RUNNER_TEMP/algopath-pages"
       - name: Audit every published source asset
         run: python3 algopath-site/tests/content_audit.py "$RUNNER_TEMP/algopath-pages"
       - name: Browser smoke tests
@@ -65,6 +71,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/lessons.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
           NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/curriculum.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
           NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/coach.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
+          NODE_PATH="$RUNNER_TEMP/algopath-test/node_modules" node algopath-site/tests/review-upgrades.cjs "$RUNNER_TEMP/algopath-pages" http://127.0.0.1:8765/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

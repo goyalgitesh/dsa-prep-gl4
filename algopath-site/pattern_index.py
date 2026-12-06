@@ -75,7 +75,12 @@ def index(root):
         name=re.sub(r'^\d+-','',Path(path).name)
         ref=path.split('/04-practice/')[0]+'/04-practice/reference-solutions/'+name
         if ref in refs: item['referencePath']=ref
-    result={'practice':practice,'sourceRows':out,'headings':headings}
+    # Explicit versioned records; raw text dumps are never a practice source.
+    paths={f['path'] for f in manifest['files']}
+    assert len({p['path'] for p in practice})==len(practice)
+    assert all(p['path'] in paths and p['title'] and p['sourceStatus'] in ('starter','source-present') for p in practice)
+    assert all(p['path'] in paths and p['title'] and p['insight'] for p in out)
+    result={'schemaVersion':1,'practice':practice,'sourceRows':out,'headings':headings,'referenceOnly':[f['path'] for f in manifest['files'] if '/problem-bank/' in f['path'] and f['path'].lower().endswith('.txt')]}
     (root/'pattern-source-index.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('Pattern source index: %d practice files, %d explicit problem/pattern rows.'%(len(practice),len(out)))
 if __name__=='__main__':index(Path(sys.argv[1]))

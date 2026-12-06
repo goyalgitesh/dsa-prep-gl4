@@ -1,51 +1,58 @@
-# Ordered Set / Balanced BST Over a Stream
+# Ordered sets and multisets
 
-> Added for Google prep: powers "find a triplet within distance D in a stream"
-> (day15/01), which appeared 3+ times. Also the backbone of many "online /
-> after each arrival" questions.
+**Study priority:** Follow-up / extension. [P059](#patterns/P059) · [P022](#patterns/P022) · [P047](#patterns/P047)
 
-## When to reach for it
-Trigger words: "stream of values, query after each arrival", "nearest
-neighbour / predecessor / successor", "elements within distance D", "insert and
-delete arbitrary values and still ask for min/max/order", "median of a stream"
-(two of them). You need sorted order PLUS O(log n) insert AND erase. A plain
-sorted array gives sorted order but O(n) insert/erase, so it loses.
+## Recognize
 
-## The tools in Python
-- `sortedcontainers.SortedList` / `SortedSet`: ordered, O(log n) add/remove/bisect (`pip install sortedcontainers`; or use `bisect.insort` on a plain list).
-  - `i = s.bisect_left(x)` → index of the first element ≥ x (the **successor-or-equal**).
-  - `if i > 0: p = s[i - 1]  # predecessor`
-- `SortedDict` (sortedcontainers) when you also need a payload per key.
-- For order-statistics (k-th smallest, rank of x) Python has no built-in tree; `SortedList` gives `s[k]` and `bisect_left` in O(log n), otherwise use a
-  Fenwick/segment tree over compressed values, or the GCC PBDS
-  `tree<..., tree_order_statistics_node_update>` with `find_by_order` /
-  `order_of_key`.
+Dynamic sorted keys, predecessor/successor, nearest value, duplicate-aware insertion/deletion.
 
-## Neighbour query pattern (the day15/01 use)
-On inserting `x`, the only triplets that can newly qualify are tight ones using
-`x` and its sorted neighbours. Grab up to two neighbours on each side:
+## Invariant and correctness
+
+The structure represents the current multiset exactly. The lower bound is the first key >= x. Its predecessor, if present, is the largest key < x. No other key can be closer.
+
+## Reusable approach
+
+Use a balanced search tree for arbitrary updates. A heap alone cannot efficiently find both neighbors or remove arbitrary entries. Python's standard library has no balanced ordered multiset; bisect plus list is a correct O(n)-update baseline, not an O(log n)-update replacement. For offline known keys, coordinate compression plus Fenwick counts is an alternative.
+
+## Worked dry run
+
+Insert 2, 5, 5, 8. Query 6: lower bound 8, predecessor 5, choose 5. Delete one 5; the other remains. Query 6 still returns 5. Delete the second 5; nearest becomes 8.
+
+## Complexity
+
+C++ multiset / Java TreeMap: O(log n) insert, remove one, and nearest query, O(n) space. Python sorted-list baseline: O(n) insert/remove, O(log n) nearest query, O(n) space.
+
+## Edge-case checklist
+
+Empty collection; duplicate keys; exact match; target below/above all keys; equidistant tie (choose smaller); wide arithmetic for differences.
+
+## Runnable implementation and checks
+
+The standalone example below includes assertions. It is independently runnable in the selected language. The deployment tests compile or run it; passing tests are not a proof for all inputs.
+
+<!-- CURATED_STANDALONE_EXAMPLE -->
 ```python
-# pip install sortedcontainers; or use bisect.insort on a list
-from sortedcontainers import SortedList
+from bisect import bisect_left, insort
+def closest(a, x):
+    if not a:
+        return None
+    i = bisect_left(a, x)
+    candidates = a[max(0, i-1):i+1]
+    return min(candidates, key=lambda v: (abs(v-x), v))
 
-s = SortedList()                 # multiset of floats
-s.add(x)
-i = s.bisect_left(x)             # index of x
-# collect window: s[i-2], s[i-1], s[i], s[i+1], s[i+2] (bounds-check the indices)
-# check every 3 consecutive in that window for the |a-b|,|b-c|,|a-c| <= D test
+a = []
+for x in (2, 5, 5, 8):
+    insort(a, x)
+assert closest(a, 6) == 5
+a.pop(bisect_left(a, 5))
+assert closest(a, 6) == 5
+a.pop(bisect_left(a, 5))
+assert closest(a, 6) == 8 and closest(a, 5) == 2
+assert closest([], 5) is None
 ```
-A valid triplet is always three **consecutive** values in sorted order (if any
-gap > D the triplet fails), so you never scan the whole set.
 
-## Two-ordered-sets idioms worth knowing
-- **Sliding-window median / k-th**: a low-set (max side) + high-set (min side),
-  rebalanced on each insert/erase.
-- **MK-average / window with trimmed ends**: three `SortedList`s (low / mid / high)
-  to drop the smallest k and largest k of the last m.
+## Practice and follow-up
 
-## Pitfalls
-- Use `SortedList` (a multiset) if duplicates are possible; `SortedSet` silently drops them.
-- Erase by ITERATOR, not by value, when removing one of several equal keys:
-  `s.erase(s.find(v))` removes a single copy; `s.erase(v)` removes ALL copies.
-- `s[-1]` on an empty list and indices `i-1` / `i+1` out of range raise `IndexError` (negative indices silently wrap!) — always bounds-check indices.
-- Floating-point keys: be careful with exact equality / tolerance.
+- [Anchor exercise](https://leetcode.com/problems/contains-duplicate-iii/) — solve before opening hints; adapt the template to the actual contract.
+- **Part 2:** Add a sliding time window and arbitrary expirations. Track occurrence counts and prove that only two neighbors must be examined.
+- Explain your invariant, complexity and boundary tests aloud before moving on.

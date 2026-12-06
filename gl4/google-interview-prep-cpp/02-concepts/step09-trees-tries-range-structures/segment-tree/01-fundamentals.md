@@ -1,61 +1,50 @@
-# Segment Tree (Range Query + Point Update)
+# Segment tree: point update and range maximum
 
-> Added for Google prep: powers LIS-with-diff-≤-k (day15/02) and count-smaller.
-> Google asks this as the *hard follow-up* to a normal LIS/inversion question.
+**Study priority:** Follow-up / extension. [P057](#patterns/P057) · [P106](#patterns/P106)
 
-## When to reach for it
-Trigger words: "range max/min/sum with updates", "longest subsequence where the
-previous value lies in a value-range", "count of elements less than x seen so
-far", "k-th order statistic over a changing set". Anytime a DP transition is
-`dp[i] = f( best dp over a RANGE of earlier states )` and that range is keyed by
-value, a segment tree (or Fenwick/BIT) collapses the inner loop from O(n) to
-O(log n).
+## Recognize
 
-## Core idea
-A binary tree over array indices [0..M-1]. Each node stores an aggregate
-(max/min/sum) of its segment. Two operations, both O(log M):
-- **point update**: relax position p, then fix ancestors.
-- **range query**: combine the O(log M) canonical nodes covering [l, r].
+Many interleaved updates and range aggregate queries; max/min/sum with an associative merge.
 
-## Iterative range-max template (0-indexed leaves, size n)
+## Invariant and correctness
+
+Every tree node stores the merge of its represented range. The iterative query on [l,r) consumes disjoint nodes that partition the interval. Use the identity (negative infinity for maximum), never zero if values may be negative.
+
+## Reusable approach
+
+Pad leaves to a power of two, build parents bottom-up. Update one leaf, then ancestors. Query by moving both endpoints upward; include an odd left endpoint and decrement/include an odd right endpoint. Range updates require compatible lazy tags, not repeated point updates.
+
+## Worked dry run
+
+A=[-5,-2,-9,4]. max[0,3)=-2. Set A[1]=-10. max[0,3)=-5; max[2,4)=4. Each point update changes only the ancestors of its leaf.
+
+## Complexity
+
+O(n) build, O(log n) point update/query, O(n) space. Empty query returns identity; public callers validate 0 <= l <= r <= n.
+
+## Edge-case checklist
+
+All negative values; n=1; empty range; non-power-of-two size; repeated updates; range end exclusive.
+
+## Runnable implementation and checks
+
+The standalone example below includes assertions. It is independently runnable in the selected language. The deployment tests compile or run it; passing tests are not a proof for all inputs.
+
+<!-- CURATED_STANDALONE_EXAMPLE -->
 ```cpp
-struct SegMax {
-    int n; vector<long long> t;
-    SegMax(int n): n(n), t(2*n, LLONG_MIN) {}
-    void update(int p, long long v) {        // t[leaf p] = max(., v)
-        p += n; t[p] = max(t[p], v);
-        for (p >>= 1; p >= 1; p >>= 1) t[p] = max(t[2*p], t[2*p+1]);
-    }
-    long long query(int l, int r) {          // max over [l, r)
-        long long res = LLONG_MIN;
-        for (l += n, r += n; l < r; l >>= 1, r >>= 1) {
-            if (l & 1) res = max(res, t[l++]);
-            if (r & 1) res = max(res, t[--r]);
-        }
-        return res;
-    }
+#include <bits/stdc++.h>
+using namespace std;
+struct Seg{
+    int n=1;vector<long long> t;
+    Seg(vector<long long> a){while(n<(int)a.size())n*=2;t.assign(2*n,LLONG_MIN);copy(a.begin(),a.end(),t.begin()+n);for(int i=n-1;i;i--)t[i]=max(t[2*i],t[2*i+1]);}
+    void set(int i,long long v){for(t[i+=n]=v;i>1;i/=2)t[i/2]=max(t[i&~1],t[i|1]);}
+    long long query(int l,int r){long long ans=LLONG_MIN;for(l+=n,r+=n;l<r;l/=2,r/=2){if(l&1)ans=max(ans,t[l++]);if(r&1)ans=max(ans,t[--r]);}return ans;}
 };
+int main(){vector<long long>a{-5,-2,-9,4};Seg s(a);assert(s.query(0,3)==-2);s.set(1,-10);assert(s.query(0,3)==-5&&s.query(2,4)==4);mt19937 g(13);for(int n=1;n<=33;n++){vector<long long>b(n,-7);Seg t(b);for(int z=0;z<200;z++){int i=g()%n;b[i]=(int)(g()%101)-50;t.set(i,b[i]);int l=g()%n,r=l+1+g()%(n-l);assert(t.query(l,r)==*max_element(b.begin()+l,b.begin()+r));}}}
 ```
 
-## LIS with adjacent diff ≤ k (the day15/02 use)
-- Coordinate space = the value axis (1..maxVal). `seg` indexed by value.
-- Sweep nums left→right. For value `x = nums[i]`:
-  `best = query(max(1, x-k), x) + 1;  ans = max(ans, best);  update(x, best);`
-  (query range is [x-k, x-1] inclusive → half-open [x-k, x)).
-- Strictly increasing ⇒ exclude x itself. O(n log V).
+## Practice and follow-up
 
-## Fenwick (BIT) — lighter when you only need prefix aggregates
-For "count smaller to the right" / prefix-sum-of-counts, a BIT over
-coordinate-compressed values is shorter than a segment tree:
-```cpp
-vector<int> bit; // size V+1, 1-indexed
-void add(int i,int v){ for(; i<(int)bit.size(); i+=i&-i) bit[i]+=v; }
-int sum(int i){ int s=0; for(; i>0; i-=i&-i) s+=bit[i]; return s; } // prefix [1..i]
-```
-Use BIT for prefix (max/sum); segment tree for arbitrary sub-range max or lazy
-range updates.
-
-## Pitfalls
-- Coordinate-compress when values reach 1e9 but n is small.
-- Off-by-one on strict vs non-strict bounds (x-1 vs x).
-- Empty range query must return the identity (LLONG_MIN for max, 0 for sum).
+- [Anchor exercise](https://leetcode.com/problems/range-sum-query-mutable/) — solve before opening hints; adapt the template to the actual contract.
+- **Part 2:** Support range addition plus maximum queries with lazy propagation; define tag composition and when to push before descending.
+- Explain your invariant, complexity and boundary tests aloud before moving on.

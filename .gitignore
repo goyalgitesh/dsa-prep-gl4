@@ -1,3 +1,7 @@
 # macOS Finder metadata (all directories)
 .DS_Store
 .DS_STORE
+
+# Historical backup exports (preserved on archive branch)
+/gl4.zip
+/gl4/99-archive/

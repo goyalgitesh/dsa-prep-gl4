@@ -27,3 +27,9 @@ All three folders have the same layout, step-by-step order and file names:
 ## Public curriculum
 
 Choose the [30-day curriculum](gl4/google-interview-prep-cpp/01-study-plans/STUDY-PLAN-30-DAYS.md), [14-day review](gl4/google-interview-prep-cpp/01-study-plans/STUDY-PLAN-2-WEEKS.md), [7-day revision](gl4/google-interview-prep-cpp/01-study-plans/EXECUTION-PREP-7-DAY.md), or [1-day readiness plan](gl4/google-interview-prep-cpp/00-start-here/INTERVIEW-DAY-PLAN.md). All are available in each language. AlgoPath excludes session material, raw interview accounts, archives, and obsolete dated plans from its published curriculum. This is independent educational material, not official Google guidance.
+
+## Canonical learning path and repository maintenance
+
+Use the numbered Pattern Atlas as the canonical curriculum. Each module groups patterns by suggested study priority; original frameworks and overlapping guides remain optional deep-dive references. Priorities are editorial judgments, not verified Google question frequencies. AlgoPath covers DSA and behavioral preparation only, not the full interview loop.
+
+Historical backup files and the old archive directory were removed from the active tree after preserving the snapshot on [`archive/pre-curriculum-cleanup-2026-12-06`](https://github.com/goyalgitesh/dsa-prep-gl4/tree/archive/pre-curriculum-cleanup-2026-12-06). Git history was not rewritten. Use GitHub's normal source ZIP export if needed.

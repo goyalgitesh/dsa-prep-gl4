@@ -1,53 +1,49 @@
-# Reservoir Sampling
+# Reservoir sampling: uniform sample from a stream
 
-> Added for Google prep: powers "random node / random leaf in a growing tree"
-> (day15/06) and "random user from a live-stream of comments" (asked onsite).
+**Study priority:** Follow-up / extension. [P089](#patterns/P089) · [P104](#patterns/P104)
 
-## When to reach for it
-Trigger words: "uniform random element from a stream", "unknown / unbounded
-size", "can't store everything", "pick k at random from n where n is huge or
-streaming", "random node added over time". If you could store all elements, a
-single index pick is enough — reservoir sampling is specifically for when you
-cannot, or when elements keep arriving.
+## Recognize
 
-## k = 1 (single sample)
-Keep one `chosen`. For the i-th element (1-indexed), replace `chosen` with it
-with probability 1/i.
+Unknown stream length, one pass, constant memory, uniform sample over occurrences.
+
+## Invariant and correctness
+
+After i items, each has probability 1/i of being selected. The new item replaces the sample with probability 1/i; any old item survives with probability (1/(i-1))*(1-1/i)=1/i.
+
+## Reusable approach
+
+For k items, first fill k slots. For item i>k, draw a uniform integer j in [0,i); if j<k replace slot j. Avoid modulo bias and distinguish sampling occurrences from sampling distinct values.
+
+## Worked dry run
+
+Stream A,B,C. Keep A initially. B replaces A with probability 1/2. C replaces with probability 1/3. Both A and B end with probability 1/3; C also 1/3.
+
+## Complexity
+
+O(n) time and O(1) space for one item; O(k) for k slots. Stream count must fit the chosen integer representation.
+
+## Edge-case checklist
+
+Empty stream returns no sample; one item always selected; duplicate values are separate occurrences; k=0; fewer than k items; unbiased RNG.
+
+## Runnable implementation and checks
+
+The standalone example below includes assertions. It is independently runnable in the selected language. The deployment tests compile or run it; passing tests are not a proof for all inputs.
+
+<!-- CURATED_STANDALONE_EXAMPLE -->
 ```cpp
-T chosen; long long count = 0;
-void offer(const T& x) {
-    count++;
-    if (rand() % count == 0) chosen = x;   // prob 1/count
+#include <bits/stdc++.h>
+using namespace std;
+optional<int> sample(const vector<int>& stream,mt19937& rng){
+    optional<int> chosen;uint64_t i=0;
+    for(int x:stream){++i;if(uniform_int_distribution<uint64_t>(0,i-1)(rng)==0)chosen=x;}
+    return chosen;
 }
-```
-**Why uniform (induction):** after n elements each has prob 1/n. Element n is
-kept with prob 1/n. An earlier element kept its 1/(n-1) and survives step n with
-prob (n-1)/n → 1/(n-1) · (n-1)/n = 1/n. ∎
-
-## k > 1
-Fill the reservoir with the first k. For the i-th element (i > k), keep it with
-probability k/i; if kept, evict a uniformly random reservoir slot.
-```cpp
-vector<T> res; long long count = 0;
-void offer(const T& x) {
-    count++;
-    if ((int)res.size() < k) res.push_back(x);
-    else { long long j = rand() % count; if (j < k) res[j] = x; }
-}
+int main(){mt19937 g(5);assert(!sample({},g));assert(sample({7},g)==7);array<int,3>c{};for(int i=0;i<30000;i++)++c[*sample({0,1,2},g)];for(int n:c)assert(n>9000&&n<11000);}
 ```
 
-## The growing-tree variant (day15/06)
-- `getRandomNode` uniform over all nodes: if you may store node pointers in a
-  flat vector, it's just `nodes[rand()%nodes.size()]` — O(1), no reservoir
-  needed. Reservoir is the answer when the interviewer forbids storing all
-  nodes.
-- `getRandomLeafNode`: maintain the *current* leaf set with the swap-with-last +
-  index-map trick so a node leaving the leaf set (when it gains a child) is an
-  O(1) removal, and the pick stays uniform.
+## Practice and follow-up
 
-## Pitfalls
-- `rand() % count` has modulo bias for huge counts; mention `std::mt19937` +
-  `uniform_int_distribution` for production.
-- Be ready to PROVE uniformity — that's what the interviewer is testing.
-- Distinguish "uniform over all so far" vs "uniform over a filtered subset"
-  (leaves only) — different maintained sets.
+- [Anchor exercise](https://leetcode.com/problems/linked-list-random-node/) — solve before opening hints; adapt the template to the actual contract.
+- **Part 2:** Sample k occurrences without replacement; prove each occurrence has probability k/n of inclusion.
+- Explain your invariant, complexity and boundary tests aloud before moving on.

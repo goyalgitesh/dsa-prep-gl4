@@ -70,4 +70,30 @@ for key,group in groups.items():
 summary={'source_commit':manifest.get('commit'),'published_assets':len(items),'text_assets_scanned':sum(i.get('text')=='scanned' for i in items),'syntax_status':dict(Counter(i['syntax'] for i in items)),'semantic_status':dict(Counter(i['semantic'] for i in items)),'timed_source_syntax':dict(Counter(i['syntax'] for i in items if 'exercise_status' in i)),'missing_statements':[i['path'] for i in items if i.get('statement_extracted') is False],'python_fence_parse_flags':sum(i.get('python_fence_parse_flags',0) for i in items),'python_fences_scanned':sum(i.get('python_fences',0) for i in items),'cross_language_section_differences':len(diff)}
 report={'summary':summary,'assets':items,'cross_language_section_differences':diff,'limits':'Syntax and byte integrity checks do not establish algorithm correctness. Excerpt parse flags and language wording differences are review candidates, not confirmed defects. Curated oracle-suite status applies to CI-tested reference programs, not all possible inputs.'}
 (root/'content-correctness-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+for i in items:
+    if i['syntax'] in ('fail','timeout','invalid-utf8'):
+        print('Source syntax finding:',i['path'],i.get('detail','')[:300])
+# Relative Markdown resource links: inspect outside fenced code; report legacy
+# unresolved targets rather than pretending an anchor/title is semantically valid.
+from urllib.parse import unquote,urlsplit
+import posixpath
+paths={f['path'] for f in files}
+broken=[]
+for f in files:
+    if not f['path'].endswith('.md'):continue
+    text=(root/f['url']).read_text(encoding='utf-8',errors='replace')
+    fenced=False
+    for line_no,line in enumerate(text.splitlines(),1):
+        if re.match(r'^\s*(\x60{3,}|~{3,})',line):fenced=not fenced;continue
+        if fenced:continue
+        for m in re.finditer(r'\[[^\]]+\]\(([^)\s]+)\)',line):
+            target=m.group(1)
+            if target.startswith('#') or target.startswith('//') or re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*:',target):continue
+            dest=posixpath.normpath(posixpath.join(posixpath.dirname(f['path']),unquote(target.split('#',1)[0])))
+            if dest not in paths and not any(x.startswith(dest.rstrip('/')+'/') for x in paths):
+                broken.append({'path':f['path'],'line':line_no,'target':target})
+report['unresolved_relative_markdown_links']=broken
+summary['unresolved_relative_markdown_links']=len(broken)
+(root/'content-correctness-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print('Content correctness inventory:',json.dumps(summary,ensure_ascii=False))
+
