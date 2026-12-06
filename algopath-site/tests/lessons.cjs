@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const authored=JSON.parse(fs.readFileSync(path.join(root,'assets','lesson-guide.js'),'utf8').match(/const authored=(\{.*\});/)[1]);
+const authored=JSON.parse(fs.readFileSync(path.join(process.argv[2],'assets','lesson-guide.js'),'utf8').match(/const authored=(\{.*\});/)[1]);
 const cp=require('node:child_process'),os=require('node:os'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-code-'));
 try{for(const [id,a] of Object.entries(authored)){const expected={P001:'3',P002:'2',P028:'abba'}[id];
 for(const [lang,code] of Object.entries(a.code)){const name={cpp:'example.cpp',java:'Main.java',python:'example.py'}[lang];fs.writeFileSync(path.join(tmp,name),code);const run=(cmd,args)=>cp.execFileSync(cmd,args,{cwd:tmp,encoding:'utf8',timeout:30000}).trim();let actual;
