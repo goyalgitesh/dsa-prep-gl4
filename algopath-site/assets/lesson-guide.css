@@ -49,3 +49,5 @@
 @media(prefers-reduced-motion:reduce){.cv-stage .ap-cell{transition:none}}
 
 .cv-water{fill:color-mix(in srgb,#3a9ee9 40%,transparent);stroke:#3a9ee9;stroke-width:1.6}.cv-caption{font-size:12px;color:var(--muted);text-align:center;margin:6px 0}
+
+.cv-raw{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:13px}.cv-raw summary{cursor:pointer;color:var(--muted);margin-bottom:10px}.cv-custom{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.cv-custom[hidden]{display:none}.cv-custom label{width:100%;font-size:13px;color:var(--muted)}.cv-custom input{flex:1;min-width:90px;max-width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px;border-radius:8px;font:inherit}.cv-custom button{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);color:var(--ink);cursor:pointer}.cv-custom [role=status]{width:100%;font-size:12px;color:var(--muted)}
