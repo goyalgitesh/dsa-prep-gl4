@@ -293,7 +293,7 @@ function diagramSVG(f,id){
    return '<div class="cv-visual" data-concept-kind="intervals">'+svg(s,y+12,'Intervals drawn to scale on a shared number line')+'</div>';}
  }
  const matrix=rows.filter(r=>/^Row \d+$/.test(r.label));
- if(matrix.length>1&&matrix.every(r=>r.values.length===matrix[0].values.length)){
+ if(!['word-search','minimize-max-height-grid-path'].includes(id)&&matrix.length>1&&matrix.every(r=>r.values.length===matrix[0].values.length)){
    const n=matrix[0].values.length,w=Math.min(55,425/n),x=(560-n*w)/2;let s='';
    matrix.forEach((r,i)=>r.values.forEach((v,j)=>{let c='cv-cell '+(r.hot.includes(j)?'cv-current':r.done.includes(j)?'cv-best':'');s+=rect(x+j*w,30+i*40,w-3,37,c)+txt(x+(j+.5)*w,54+i*40,v,'cv-value')}));
    for(let j=0;j<n;j++)s+=txt(x+(j+.5)*w,20,j,'cv-tick');
@@ -443,6 +443,142 @@ function diagramSVG(f,id){
    const time=[1,4,8],val=['foo','bar','baz'],r=rows.find(r=>r.label==='Timestamps'||r.label==='Values');let x=v=>75+52*v,s=txt(280,20,'Find the latest version at or before the query','cv-label')+line(70,99,530,99,'cv-axis');
    time.forEach((t,i)=>{s+=line(x(t),90,x(t),108,'cv-axis')+rect(x(t)-35,43,70,35,'cv-cell '+(r?.hot.includes(i)?'cv-current':''))+txt(x(t),60,val[i],'cv-value')+txt(x(t),118,t,'cv-tick')});if(f.phase!==0)s+=line(x(6),35,x(6),108,'cv-boundary')+txt(x(6),133,'query 6','cv-tick');
    return wrap('version-timeline',s,154,'Timestamped versions on a number line');
+ }
+
+
+ // The remaining teaching diagrams preserve the original example's data and relationships.
+ const rowOf=label=>rows.find(r=>r.label===label);
+ const cells=(a,y,hot=[],opts={})=>{const w=Math.min(opts.max||65,460/Math.max(1,a.length)),x=(560-a.length*w)/2;let body='';a.forEach((v,i)=>{body+=rect(x+i*w+2,y,w-4,38,'cv-cell '+(hot.includes(i)?'cv-current':opts.dim?.includes(i)?'cv-discard':''))+txt(x+(i+.5)*w,y+19,v,'cv-value');if(opts.indices)body+=txt(x+(i+.5)*w,y+49,i,'cv-tick')});return {body,x,w,c:i=>x+(i+.5)*w}};
+ const arrow=(x,y,xx,yy)=>{let dx=xx-x,dy=yy-y,len=Math.hypot(dx,dy)||1,u=dx/len,v=dy/len;return line(x,y,xx,yy,'cv-measure')+'<path d="M '+(xx-u*9-v*5)+' '+(yy-v*9+u*5)+' L '+xx+' '+yy+' L '+(xx-u*9+v*5)+' '+(yy-v*9-u*5)+'" class="cv-measure"/>'};
+ const title=s=>txt(280,18,s,'cv-label');
+ const note=s=>'<div class="cv-equation">'+esc(s)+'</div>';
+ const tableGrid=(a,hot=[],y=42)=>{let n=a[0].length,w=Math.min(66,430/n),x=(560-n*w)/2,s='';a.forEach((r,i)=>r.forEach((v,j)=>{s+=rect(x+j*w+2,y+i*42,w-4,38,'cv-cell '+(hot.some(([r,c])=>r===i&&c===j)?'cv-current':''))+txt(x+(j+.5)*w,y+i*42+19,v,'cv-value')}));return {body:s,x,w,c:(i,j)=>[x+(j+.5)*w,y+i*42+19]}};
+ if(id==='monotonic-stack'||id==='stack'){
+   const a=rowOf('Input');if(a){const q=cells(a.values,40,a.hot,{indices:true});let s=title(id==='stack'?'All opening brackets have been matched':'Unresolved indices have no next greater value')+q.body;
+   if(id==='stack')s+=txt(280,132,'Stack empty → valid','cv-value');
+   else{const ans=rowOf('Answers').values,b=cells(ans,126);s+=b.body;ans.forEach((v,i)=>{s+=arrow(q.c(i),96,b.c(i),122)});s+=txt(280,115,'next greater value for each index','cv-tick')}
+   return wrap('stack-result',s,183,'Stack termination and final answers');}
+ }
+ if(id==='bit-manipulation'){
+   const a=rowOf('Input'),bits=rowOf('Accumulator bits'),cur=Number(a.values[a.hot[0]]),res=state.accumulator,prev=cur^res,b=n=>n.toString(2).padStart(bits.values.length,'0').split('');
+   let s=title('XOR compares corresponding bits')+cells(b(prev),35).body+txt(43,54,prev,'cv-value')+txt(85,100,'XOR','cv-label')+cells(b(cur),82).body+txt(43,101,cur,'cv-value')+line(144,128,416,128,'cv-axis')+cells(bits.values,142,bits.values.flatMap((v,i)=>v==='1'?[i]:[])).body+txt(43,161,res,'cv-value');
+   return wrap('xor-bits',s,195,'Bitwise exclusive OR with operands and result',note(prev+' XOR '+cur+' = '+res+'; equal bits cancel.'));
+ }
+ if(id==='math-bits'){
+   const pair=rowOf('Current pair');if(!pair)return wrap('euclid',title('Remainder zero: stop')+rect(210,55,140,65,'cv-cell cv-best')+txt(280,88,'GCD = '+state.gcd,'cv-value'),140,'GCD result');
+   const [a,b]=pair.values.map(Number),r=state.remainder,scale=440/a;let s=title('Divide into complete groups and a remainder'),x=60;for(let i=0;i<Math.floor(a/b);i++){s+=rect(x,55,b*scale-2,54,'cv-cell')+txt(x+b*scale/2,82,b,'cv-value');x+=b*scale}if(r)s+=rect(x,55,r*scale-2,54,'cv-current')+txt(x+r*scale/2,82,r,'cv-value');s+=txt(280,135,a+' = '+Math.floor(a/b)+' × '+b+' + '+r,'cv-value')+txt(280,163,'Next: gcd('+b+', '+r+')','cv-tick');return wrap('euclid',s,182,'Euclidean division into groups');
+ }
+ if(id==='reservoir-sampling'){
+   const a=rowOf('Stream'),i=a.hot[0],q=cells(a.values,42,[i],{dim:a.values.flatMap((_,j)=>j>i?[j]:[])});let s=title('One retained sample from the observed stream')+q.body+arrow(q.c(i),85,280,128)+rect(210,130,140,48,'cv-cell cv-best')+txt(280,154,state.selected,'cv-value')+txt(280,116,'replace with probability '+state.probability,'cv-tick');return wrap('reservoir',s,195,'Streaming sample and replacement probability');
+ }
+ if(id==='difference-array'){
+   const r=rows[0];let s=title('Mark endpoints instead of touching every element'),q=cells(r.values,92,r.hot,{indices:true});s+=q.body;
+   if(r.label==='Difference'){let [l,h]=r.hot;if(l!==undefined&&h!==undefined){s+=rect(q.x+l*q.w,43,(h-l)*q.w,27,'cv-area')+txt((q.c(l)+q.c(h))/2-q.w/2,56,'range addition','cv-tick')+arrow(q.c(l),72,q.c(l),89)+arrow(q.c(h),72,q.c(h),89)+txt(q.c(l),37,'start +','cv-tick')+txt(q.c(h),37,'stop −','cv-tick')}}
+   else{for(let i=0;i<r.values.length-1;i++)s+=arrow(q.c(i)+13,75,q.c(i+1)-13,75);s+=txt(280,52,'Accumulate from left to right','cv-value')}
+   return wrap('difference',s,155,'Range markers and prefix accumulation');
+ }
+ if(id==='kadane'){
+   const a=rowOf('Input'),i=a.hot[0],v=a.values.map(Number);let start=0,bestStart=0,bestEnd=0,end=v[0],best=v[0];for(let j=1;j<=i;j++){if(v[j]>end+v[j]){end=v[j];start=j}else end+=v[j];if(end>best){best=end;bestStart=start;bestEnd=j}}const q=cells(a.values,68,[i],{indices:true,dim:a.values.flatMap((_,j)=>j>i?[j]:[])});let s=title('Restart or extend the best range ending here')+q.body+rect(q.x+start*q.w,62,(i-start+1)*q.w,50,'cv-outline')+txt(280,135,'Current ending sum: '+state.ending,'cv-value')+rect(q.x+bestStart*q.w,148,(bestEnd-bestStart+1)*q.w,21,'cv-area')+txt(280,188,'Best sum so far: '+state.best,'cv-value');return wrap('kadane',s,205,'Current and best contiguous subarray');
+ }
+ if(id==='count-subarrays-target-sum'){
+   const a=rowOf('Input'),p=[0];a.values.forEach(v=>p.push(p.at(-1)+Number(v)));const i=a.hot[0],w=460/(a.values.length+1),x=j=>50+j*w;let s=title('Equal prefix differences identify matching ranges');
+   a.values.forEach((v,j)=>s+=rect(x(j)+w/2+2,72,w-4,38,'cv-cell '+(j===i?'cv-current':''))+txt(x(j)+w,91,v,'cv-value'));p.forEach((v,j)=>s+=txt(x(j)+w/2,127,j<=(i??-1)+1?v:'?','cv-tick'));
+   if(i!==undefined)for(let j=0;j<=i;j++)if(p[i+1]-p[j]===2){let l=x(j)+w/2,r=x(i+1)+w/2;s+='<path d="M '+l+' 66 Q '+((l+r)/2)+' '+(26+j*7)+' '+r+' 66" class="cv-measure" fill="none"/>'}s+=txt(280,153,'Matching subarrays so far: '+state.count,'cv-value');return wrap('prefix-difference',s,172,'Prefix boundary values and matching spans');
+ }
+ if(id==='compressed-vector-dot-product'){
+   const a=[['1:2','4:3'],['0:5','4:7']],r=[rowOf('A'),rowOf('B')],p=r.map(x=>x?.hot[0]??1);let s=title('Merge nonzero index lists; multiply only equal indices');for(let j=0;j<2;j++){s+=txt(65,62+j*82,j?'B':'A','cv-label');a[j].forEach((v,k)=>{let x=170+k*190,y=42+j*82;s+=rect(x,y,120,42,'cv-cell '+(k===p[j]?'cv-current':''))+txt(x+60,y+21,v,'cv-value');if(k===0)s+=arrow(x+124,y+21,x+184,y+21)})}if(state.answer!==undefined)s+=arrow(420,87,420,120)+txt(280,195,'3 × 7 = 21','cv-value');return wrap('sparse-merge',s,214,'Sparse vector pointers and matching index');
+ }
+ if(id==='rolling-hash'){
+   const a=['1','2','3','4','5'],r=rowOf('Digits'),hot=r?.hot||[2,3],q=cells(a,60,hot,{indices:true}),v=state.hash??34;let s=title('Slide the hashed substring, then verify matching text')+q.body+rect(q.x+hot[0]*q.w,55,2*q.w,48,'cv-outline')+arrow((q.c(hot[0])+q.c(hot[1]))/2,112,280,142)+rect(210,144,140,40,'cv-cell '+(v===34?'cv-best':''))+txt(280,164,'hash '+v,'cv-value');return wrap('rolling-window',s,198,'Rolling substring hash and active range',note(v===34?'Hash equals 34; compare digits before accepting.':'Target hash: 34.'));
+ }
+ if(id==='decompress-nested-repeats'){
+   const ctx=rowOf('Context')?.values||[],q=cells(Array.from('3[a2[c]]'),40,rowOf('Input')?.hot||[]),s=title('Suspend outer strings until a bracket closes')+q.body;let b=s+txt(140,109,'Saved contexts','cv-label')+txt(420,109,'Current text','cv-label');
+   ctx.slice().reverse().forEach((v,i)=>{b+=rect(55,125+i*40,170,33,'cv-cell '+(!i?'cv-current':''))+txt(140,141+i*40,v,'cv-value')});if(!ctx.length)b+=txt(140,145,'empty','cv-tick');b+=rect(312,125,216,45,'cv-cell cv-best')+txt(420,147,state.answer??state.current??'—','cv-value');if(ctx.length)b+=arrow(230,147,305,147);return wrap('decode-stack',b,Math.max(192,130+ctx.length*40),'Nested repeat stack and current decoded string');
+ }
+ if(id==='balanced-cut-overlap-squares-union-area'){
+   let x=v=>145+v*90,y=v=>305-v*90,s=title('Count union area once in overlapping squares');s+=rect(x(0),y(2),180,180,'cv-cell cv-best')+rect(x(1),y(3),180,180,'cv-cell cv-current')+rect(x(1),y(2),90,90,'cv-area');let h=state.answer??(state.cumulative===2?1:state.cumulative===5?2:state.half?3:0);s+=line(x(0)-25,y(h),x(3)+25,y(h),'cv-boundary')+txt(100,y(h),'y='+h,'cv-value');for(let j=0;j<=3;j++){s+=txt(x(j),322,j,'cv-tick')}return wrap('union-area',s,340,'Overlapping squares and horizontal sweep line',note(state.answer!==undefined?'Half of union area 7 is 3.5; cut at y=1.5.':'Overlap is counted once, not twice.'));
+ }
+ if(id==='k-pairs-smallest-sums'){
+   const a=[1,7,11],b=[2,4,6],front=rowOf('Heap candidates')?.values||[],out=rowOf('Output')?.values||[];let s=title('Sorted pair-sum grid: advance the popped row'),w=86,x=151;
+   a.forEach((v,i)=>{s+=txt(x-33,68+i*48,'A='+v,'cv-tick');b.forEach((u,j)=>{let k='('+v+','+u+')',c=front.some(z=>z.startsWith(k+':'))?'cv-current':out.includes(k)?'cv-best':'';s+=rect(x+j*w,49+i*48,w-5,40,'cv-cell '+c)+txt(x+j*w+40,69+i*48,v+u,'cv-value')})});b.forEach((v,j)=>s+=txt(x+j*w+40,38,'B='+v,'cv-tick'));return wrap('pair-frontier',s,205,'Pair-sum matrix, frontier and emitted cells',note('Highlighted frontier candidates compete for the next smallest sum.'));
+ }
+ if(id==='sliding-window-average-excluding-top-k'){
+   const keep=rowOf('Keep'),exclude=rowOf('Exclude');if(keep&&exclude){let s=title('Partition the window by rank'),a=cells(keep.values,55,[]),b=cells(exclude.values,130,[0]);s+=a.body+b.body+txt(280,43,'included values','cv-tick')+txt(280,118,'excluded largest','cv-tick');return wrap('rank-partition',s,182,'Kept values and excluded maximum',note('Average = '+state.sum+' / '+keep.values.length+' = '+state.average));}
+   const out=rowOf('Output');return wrap('rank-partition',title('Averages after each slide')+cells(out.values,55).body,110,'Computed averages');
+ }
+ if(id==='permutations'){
+   const path=rowOf('Path')?.values||[],unused=rowOf('Unused')?.values||['A','B','C'].filter(x=>!path.includes(x)),out=rowOf('Remaining outputs')?.values||[];let s=title('Choose an unused item; restore it on return'),q=cells(path,65);s+=q.body+txt(280,52,'Current path','cv-tick')+txt(280,133,'Unused choices','cv-tick');const u=cells(unused,147);s+=u.body;unused.forEach((v,j)=>{s+=arrow(u.c(j),143,path.length?q.c(path.length-1):280,108)});if(out.length)s+=txt(280,211,out.join(' · '),'cv-value');return wrap('permutation-path',s,230,'Current permutation path and available choices');
+ }
+ if(id==='word-search'){
+   const a=[['A','B','C','E'],['S','F','C','S'],['A','D','E','E']],path=[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1]],n=state.answer?6:(state.matched||'').length,q=tableGrid(a,path.slice(0,n));let s=title('Trace the word through adjacent cells')+q.body;for(let i=1;i<n;i++){let [x,y]=q.c(...path[i-1]),[xx,yy]=q.c(...path[i]);let dx=xx-x,dy=yy-y,l=Math.hypot(dx,dy);s+=arrow(x+dx/l*17,y+dy/l*17,xx-dx/l*17,yy-dy/l*17)}return wrap('word-path',s,183,'Word-search path on the complete board');
+ }
+ if(id==='fenwick-tree'&&!rowOf('Tree')){
+   let s=title('Prefix(3) decomposes into two disjoint blocks')+rect(65,60,280,44,'cv-cell cv-best')+txt(205,82,'tree[2] = 8','cv-value')+rect(349,60,140,44,'cv-current')+txt(419,82,'tree[3] = 3','cv-value')+txt(280,135,'8 + 3 = 11','cv-value');return wrap('fenwick',s,155,'Two disjoint Fenwick prefix blocks');
+ }
+ if(id==='ordered-set-balanced-bst'){
+   const a=[2,5,8,11],x=v=>65+(v-2)*45;let s=title('Predecessor and successor surround the query')+line(45,95,520,95,'cv-axis');a.forEach(v=>{s+=line(x(v),83,x(v),107,'cv-measure')+txt(x(v),121,v,'cv-value')});s+=line(x(6),43,x(6),108,'cv-boundary')+txt(x(6),35,'query 6','cv-value')+arrow(x(6)-5,68,x(5)+4,68)+arrow(x(6)+5,68,x(8)-4,68)+txt(x(5),52,'floor','cv-tick')+txt(x(8),52,'ceiling','cv-tick');return wrap('ordered-neighbors',s,148,'Ordered keys and nearest bounds');
+ }
+ if(id==='autocomplete-trie-topk'){
+   const ranked=(rowOf('Ranked')||rowOf('Candidates')).values,words=new Map(ranked.map(v=>v.split(':'))),nodes=['root','c','a','t','r',...(words.has('cart')?['t']:[])],edges=[[0,1],[1,2],[2,3],[2,4],...(words.has('cart')?[[4,5]]:[])],positions=[[35,75],[100,75],[165,75],[245,30],[245,110],[315,110]];nodes[3]+=':'+words.get('cat');nodes[4]+=':'+words.get('car');if(nodes.length===6)nodes[5]+=':'+words.get('cart');return '<div class="cv-visual" data-concept-kind="ranked-trie">'+graphHTML({nodes,edges,positions,hot:[1,2],directed:true})+note('Prefix ca shares a path; rank terminal weights: '+ranked.join(', '))+'</div>';
+ }
+ if(id==='clone-graph'){
+   const n=rowOf('Clone edges')?3:rowOf('Map')?.values.length??1,pts=[[75,55],[35,140],[125,140]],s0=title('One clone identity per original vertex');let s=s0;
+   for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){s+=line(...pts[i],...pts[j],'cv-grid');if(rowOf('Clone edges'))s+=line(pts[i][0]+350,pts[i][1],pts[j][0]+350,pts[j][1],'cv-grid')}
+   pts.forEach(([x,y],i)=>{let v='ABC'[i];s+='<circle cx="'+x+'" cy="'+y+'" r="19" class="cv-cell"/>'+txt(x,y,v,'cv-value');if(i<n){s+='<circle cx="'+(x+350)+'" cy="'+y+'" r="19" class="cv-cell cv-best"/>'+txt(x+350,y,v+'′','cv-value')+arrow(x+22,y,x+328,y)}});return wrap('clone-identities',s,174,'Original and clone identities joined by mapping arrows');
+ }
+ if(id==='coin-change'){
+   const r=rowOf('DP'),q=cells(r.values,100,r.hot,{indices:true}),s0=title('Minimum coins from already solved amounts');let s=s0+q.body;for(const i of r.hot){if(i===0)continue;let val=Number(r.values[i]);for(const c of [1,3,4])if(i>=c&&Number(r.values[i-c])+1===val){s+='<path d="M '+q.c(i-c)+' 96 Q '+((q.c(i-c)+q.c(i))/2)+' 34 '+q.c(i)+' 96" class="cv-measure" fill="none"/>'+txt((q.c(i-c)+q.c(i))/2,50,'+'+c,'cv-tick');break}}return wrap('coin-dependency',s,166,'Coin change recurrence links amounts');
+ }
+ if(id==='lis'){
+   const a=rowOf('Input'),t=rowOf('Tails'),q=cells(a.values,45,a.hot,{dim:a.values.flatMap((_,i)=>i>a.hot[0]?[i]:[])}),b=cells(t.values,136,t.hot,{indices:true});let s=title('Replace the smallest possible ending value')+q.body+b.body+arrow(q.c(a.hot[0]),86,b.c(t.hot[0]),132)+txt(280,116,'lower_bound in tails','cv-tick');return wrap('lis-tails',s,196,'Incoming value updates the tails position',note('Length '+state.length+'; tails is not necessarily an actual subsequence.'));
+ }
+ if(id==='lis-adjacent-diff-at-most-k'){
+   const r=rowOf('Best by value'),sub=rowOf('Subsequence');let s=title('Only extend values in [x−k, x−1]');if(r||sub){const a=r?r.values.map(v=>v.split(':')):sub.values.map((v,i)=>[v,i+1]),x=v=>60+Number(v)*27;a.forEach(([v,n])=>{s+=rect(x(v),145-Number(n)*21,22,Number(n)*21,'cv-bar cv-best')+txt(x(v)+11,157,v,'cv-tick')+txt(x(v)+11,135-Number(n)*21,n,'cv-value')});s+=line(48,145,510,145,'cv-axis')}else s+=cells(rowOf('Input').values,75).body;return wrap('bounded-lis',s,178,'Best subsequence length indexed by ending value');
+ }
+ if(id==='odd-even-jump'){
+   const a=[10,13,12,14,15],q=cells(a,81,[],{indices:true}),odd=[2,3,3,4,-1],even=[-1,2,-1,-1,-1];let s=title('Alternate odd and even jump destinations')+q.body;
+   if(!rowOf('Array'))for(let i=0;i<a.length;i++){for(const [j,y,bend] of [[odd[i],76,31],[even[i],134,182]])if(j>=0)s+='<path d="M '+q.c(i)+' '+y+' Q '+((q.c(i)+q.c(j))/2)+' '+bend+' '+q.c(j)+' '+y+'" class="cv-measure" fill="none"/>'}
+   const good=rowOf('Odd good');if(good)good.values.forEach((v,i)=>s+=txt(q.c(i),154,v==='true'?'✓':v==='false'?'×':'?','cv-value'));return wrap('jump-arcs',s,191,'Odd jumps above, even jumps below, reachable starts marked');
+ }
+ if(id==='interval-dp'){
+   const a=['1','3','1','5','1'],q=cells(a,47),s0=title('Choose the last balloon inside each interval');let s=s0+q.body;const r=rows[0];if(r.label==='Singleton scores'||r.label==='Length-2 scores'){let len=r.label==='Singleton scores'?1:2;r.values.forEach((v,i)=>{let x=q.x+(i+1)*q.w;s+=rect(x,110+i*28,len*q.w,23,'cv-area')+txt(x+len*q.w/2,121+i*28,v,'cv-value')})}if(r.label==='Scores by last')r.values.forEach((v,i)=>{s+=arrow(q.c(i+1),89,q.c(i+1),124)+txt(q.c(i+1),142,v,'cv-value')});return wrap('interval-dp',s,205,'Balloon intervals and choices for the final removal');
+ }
+ if(id==='bitmask-dp'){
+   const a=rowOf('DP').values,p=[[280,42],[145,107],[415,107],[280,185]],edges=[[0,1],[0,2],[1,3],[2,3]];let s=title('Add one unused job per transition');edges.forEach(([i,j])=>{let [x,y]=p[i],[xx,yy]=p[j];s+=arrow(x,y+17,xx,yy-17)});p.forEach(([x,y],i)=>s+=rect(x-44,y-16,88,32,'cv-cell '+(rowOf('DP').hot.includes(i)?'cv-current':''))+txt(x,y,i.toString(2).padStart(2,'0')+': '+a[i],'cv-value'));return wrap('mask-dag',s,212,'Assignment mask state graph');
+ }
+ if(id==='state-machine-dp'){
+   let s=title('Two states: holding a share or holding cash')+rect(55,63,180,67,'cv-cell cv-best')+rect(325,63,180,67,'cv-cell cv-current')+txt(145,82,'CASH','cv-label')+txt(415,82,'HOLD','cv-label')+txt(145,109,state.cash??state.answer,'cv-value')+txt(415,109,state.hold??1,'cv-value')+arrow(238,77,322,77)+txt(280,62,'buy','cv-tick')+arrow(322,118,238,118)+txt(280,137,'sell','cv-tick');return wrap('state-machine',s,158,'Buy and sell state transitions');
+ }
+ if(id==='modular-exponentiation'){
+   const a=rowOf('Exponent bits')?.values||['0'];let s=title('Read low bit, square base, halve exponent')+cells(a,43,[a.length-1]).body+rect(45,115,140,45,'cv-cell')+txt(115,137,'base '+(state.base??4),'cv-value')+rect(375,115,140,45,'cv-cell cv-best')+txt(445,137,'result '+(state.result??state.answer),'cv-value')+arrow(189,137,371,137)+txt(280,119,'multiply if bit 1','cv-tick');return wrap('binary-power',s,177,'Binary exponentiation bit and accumulator');
+ }
+ if(id==='sieve'){
+   const a=rowOf('Candidates')?.values||Array.from({length:11},(_,i)=>[2,3,5,7,11].includes(i+2)?String(i+2):'×'),n=a.length,w=74;let s=title('Cross out multiples; remaining values are prime');a.forEach((v,i)=>{let x=60+(i%6)*w,y=44+Math.floor(i/6)*54;s+=rect(x,y,w-5,40,'cv-cell '+(v==='×'?'cv-discard':rowOf('Candidates')?.hot.includes(i)?'cv-current':!rowOf('Candidates')?'cv-best':''))+txt(x+(w-5)/2,y+20,i+2,'cv-value');if(v==='×')s+=line(x+8,y+8,x+w-13,y+32,'cv-boundary')+line(x+8,y+32,x+w-13,y+8,'cv-boundary')});return wrap('sieve',s,163,'Prime sieve with crossed-out composites');
+ }
+ if(id==='bitmask-subsets'){
+   const bits=rowOf('Bits')?.values||['0','0','0'],q=cells(bits,48,bits.flatMap((v,i)=>v==='1'?[i]:[])),b=cells(['A','B','C'],129,bits.flatMap((v,i)=>v==='1'?[i]:[]));let s=title('Each bit controls one element')+q.body+b.body;bits.forEach((v,i)=>{if(v==='1')s+=arrow(q.c(i),90,b.c(i),125)});return wrap('bit-selection',s,185,'Mask bits select elements');
+ }
+ if(id==='top-k-subset-sums-descending'){
+   const a=rowOf('Heap exclusions')?.values||[],out=rowOf('Output').values;let s=title('Largest sums come from smallest exclusions')+txt(280,42,'Total = 6','cv-value');a.forEach((v,i)=>{let x=80+i*145;s+=rect(x,70,130,42,'cv-cell '+(!i?'cv-current':''))+txt(x+65,91,v,'cv-value')});if(a.length)s+=arrow(145,115,280,145);s+=cells(out,151,[],{max:90}).body;return wrap('exclusion-frontier',s,207,'Exclusion candidates and emitted subset sums');
+ }
+ if(id==='median-of-merged-rle-arrays'){
+   const spans=[[1,2],[2,3],[5,1]],x=i=>60+i*72;let s=title('Count complete runs without expanding the data'),start=0;spans.forEach(([v,n])=>{s+=rect(x(start),55,n*72-3,46,'cv-cell '+(n===3?'cv-best':''))+txt(x(start)+n*36,78,v+' × '+n,'cv-value');start+=n});for(let j=0;j<6;j++)s+=txt(x(j)+36,117,j,'cv-tick');if(state.middle1!==undefined||state.answer!==undefined){for(const j of [2,3])s+=arrow(x(j)+36,151,x(j)+36,123);s+=txt(280,171,'middle ranks 2 and 3','cv-value')}return wrap('run-ranks',s,190,'Compressed runs laid out by rank');
+ }
+ if(id==='find-all-recipes-producible'){
+   const nodes=['flour','yeast','meat','eggs','bread','sandwich','cake'],positions=[[38,35],[38,95],[38,155],[38,215],[185,65],[315,125],[185,215]],edges=[[0,4],[1,4],[4,5],[2,5],[3,6]],ready=rowOf('Ready')?.values||[],made=rowOf('Produced')?.values||[];return '<div class="cv-visual" data-concept-kind="recipe-dependencies">'+graphHTML({nodes,positions:positions.map(([x,y])=>[x,y*.65]),edges,directed:true,hot:nodes.flatMap((v,i)=>ready.includes(v)||made.includes(v)||i<3?[i]:[])})+note('Eggs are unavailable; cake remains blocked.')+'</div>';
+ }
+ if(id==='count-smaller-elements-to-right'){
+   const a=[5,2,6,1],ans=rowOf('Answer')?.values||['?','?','?','?'],freq=rowOf('Frequency')?.values||[1,1,1,1],q=cells(a,42),b=cells(ans,100);let s=title('Scan right to left; count strictly smaller ranks')+q.body+b.body+txt(280,94,'answers','cv-tick');freq.forEach((v,i)=>{let x=110+i*90,h=Number(v)*25;s+=rect(x,207-h,68,h,'cv-bar cv-best')+txt(x+34,218,[1,2,5,6][i],'cv-tick')});return wrap('rank-frequency',s,240,'Input answers and rank frequency bars');
+ }
+ if(id==='compute-turnstile-crossing-times'){
+   const a=rowOf('Answer')?.values||['?','?','?','?'];let s=title('The door serves one direction per second')+rect(245,45,70,64,'cv-cell cv-current')+txt(280,77,'DOOR','cv-value')+arrow(85,62,240,62)+arrow(475,94,320,94)+txt(120,40,'enter','cv-tick')+txt(440,119,'exit','cv-tick');
+   a.forEach((v,i)=>{let x=80+i*105;s+=rect(x,155,85,38,'cv-cell '+(v==='?'?'cv-discard':'cv-best'))+txt(x+42,174,'P'+i+': '+v,'cv-value')});return wrap('turnstile',s,212,'Opposite direction doorway and crossing times');
+ }
+ if(id==='largest-single-color-rectangle'){
+   const a=[['B','A','A','C'],['B','A','A','B'],['C','C','A','A'],['B','B','C','C']],r=rows.find(r=>/^Row /.test(r.label)),i=r?Number(r.label.slice(4)):3,q=tableGrid(a,a.flatMap((row,j)=>row.flatMap((v,k)=>v==='A'&&j<=i?[[j,k]]:[]))),h=rowOf('Heights')?.values||['0','0','0','0'];let s=title('Build consecutive A heights down each column')+q.body;h.forEach((v,j)=>{let x=q.x+j*q.w;s+=rect(x+3,272-Number(v)*18,q.w-6,Number(v)*18,'cv-bar cv-best')+txt(x+q.w/2,287,v,'cv-tick')});if(i>=1)s+=rect(q.x+q.w,42,2*q.w,80,'cv-area');return wrap('color-histogram',s,300,'Matrix color runs and resulting histogram',note('Best rectangle area: '+(state.best??state.answer)));
+ }
+ if(id==='minimize-max-height-grid-path'){
+   const a=[[0,4,6],[1,2,5],[8,3,7]],path=[[0,0],[1,0],[1,1],[2,1],[2,2]],hot=state.answer?path:rowOf('Heap')?[[1,0],[0,1]]:rows.flatMap(r=>/^Row /.test(r.label)?r.hot.map(c=>[Number(r.label.slice(4)),c]):[]),q=tableGrid(a,hot);let s=title('Minimize the highest cell along a path')+q.body;if(state.answer)for(let i=1;i<path.length;i++){let [x,y]=q.c(...path[i-1]),[xx,yy]=q.c(...path[i]);let dx=xx-x,dy=yy-y,l=Math.hypot(dx,dy);s+=arrow(x+dx/l*16,y+dy/l*16,xx-dx/l*16,yy-dy/l*16)}return wrap('bottleneck-grid',s,181,'Grid frontier and bottleneck route');
  }
 
  const st=rows.find(r=>/^(Stack|Stack indices|Monotone stack|Stack \(bottom → top\))$/i.test(r.label));
