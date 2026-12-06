@@ -5,8 +5,9 @@ const c=vm.createContext({window:{}});for(const f of ['pattern-data.js','pattern
 const {patterns,assignments}=c.window.AlgoPathPatternData,S=c.window.AlgoPathPatternSections,T=c.window.AlgoPathLessonTraces;
 const langOf=p=>p.match(/prep-(cpp|java|python)\//)?.[1],modOf=p=>Number(p.match(/\/step(\d\d)/)?.[1]),read=f=>fs.readFileSync(path.join(root,f.url),'utf8'),stem=p=>p.split('/').pop().replace(/^\d+-/,'').replace(/\.(cpp|java|py)$/i,'').toLowerCase();
 const tags={cpp:/^(cpp|c\+\+|cxx|cc|c\+\+17)$/i,java:/^java$/i,python:/^(python|py|python3)$/i};
-const docs=[],blocks=[],practice=[];
+const docs=[],blocks=[],practice=[],references=[];
 for(const f of manifest.files){const lang=langOf(f.path);if(!lang)continue;
+if(f.path.includes('/04-practice/reference-solutions/')){const code=read(f),id=code.match(/P\d{3}/)?.[0];if(id)references.push({path:f.path,lang,id,code});continue}
 if(/\/04-practice\/problems\/day\d+.*\.(cpp|java|py)$/.test(f.path)){const a=assignments[stem(f.path)];if(a){const code=read(f);if(!/TODO:\s*design your interface,\s*implement,\s*and test/i.test(code))practice.push({path:f.path,lang,a,code})}continue}
 if(!f.path.includes('/02-concepts/')||!f.path.endsWith('.md'))continue;
 const src=read(f),lines=src.split(/\r?\n/),module=modOf(f.path);let heading='',ancestors=[],section=[],fence=null,code=[];
@@ -21,8 +22,8 @@ for(const p of patterns){assert(T[p.id]?.steps.length>=3,p.id);lessons[p.id]={};
 for(const lang of ['cpp','java','python']){
 const rx=S.rules[Number(p.id.slice(1))-1],same=blocks.filter(b=>b.lang===lang),ranked=same.map(b=>{let h=rx.test(b.heading),parent=b.parents.some(x=>rx.test(x)),file=rx.test(b.title+' '+b.path.split('/').pop().replace(/-/g,' '));let score=(h?12:0)+(parent?4:0)+(file?6:0)+(b.module===p.module?5:0)+(/template|core algorithm|implementation/i.test(b.heading)?3:0)-(/quiz|mistake|wrong|pitfall|counterexample/i.test(b.heading)?12:0)-(b.code.length>9000?5:0);return {...b,score,match:h||parent||file}}).filter(b=>b.match&&b.score>=10).sort((a,b)=>b.score-a.score||a.code.length-b.code.length);
 const pr=practice.find(x=>x.lang===lang&&x.a.ids[0]===p.id);
-const chosen=ranked[0];let snippets=[];
-if(chosen){snippets.push({kind:'Matched concept excerpt',path:chosen.path,heading:chosen.heading,line:chosen.line,code:chosen.code,prose:chosen.prose});exact++}
+const chosen=ranked[0];let snippets=[];const verified=references.find(r=>r.lang===lang&&r.id===p.id);if(verified)snippets.push({kind:'Curated reference with automated oracle tests',path:verified.path,heading:stem(verified.path),code:verified.code,prose:'This standalone reference includes an independent test harness. Its input contract may be narrower than other variants of the pattern.'});
+if(chosen){snippets.push({kind:'Terminology-matched concept excerpt (not independently verified)',path:chosen.path,heading:chosen.heading,line:chosen.line,code:chosen.code,prose:chosen.prose});exact++}
 if(pr){snippets.push({kind:'Mapped practice source (not independently verified)',path:pr.path,heading:stem(pr.path).replace(/-/g,' '),code:pr.code,prose:pr.a.reason});if(!chosen)exact++}
 if(!snippets.length){let fallback=same.filter(x=>x.module===p.module).sort((a,b)=>a.code.length-b.code.length).find(x=>x.code.length>120);assert(fallback,p.id+' '+lang);snippets.push({kind:'Related family excerpt (not an exact implementation)',path:fallback.path,heading:fallback.heading,line:fallback.line,code:fallback.code,prose:fallback.prose});related++}
 const refs=[...new Set([...snippets.map(x=>x.path),...S.rank(db,p,lang).map(x=>x.path),...docs.filter(x=>x.lang===lang&&x.module===p.module&&/mastery|toolkit|fundamentals|framework/i.test(x.path)).slice(0,3).map(x=>x.path)])].slice(0,7).map(path=>({path,title:docs.find(x=>x.path===path)?.title||path.split('/').pop()}));

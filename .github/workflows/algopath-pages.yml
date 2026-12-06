@@ -39,6 +39,10 @@ jobs:
         run: node algopath-site/tests/verify.cjs "$RUNNER_TEMP/algopath-pages"
       - name: Compile and validate curated reference solutions
         run: python3 algopath-site/tests/reference_solutions.py "$RUNNER_TEMP/algopath-pages"
+      - name: Test corrected original algorithms and examples
+        run: python3 algopath-site/tests/correctness_regressions.py "$RUNNER_TEMP/algopath-pages"
+      - name: Audit every published source asset
+        run: python3 algopath-site/tests/content_audit.py "$RUNNER_TEMP/algopath-pages"
       - name: Browser smoke tests
         run: |
           npm install --prefix "$RUNNER_TEMP/algopath-test" --no-audit --no-fund playwright@1.51.1

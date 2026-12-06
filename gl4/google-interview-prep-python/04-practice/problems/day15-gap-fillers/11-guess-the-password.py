@@ -22,7 +22,7 @@
    b c d
    c a d
  Password = "bcad"
-   ("bcda" is invalid: d must come after a or c per the third fragment.)
+   ("bcda" is invalid: d must come after a (and c) per the third fragment.)
 
  ---------------------------------------------------------
  CONSTRAINTS
@@ -37,8 +37,10 @@
  precedence graph over characters. The password is a topological order of
  that graph. This is the same machinery as "Alien Dictionary": build
  edges from adjacent characters within each tuple, then Kahn's algorithm
- (or DFS post-order). With unique characters and a consistent input the
- order is determined; think about how/whether ties could appear.
+ (or DFS post-order). The stated uniqueness guarantee makes the order determined. Distinct
+ characters and consistency alone do not guarantee uniqueness; if that
+ guarantee is removed, check whether more than one zero-indegree node
+ is available at a step.
 ============================================================
 """
 # Run:  ../run.sh day15-gap-fillers/11-guess-the-password.py      (or: python3 11-guess-the-password.py)

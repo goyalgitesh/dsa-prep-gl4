@@ -124,8 +124,8 @@ string getClosest(string key, int timestamp) {
   else {
     auto prev_it = it-1;
 
-    int diff_right = it->first - timestamp;
-    int diff_left = timestamp - prev_it->first;
+    long long diff_right = (long long)it->first - timestamp;
+    long long diff_left = (long long)timestamp - prev_it->first;
 
     if(diff_left <= diff_right) {
       return prev_it->second;

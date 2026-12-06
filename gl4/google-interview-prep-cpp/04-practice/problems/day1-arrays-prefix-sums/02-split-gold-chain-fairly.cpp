@@ -82,42 +82,24 @@ curr_sum = 4
 
 
 
-bool splitChain(vector<int> &links) {
-  int n = links.size();
-  int total = accumulate(links.begin(),links.end(),0);
-
-  if(n < 3) return false;
-
-  unordered_map<int,int> leftFreq;
-  unordered_map<int,int> rightFreq;
-
-  for(auto &x : links) {
-    rightFreq[x]++;
-  }
-
-  int left_sum = 0;
-  for(int cut=0; cut < n-1; cut++) {
-    int wt = links[cut];
-    rightFreq[wt]--;
-    if(rightFreq[wt] == 0) rightFreq.erase(wt);
-    left_sum += wt;
-    int right_sum =  total - left_sum;
-
-    if(left_sum > right_sum) {
-      int need = left_sum - right_sum;
-      if(leftFreq.count(need)) return true;
+// A cut in the original chain partitions links before removal. Removing
+// one link from a side requires that side to have at least two links.
+// With signed weights either side can supply the removed weight.
+bool splitChain(vector<int>& links) {
+    int n=links.size();
+    if(n<3)return false;
+    long long total=accumulate(links.begin(),links.end(),0LL),left=0;
+    unordered_map<long long,int> lf,rf;
+    for(int x:links)++rf[x];
+    for(int cut=0;cut<n-1;++cut){
+        int x=links[cut];
+        if(--rf[x]==0)rf.erase(x);
+        ++lf[x];left+=x;
+        long long diff=left-(total-left);
+        if(cut+1>=2 && lf.count(diff))return true;
+        if(n-cut-1>=2 && rf.count(-diff))return true;
     }
-
-    else if(right_sum > left_sum) {
-       int need = right_sum - left_sum;
-      if(rightFreq.count(need)) return true;
-    }
-
-    leftFreq[wt]++;
-  }
-
-  return false;
-
+    return false;
 }
 
 int main() {

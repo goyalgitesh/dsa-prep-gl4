@@ -11,8 +11,10 @@
  ---------------------------------------------------------
  A lock has a fixed number of digit positions; each digit rotates
  circularly over numOptions values (0..numOptions-1, wrapping). The lock
- opens if EVERY digit is within "tolerance" of the corresponding digit in
- EITHER the user combination OR the bypass combination (circular distance).
+ opens if all digits are within tolerance of the USER combination,
+ OR all digits are within tolerance of the BYPASS combination, using
+ circular distance. Mixing matches to different combinations at different
+ positions is not sufficient.
  tolerance 0 means exact match.
 
  Count the number of distinct full combinations (order matters) that open
@@ -25,8 +27,11 @@
  EXAMPLE
  ---------------------------------------------------------
  numOptions=10, tolerance=2, user=[0,1,2], bypass=[3,4,5]
-   [0,9,4] opens (each digit within 2 of user OR bypass, with wrap),
-   [1,3,7] opens, but [0,4,5] does not.
+   [0,9,4] opens (all positions match user); [1,3,7] opens
+   (all positions match bypass). [0,4,5] does not open: it matches only
+   by mixing positions from different combinations.
+   Each product has 5^3=125 combinations; their intersection has 2^3=8.
+   Expected count: 242.
 
  ---------------------------------------------------------
  CONSTRAINTS

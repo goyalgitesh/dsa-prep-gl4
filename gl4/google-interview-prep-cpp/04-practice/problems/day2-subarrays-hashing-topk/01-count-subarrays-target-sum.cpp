@@ -62,13 +62,13 @@ count = 2,  curr_sum = 2,
 
 */
 
-int validSubarrays(vector<int> &nums, int k) {
+long long validSubarrays(vector<int> &nums, int k) {
   int n = nums.size();
-  unordered_map<int,int> count;
-  int ans = 0;
+  unordered_map<long long,long long> count;
+  long long ans = 0;
 
-  count[0] = 1; // empty subarray
-  int prefix = 0;
+  count[0] = 1; // initial empty prefix (not an empty subarray in the answer)
+  long long prefix = 0;
   for(auto &num : nums) {
     prefix += num;
     ans += count[prefix - k];

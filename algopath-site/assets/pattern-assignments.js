@@ -3,7 +3,7 @@
 const rows=String.raw`largest-subset-common-digit|013,087|Each number can belong to several digit groups; count membership once per digit per number, then take the largest group.
 split-gold-chain-fairly|001,014|Removing one link and cutting creates two contiguous sums; express balance using prefix totals and look for the required removed weight on the appropriate side. Negative weights forbid ordinary sum windows.
 split-gold-chain-all-pairs|001,014|Same balance equation as part 1, but report all compatible removal/cut pairs; retain indices and respect output-size lower bound.
-max-sum-subarray-equal-endpoints|015,001|Equality of endpoint values restricts compatible starts; store the minimum prefix before each endpoint value, then maximize current prefix minus that value.
+max-sum-subarray-equal-endpoints|015,001|Equality of endpoint values restricts compatible starts; store the minimum prefix before each endpoint value, including the current index for singletons. Keep the earliest start on equal prefix sums and apply the stated global tie-break.
 max-sum-subarray-equal-endpoints-o1-space|015,001|Same keyed-prefix insight but strict O(1) extra space rules out the general hash table. Discuss input mutation or slower scanning tradeoffs instead of assuming linear time.
 pivot-after-removing-one-element|001,014|A pivot requires equal sums on either side; derive the needed removed value for each possible side using prefix and suffix balances.
 apply-range-overwrite-queries|092,057|Later assignments override earlier ones, so process queries in reverse and skip already-painted positions; lazy assignment is an alternative. Additive difference arrays are not valid.
@@ -111,7 +111,7 @@ bank-maximize-customers|097,001|Signed transactions make balance nonmonotone; fo
 sum-of-arithmetic-subarrays|093|Equal adjacent differences define arithmetic runs; extend and add per-ending contributions, verify requested lengths/sum convention.
 guess-the-password|069|Fragments encode precedence edges on distinct characters; topological order reconstructs unique password.
 odd-even-jump|086,059|Next destination determined by ordered suffix values with index ties; reverse DP alternates odd/even reachability.
-lock-combinations-within-tolerance|090|Each combination belongs to one of two Cartesian products of circular digit neighborhoods; union size by inclusion-exclusion.
+lock-combinations-within-tolerance|090|A whole combination must satisfy all user positions OR all bypass positions (not a per-digit mix). Count the union of the two products, subtracting the product of per-position intersections.
 flip-image-in-place-bitpacked|009,087,006|Reverse each row and invert bits in-place; symmetric indices and bit masks preserve unrelated packed bits.`;
 const assignments=Object.fromEntries(rows.split('\n').map(l=>{let [stem,ids,reason]=l.split('|');return [stem,{ids:ids.split(',').map(n=>'P'+n),reason}]}));
 window.AlgoPathPatternData.assignments=assignments;

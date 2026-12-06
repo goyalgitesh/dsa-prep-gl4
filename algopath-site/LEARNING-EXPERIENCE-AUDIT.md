@@ -62,3 +62,27 @@ A learner can explain the invariant, implement from scratch, dry-run adversarial
 - Build logs identified 329/339 explicit starter files and 336/339 extracted statements. Added four separate reference implementations per language (12 files total), without overwriting starter exercises. The release gate compiles/runs each implementation against independent oracles. Remaining starters without curated references: 317/339. This is a first reference tranche, not a complete solution bank.
 - Home now shows an actionable next session; pattern detail pages contain recall, prerequisite suggestions, and blind exercise links. Review includes structured mistake categories and recurring gaps. Mock code drafts survive a tab reload via session storage, subject to browser storage availability. Reference/source navigation marks an active attempt assisted.
 - Every feature is still subject to the replacement workflow; exhaustive technical review, accessibility and real-device profiling remain open.
+
+## Correctness audit — December 6, 2026
+
+Baseline: a488be1a485fc157e1b7150015756f2acb245710 (successful deployment). Reviewed all 110 authored atlas summaries and worked traces, and examined targeted original source statements and C++ implementations. The earlier tests verified availability and UI, not semantic accuracy.
+
+| Finding | Correction | Evidence |
+|---|---|---|
+| Bank example [1,-3,5,-2,1], T=1 stated 3 | Answer 2; first-violating prefix maximum tree instead of unjustified signed sliding window | Brute-force simulation; all three language statements updated |
+| Lock tolerance wording could imply mixing digits | Specify union of two whole-combination neighborhoods; correct count 242 | Exhaustive enumeration of 1000 combinations; the original examples are consistent with this interpretation |
+| Password uniqueness explanation implied consistency suffices | Distinguish guaranteed unique ordering from mere DAG consistency | Topological order invariant |
+| Count target-sum C++ used int prefix and answer | 64-bit prefix, map counts and answer | 200,000 zeros yield 20,000,100,000; random brute-force oracle and sanitizer |
+| Closest timestamp C++ subtracts signed 32-bit extremes | Widen before subtraction | INT_MIN/INT_MAX tests and ordered-map oracle |
+| Gold-chain C++ incorrectly checks only heavier side and moves cut value late | Signed difference on both eligible sides; update partition before querying; 64-bit totals | Random remove-and-cut brute force including zeros and large weights |
+| Atlas pattern generalizations | Clarify 15 invariants, prerequisites and boundary rules, including LIS order, prefix insertion, rollback DSU and bottleneck initialization | Review of definitions; focused changes to authored catalog |
+| Trace complexities and ambiguous examples | Qualify variant-specific runtime, sorting, string copying, heap and union-find assumptions | Review of 110 authored dry-run records |
+| Terminology-matched examples presented too confidently | Explicitly label them unverified; prioritize independently tested references where present | Lesson generator selects curated source first |
+
+### Release-wide verification
+
+The new CI audit reads and hash-checks every published asset, parses standalone Python source, syntax-compiles the timed C++ and Java files, inventories Markdown Python fences and compares extracted statement sections across languages. It generates `content-correctness-report.json` with file-level findings. The new regression gate runs the actual corrected C++ originals under undefined-behavior sanitization and checks the two numerical examples. The existing 12 curated oracle programs are separately compiled/executed.
+
+### Not yet certified
+
+This is an initial correctness review, not a claim that all 831 concept resources or 5,853 source-map rows are mathematically correct. The historical 329 starter-marker count is conservative (some originals have code beside the marker). Compile success does not prove a starter is implemented. The remaining language-specific templates, examples, pattern associations, constraints, complexity claims, historical attributions, and source-level visualizations require manual review and test harnesses. The report records syntax and semantic status separately; known issues found by the inventory are candidates for triage, not silently labeled correct. No tests are bypassed. Release status depends on CI.
