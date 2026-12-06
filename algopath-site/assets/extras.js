@@ -255,6 +255,42 @@ function diagramSVG(f,id){
  const rect=(x,y,w,h,cls)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="3" class="'+cls+'"/>';
  const line=(x,y,xx,yy,cls)=>'<line x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'" class="'+cls+'"/>';
  const svg=(body,h=240,label='Algorithm diagram')=>'<svg class="concept-svg" viewBox="0 0 560 '+h+'" role="img" aria-label="'+esc(label)+'">'+body+'</svg>';
+
+ if(d?.kind?.startsWith('authored-')){
+   const wrap=(body,h)=>'<div class="cv-visual" data-concept-kind="'+esc(d.kind)+'">'+svg(body,h,d.title)+(d.caption?'<div class="cv-equation">'+esc(d.caption)+'</div>':'')+'</div>';
+   const title=txt(280,18,d.title,'cv-label');
+   const arrow=(x,y,xx,yy,lab='')=>{const dx=xx-x,dy=yy-y,l=Math.hypot(dx,dy)||1,u=dx/l,v=dy/l;return line(x,y,xx,yy,'cv-measure')+'<path d="M '+(xx-u*8-v*4)+' '+(yy-v*8+u*4)+' L '+xx+' '+yy+' L '+(xx-u*8+v*4)+' '+(yy-v*8-u*4)+'" class="cv-measure"/>'+(lab?txt((x+xx)/2,(y+yy)/2-8,lab,'cv-tick'):'')};
+   if(d.kind==='authored-lanes'){
+     const pos=[],n=d.rows.length;let s=title;
+     d.rows.forEach((r,i)=>{const width=Math.min(140,440/Math.max(1,r.values.length)),start=(560-width*r.values.length)/2,y=60+i*105;pos.push(r.values.map((_,j)=>[start+(j+.5)*width,y+19,width]));s+=txt(280,y-14,r.label,'cv-label');if(!r.values.length)s+=txt(280,y+20,'empty','cv-tick');r.values.forEach((val,j)=>{s+=rect(start+j*width+3,y,width-6,38,'cv-cell '+(r.hot.includes(j)?'cv-current':r.dim.includes(j)?'cv-discard':''))+txt(start+(j+.5)*width,y+19,val,'cv-value')})});
+     const regionCount={};for(const [r,l,h,label] of d.regions||[]){if(!pos[r]?.[l]||!pos[r]?.[h])continue;let [x,y,w]=pos[r][l],xx=pos[r][h][0],offset=regionCount[r]||0;regionCount[r]=offset+1;let by=y+30+offset*15;s+=line(x-w/2+4,by,xx+w/2-4,by,'cv-measure')+line(x-w/2+4,by-5,x-w/2+4,by,'cv-measure')+line(xx+w/2-4,by-5,xx+w/2-4,by,'cv-measure')+txt((x+xx)/2,by+9,label,'cv-tick')}
+     for(const [r,i,q,j,label] of d.links||[]){if(!pos[r]?.[i]||!pos[q]?.[j])continue;const [x,y]=pos[r][i],[xx,yy]=pos[q][j];if(r===q){const bend=y-45;s+='<path d="M '+x+' '+(y-21)+' Q '+((x+xx)/2)+' '+bend+' '+xx+' '+(y-21)+'" class="cv-measure" fill="none"/>'+txt((x+xx)/2,bend-2,label,'cv-tick')}else{const dir=Math.sign(yy-y);s+=arrow(x,y+dir*21,xx,yy-dir*21,label)}}
+     return wrap(s,70+n*105);
+   }
+   if(d.kind==='authored-graph'){
+     let s=title;const nodes=d.nodes;for(const [i,j,label] of d.edges){const [x,y]=nodes[i],[xx,yy]=nodes[j],dx=xx-x,dy=yy-y,len=Math.hypot(dx,dy)||1;const u=dx/len,v=dy/len;s+=arrow(x+u*28,y+v*22,xx-u*28,yy-v*22,label)}
+     nodes.forEach(([x,y,label],i)=>{const width=Math.max(46,Math.min(112,String(label).length*8+14));s+=rect(x-width/2,y-19,width,38,'cv-cell '+(d.hot.includes(i)?'cv-current':''))+txt(x,y,label,'cv-value')});
+     return wrap(s,Math.max(...nodes.map(n=>n[1]))+42);
+   }
+   if(d.kind==='authored-grid'){
+     let s=title,n=d.values[0].length,w=Math.min(80,450/n),x=(560-n*w)/2,y=45;d.values.forEach((r,i)=>r.forEach((v,j)=>{s+=rect(x+j*w+2,y+i*54,w-4,48,'cv-cell '+(d.hot.some(([a,b])=>a===i&&b===j)?'cv-current':''))+txt(x+(j+.5)*w,y+i*54+24,v,'cv-value')}));
+     for(const [r,c,rr,cc] of d.links){const xx=x+(c+.5)*w,yy=y+r*54+24,xxx=x+(cc+.5)*w,yyy=y+rr*54+24,dx=xxx-xx,dy=yyy-yy,len=Math.hypot(dx,dy)||1;s+=arrow(xx+dx/len*23,yy+dy/len*23,xxx-dx/len*23,yyy-dy/len*23)}
+     return wrap(s,65+d.values.length*54);
+   }
+   if(d.kind==='authored-timeline'){
+     const min=Math.min(...d.ranges.map(r=>r[0])),max=Math.max(...d.ranges.map(r=>r[1])),x=v=>80+(v-min)*400/Math.max(1,max-min);let s=title;
+     d.ranges.forEach(([l,r,label],i)=>{const y=45+i*48;s+=rect(x(l),y,x(r)-x(l),33,'cv-cell '+(d.hot.includes(i)?'cv-current':''))+txt((x(l)+x(r))/2,y+16,label,'cv-value')});
+     for(let i=min;i<=max;i++)s+=txt(x(i),60+d.ranges.length*48,i,'cv-tick');return wrap(s,85+d.ranges.length*48);
+   }
+   if(d.kind==='authored-venn'){
+     let s=title+'<circle cx="225" cy="115" r="78" class="cv-cell cv-best"/><circle cx="335" cy="115" r="78" class="cv-cell cv-current"/>'+txt(175,62,'A','cv-label')+txt(385,62,'B','cv-label')+txt(190,115,d.counts[0],'cv-value')+txt(280,115,d.stage===1?'2 × 2':'2','cv-value')+txt(370,115,d.counts[2],'cv-value');return wrap(s,210);
+   }
+   if(d.kind==='authored-series'){
+     const max=Math.max(1,...d.values,d.threshold),x=i=>75+i*410/Math.max(1,d.values.length-1),y=v=>180-v*130/max;let s=title+line(45,y(d.threshold),520,y(d.threshold),'cv-boundary')+txt(55,y(d.threshold)-9,'budget','cv-tick');
+     d.values.forEach((v,i)=>{if(i)s+=line(x(i-1),y(d.values[i-1]),x(i),y(v),'cv-measure');s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="8" class="cv-cell '+(d.hot.includes(i)?'cv-current':'')+'"/>'+txt(x(i),y(v)-17,v,'cv-value')+txt(x(i),199,i,'cv-tick')});return wrap(s,220);
+   }
+ }
+
  if(d?.kind==='histogram'){
    const a=d.heights,n=a.length,w=420/Math.max(n+1,1),x=i=>55+i*w,base=190,scale=125/Math.max(1,...a);
    let s=txt(280,19,'HEIGHT × WIDTH = AREA','cv-label')+line(40,base,530,base,'cv-axis');
