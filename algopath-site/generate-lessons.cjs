@@ -7,7 +7,7 @@ const langOf=p=>p.match(/prep-(cpp|java|python)\//)?.[1],modOf=p=>Number(p.match
 const tags={cpp:/^(cpp|c\+\+|cxx|cc|c\+\+17)$/i,java:/^java$/i,python:/^(python|py|python3)$/i};
 const docs=[],blocks=[],practice=[];
 for(const f of manifest.files){const lang=langOf(f.path);if(!lang)continue;
-if(/\/04-practice\/problems\/day\d+.*\.(cpp|java|py)$/.test(f.path)){const a=assignments[stem(f.path)];if(a)practice.push({path:f.path,lang,a,code:read(f)});continue}
+if(/\/04-practice\/problems\/day\d+.*\.(cpp|java|py)$/.test(f.path)){const a=assignments[stem(f.path)];if(a){const code=read(f);if(!/TODO:\s*design your interface,\s*implement,\s*and test/i.test(code))practice.push({path:f.path,lang,a,code})}continue}
 if(!f.path.includes('/02-concepts/')||!f.path.endsWith('.md'))continue;
 const src=read(f),lines=src.split(/\r?\n/),module=modOf(f.path);let heading='',ancestors=[],section=[],fence=null,code=[];
 const doc={path:f.path,lang,module,title:lines.find(l=>/^#\s/.test(l))?.replace(/^#\s+/,'')||f.path.split('/').pop()};docs.push(doc);
@@ -23,7 +23,7 @@ const rx=S.rules[Number(p.id.slice(1))-1],same=blocks.filter(b=>b.lang===lang),r
 const pr=practice.find(x=>x.lang===lang&&x.a.ids[0]===p.id);
 const chosen=ranked[0];let snippets=[];
 if(chosen){snippets.push({kind:'Matched concept excerpt',path:chosen.path,heading:chosen.heading,line:chosen.line,code:chosen.code,prose:chosen.prose});exact++}
-if(pr){snippets.push({kind:'Mapped practice implementation',path:pr.path,heading:stem(pr.path).replace(/-/g,' '),code:pr.code,prose:pr.a.reason});if(!chosen)exact++}
+if(pr){snippets.push({kind:'Mapped practice source (not independently verified)',path:pr.path,heading:stem(pr.path).replace(/-/g,' '),code:pr.code,prose:pr.a.reason});if(!chosen)exact++}
 if(!snippets.length){let fallback=same.filter(x=>x.module===p.module).sort((a,b)=>a.code.length-b.code.length).find(x=>x.code.length>120);assert(fallback,p.id+' '+lang);snippets.push({kind:'Related family excerpt (not an exact implementation)',path:fallback.path,heading:fallback.heading,line:fallback.line,code:fallback.code,prose:fallback.prose});related++}
 const refs=[...new Set([...snippets.map(x=>x.path),...S.rank(db,p,lang).map(x=>x.path),...docs.filter(x=>x.lang===lang&&x.module===p.module&&/mastery|toolkit|fundamentals|framework/i.test(x.path)).slice(0,3).map(x=>x.path)])].slice(0,7).map(path=>({path,title:docs.find(x=>x.path===path)?.title||path.split('/').pop()}));
 lessons[p.id][lang]={snippets,refs};

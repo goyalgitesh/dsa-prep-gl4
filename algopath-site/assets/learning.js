@@ -58,7 +58,7 @@ const panel=document.createElement('section');panel.className='ap-problem-intro'
 panel.innerHTML='<div class="eyebrow">READ THE PROBLEM FIRST</div><h2>Problem brief</h2>';
 if(difficulty){let badge=document.createElement('span');badge.className='ap-tag';badge.textContent='Repository difficulty: '+difficulty[1];panel.append(badge)}
 if(block){let p=document.createElement('p');p.className='ap-problem-text';p.textContent=block[1].split('\n').map(l=>l.replace(/^\s*\*\s?/,'').trim()).join('\n').trim();panel.append(p)}
-let tip=document.createElement('p');tip.className='ap-muted';tip.textContent='Try the problem before opening the visual explanation. The complete original solution remains below.';panel.append(tip);body.prepend(panel)
+let tip=document.createElement('p');tip.className='ap-muted';tip.textContent='Try the problem before opening the visual explanation. The original exercise source remains below; some files are starter templates rather than solutions.';panel.append(tip);body.prepend(panel)
 }
 function doc(body,path){
 const raw=body.querySelector('pre code')?.textContent||body.textContent||'';

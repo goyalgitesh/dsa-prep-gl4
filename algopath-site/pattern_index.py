@@ -22,7 +22,20 @@ def index(root):
             title=next((re.sub(r'^\s*(?:#|\*)?\s*\d+\.\s*','',l).strip(' #*') for l in lines[:15] if re.match(r'^\s*(?:#|\*)?\s*\d+\.\s+\S',l)),Path(path).stem)
             m=re.search(r'^\s*(?:#|\*)?\s*PROBLEM\s*\r?\n\s*(?:#|\*)?\s*-{4,}\s*\r?\n(.*?)(?=^\s*(?:#|\*)?\s*-{4,}\s*$|\Z)',s,re.S|re.M|re.I)
             prompt='\n'.join(re.sub(r'^\s*(?:#|\*)\s?','',line).strip() for line in m.group(1).splitlines()).strip() if m else ''
-            practice.append({'path':path,'title':title,'prompt':prompt[:4000]});continue
+            # Extract only statement sections, never approach/solution comments.
+            sections={}
+            matches=list(re.finditer(r'^\s*(?:#|\*)?\s*(PROBLEM|INPUT|OUTPUT|EXAMPLES|CONSTRAINTS)\s*\r?\n\s*(?:#|\*)?\s*-{4,}\s*\r?\n',s,re.M|re.I))
+            for match in matches:
+                tail=s[match.end():]
+                end=re.search(r'^\s*(?:#|\*)?\s*(?:-{4,}|={4,})\s*$',tail,re.M)
+                if end: tail=tail[:end.start()]
+                else: continue
+                sections[match.group(1).upper()]='\n'.join(re.sub(r'^\s*(?:#|\*)\s?','',line).rstrip() for line in tail.splitlines()).strip()[:6000]
+            title=re.sub(r'^\d+[- ]','',title).strip()
+            if not title or title==Path(path).stem: title=re.sub(r'^\d+-','',Path(path).stem).replace('-',' ').capitalize()
+            difficulty=re.search(r'Difficulty\s*:\s*([^\n\r]+)',s,re.I)
+            starter=bool(re.search(r'TODO:\s*design your interface,\s*implement,\s*and test',s,re.I))
+            practice.append({'path':path,'title':title,'prompt':sections.get('PROBLEM',prompt[:4000]),'sections':sections,'difficulty':difficulty.group(1).strip(' */#') if difficulty else 'Unspecified','sourceStatus':'starter' if starter else 'source-present'});continue
         if not path.lower().endswith('.md'):continue
         s=(root/f['url']).read_text(encoding='utf-8',errors='replace')
         lines=s.splitlines(); heading=''; fence=False; i=0; seen=set(); parents=[]; anchor=''

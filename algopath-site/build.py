@@ -124,6 +124,7 @@ def build(source, output, exclude=()):
     subprocess.run([sys.executable, str(HERE/'pattern_index.py'), str(output)], check=True)
     (output/'assets/public-pattern-index.js').write_text('window.AlgoPathPublicIndex='+ (output/'pattern-source-index.json').read_text(encoding='utf-8')+';\n',encoding='utf-8')
     subprocess.run(['node', str(HERE/'generate-lessons.cjs'), str(output)], check=True)
+    shutil.copy2(HERE/'LEARNING-EXPERIENCE-AUDIT.md', output/'learning-experience-audit.md')
     (output/'.nojekyll').touch()
     counts={l:sum(e['path'].startswith(f'gl4/google-interview-prep-{l}/') for e in manifest) for l in LANGS}
     counts['shared']=len(manifest)-sum(counts.values())
